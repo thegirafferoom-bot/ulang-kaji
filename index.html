@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulang Kaji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging tutor; short Malay instructions, English support for younger kids.
+   IDEA: a school exercise book (buku latihan) that marks itself: numbered items, (1)-(4) options, a margin for Ibu.
+   PICTURE: the working session is the picture; home shows three big kid tiles with their week's progress.
+   COLOUR and TYPE: sunflower-yellow ground, aubergine ink, one hot red accent; Baloo 2 headings, Nunito body.
+   LAYOUT: single calm column up to 760px for sessions; tiles grid on home; dashboard as stacked cards. */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1430);--card:light-dark(#fffdf6,#2a1f42);--ink:light-dark(#23143a,#fbeecf);--mut:light-dark(#5b4a72,#c4b5da);--acc:#e8365d;--blu:light-dark(#1f63c9,#8ab8ff);--ok:light-dark(#17804b,#5fd39a);--bad:light-dark(#c8243f,#ff8197);--line:light-dark(#23143a24,#fbeecf2b);--soft:light-dark(#fff1b8,#362a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 60px}
+.col{max-width:760px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sub{color:var(--mut);font-size:15px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:46px;padding:10px 20px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.kid{background:var(--card);border-radius:24px;padding:22px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px}
+.kid .lvl{font-family:"Baloo 2";font-size:44px;line-height:1;color:var(--acc)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{flex:1 1 70px;border-radius:12px;padding:6px 8px;font-size:13px;background:var(--soft);border:1.5px solid var(--line)}
+.dot b{display:block;font-size:15px}
+.dot.done{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin-bottom:20px}
+.sess{display:grid;gap:14px;margin-top:16px}
+.srow{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:14px 16px;border:1.5px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.srow .let{font-family:"Baloo 2";font-size:34px;width:48px;flex:none;color:var(--acc);text-align:center}
+.srow .meta{flex:1}.srow .sc{font-weight:800;white-space:nowrap}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qn{font-size:14px;color:var(--mut);font-weight:700}
+.q{font-size:clamp(19px,3vw,23px);margin:8px 0 18px;font-weight:700}
+.q u{text-decoration-thickness:3px;text-underline-offset:4px;color:var(--acc)}
+.pic{font-size:64px;line-height:1;display:block;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);cursor:pointer;font-weight:700;display:flex;gap:10px;align-items:center}
+.opt .n{color:var(--mut);font-weight:800;flex:none}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.opt.pick{border-color:var(--ink)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:6px solid var(--ok)}
+.fb.no{border-left-color:var(--bad)}.fb b{display:block}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border-radius:14px;border:2px dashed var(--line);margin-bottom:12px}
+.tile{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer}
+.ans{background:var(--soft)}
+.passage{line-height:2.3;font-size:18px}
+.passage select{min-height:40px;border-radius:10px;border:2px solid var(--ink);background:var(--soft);padding:2px 6px;font-size:16px;max-width:190px}
+.passage select.ok{border-color:var(--ok)}.passage select.no{border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;margin-bottom:14px;font-weight:700}
+input[type=text],textarea{width:100%;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--soft)}
+textarea{min-height:130px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.flash{text-align:center;padding:10px 0}
+.flash .w{font-family:"Baloo 2";font-size:clamp(40px,9vw,64px);line-height:1;color:var(--acc);margin:6px 0}
+.flash .m{font-weight:800}.flash .ex{margin-top:12px;font-size:19px}
+.spk{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
+.spk svg{width:22px;height:22px}
+.big{font-family:"Baloo 2";font-size:clamp(56px,12vw,96px);line-height:1;color:var(--acc)}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:14px;border:2px solid currentColor}
+.g{color:var(--ok)}.r{color:var(--bad)}.y{color:var(--blu)}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:3px 10px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line);font-size:14px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.sbars{display:grid;gap:6px;margin:10px 0}.sbar{display:grid;grid-template-columns:70px 1fr 48px;gap:8px;align-items:center;font-size:14px}.sbar .t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.sbar .t i{display:block;height:100%;background:var(--ink)}
+.writing{background:var(--soft);border-radius:12px;padding:10px 14px;margin:6px 0;font-size:15px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.names label{font-size:14px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:90vw}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg)}
+.colm{display:inline-grid;gap:2px;font-family:"Baloo 2",Nunito,sans-serif;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums;padding:8px 18px;border-radius:16px;background:var(--soft);margin:4px 0 12px}
+.colm.wr{outline:3px dashed var(--bad)}
+.cr{display:flex;justify-content:flex-end}.cr .d{width:.75em;text-align:center;position:relative}.cr.ln{border-top:3px solid var(--ink);padding-top:2px;min-height:1.1em;color:var(--acc)}
+.d.mk s{text-decoration-thickness:3px;text-decoration-color:var(--acc);color:var(--mut)}.d.mk small{position:absolute;top:-.55em;left:0;right:0;font-size:.48em;color:var(--acc);font-weight:800}
+.colm .cr:first-child{padding-top:.35em}
+.mwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.mans{display:grid;gap:8px}
+.numin{font-size:28px!important;font-weight:800;max-width:180px;text-align:center}.numin.sm{max-width:120px;font-size:22px!important}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:22px;font-weight:800}.bx{border:2px solid var(--ink);border-radius:10px;padding:4px 12px;background:var(--soft)}.cir{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink)}
+.hz{font-size:30px;margin:6px 0}.work{margin-top:12px}.work summary{cursor:pointer;font-weight:700;color:var(--blu);min-height:44px;display:flex;align-items:center}
+.opb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mcard h2{margin-bottom:10px}.steps{margin:6px 0 10px;padding-left:1.3em}.steps li{margin:4px 0}.warn{font-weight:800;color:var(--acc);margin:0}
+.sblock+.sblock{border-top:2px dashed var(--line);margin-top:16px;padding-top:14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<main class="wrap" id="app"><h1>Ulang Kaji Bahasa Melayu</h1><p class="sub">Memuatkan…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ---------- CONTENT: Minggu 1 (original items in the workbook formats) ---------- */
+const K={
+p2:{lvl:"P2",name:"Darjah 2",theme:"Kata Sifat: saiz, rupa dan rasa",mins:"10–12 minit",
+cards:[
+{w:"besar",p:"🐘",m:"big",ex:"Gajah itu sangat besar."},
+{w:"kecil",p:"🐜",m:"small",ex:"Semut itu kecil."},
+{w:"tinggi",p:"🦒",m:"tall",ex:"Zirafah itu tinggi."},
+{w:"panjang",p:"🐍",m:"long",ex:"Ular itu panjang."},
+{w:"manis",p:"🍬",m:"sweet",ex:"Gula-gula itu manis."},
+{w:"masam",p:"🍋",m:"sour",ex:"Buah limau itu masam."},
+{w:"panas",p:"🔥",m:"hot",ex:"Air itu panas."},
+{w:"sejuk",p:"🧊",m:"cold",ex:"Ais itu sejuk."},
+{w:"comel",p:"🐰",m:"cute",ex:"Arnab itu comel."},
+{w:"cantik",p:"🌸",m:"pretty, beautiful",ex:"Bunga itu cantik."}],
+A:[
+{t:"mcq",p:"🐜",q:"Semut itu ___.",o:["kecil","besar","panas","manis"],w:"kecil",x:"Semut ialah haiwan yang kecil. (An ant is small.)"},
+{t:"mcq",p:"🍋",q:"Buah limau itu ___.",o:["masam","tinggi","comel","besar"],w:"masam",x:"Limau rasanya masam. (Lime tastes sour.)"},
+{t:"mcq",p:"🧊",q:"Ais itu ___.",o:["sejuk","panas","panjang","manis"],w:"sejuk",x:"Ais itu sejuk. (Ice is cold.)"},
+{t:"mcq",p:"🦒",q:"Zirafah itu ___.",o:["tinggi","masam","kecil","sejuk"],w:"tinggi",x:"Leher zirafah panjang, jadi zirafah tinggi. (A giraffe is tall.)"},
+{t:"mcq",p:"🌸",q:"Bunga itu ___.",o:["cantik","masam","panas","kecil"],w:"cantik",x:"Bunga itu cantik. (The flower is pretty.)"},
+{t:"mcq",q:"Mana satu bermaksud <i>sweet</i>?",o:["manis","masam","sejuk","besar"],w:"manis",x:"manis = sweet; masam = sour."}],
+B:[
+{t:"mcq",q:"Lawan bagi *besar* ialah ___.",o:["kecil","tinggi","manis","cantik"],w:"besar",x:"besar ↔ kecil (big ↔ small)."},
+{t:"mcq",q:"Lawan bagi *panas* ialah ___.",o:["sejuk","panjang","comel","masam"],w:"panas",x:"panas ↔ sejuk (hot ↔ cold)."},
+{t:"mcq",q:"Lawan bagi *panjang* ialah ___.",o:["pendek","besar","sejuk","comel"],w:"panjang",x:"panjang ↔ pendek (long ↔ short). Perkataan baharu: pendek."},
+{t:"mcq",q:"Ayah minum kopi yang ___.",o:["panas","kecil","tinggi","comel"],w:"panas",x:"Kopi biasanya panas. (Coffee is hot.)"},
+{t:"mcq",q:"Kek hari jadi adik sangat ___.",o:["manis","masam","panjang","sejuk"],w:"manis",x:"Kek rasanya manis. (Cake is sweet.)"},
+{t:"ord",tiles:["Kucing","itu","sangat","comel"],w:"comel",x:"Kucing itu sangat comel. (That cat is very cute.)"},
+{t:"ord",tiles:["Rumah","nenek","sangat","besar"],w:"besar",x:"Rumah nenek sangat besar. (Grandma's house is very big.)"},
+{t:"typ",p:"🐍",q:"Tulis perkataan yang betul: Ular itu ___.",a:["panjang"],w:"panjang",x:"Ular itu panjang. Ejaan: p-a-n-j-a-n-g."}],
+C:[
+{t:"mcq",p:"🐘",q:"Gajah itu ___.",o:["besar","kecil","masam","sejuk"],w:"besar",x:"Gajah itu besar."},
+{t:"mcq",q:"Lawan bagi *kecil* ialah ___.",o:["besar","comel","panas","manis"],w:"kecil",x:"kecil ↔ besar."},
+{t:"mcq",q:"Adik makan ais krim yang ___.",o:["sejuk","panas","tinggi","panjang"],w:"sejuk",x:"Ais krim itu sejuk."},
+{t:"mcq",q:"Mana satu bermaksud <i>cute</i>?",o:["comel","cantik","kecil","manis"],w:"comel",x:"comel = cute; cantik = pretty."},
+{t:"typ",p:"🍋",q:"Tulis perkataan yang betul: Buah limau itu ___.",a:["masam"],w:"masam",x:"Buah limau itu masam."},
+{t:"mcq",q:"Pokok kelapa itu sangat ___.",o:["tinggi","manis","sejuk","masam"],w:"tinggi",x:"Pokok kelapa tinggi."},
+{t:"ord",tiles:["Bunga","itu","sangat","cantik"],w:"cantik",x:"Bunga itu sangat cantik."},
+{t:"mcq",q:"Mana ayat yang betul?",o:["Gula itu manis.","Gula itu masam.","Gula itu sejuk.","Gula itu panjang."],w:"manis",x:"Gula rasanya manis."}]},
+
+p4:{lvl:"P4",name:"Darjah 4",theme:"Seerti, berlawan dan kata gandaan",mins:"15 minit",
+cards:[
+{w:"riang",m:"Seerti: gembira, ceria (cheerful)",ex:"Adik riang kerana mendapat hadiah."},
+{w:"pantas",m:"Seerti: cepat, laju (fast)",ex:"Pelari itu berlari dengan pantas."},
+{w:"tekun",m:"Seerti: rajin, bersungguh-sungguh (diligent)",ex:"Kakak tekun mengulang kaji pelajaran."},
+{w:"lazat",m:"Seerti: sedap, enak (delicious)",ex:"Rendang nenek sangat lazat."},
+{w:"bimbang",m:"Seerti: risau, khuatir (worried)",ex:"Ibu bimbang kerana adik belum pulang."},
+{w:"kemas",m:"Berlawan: selerak (neat ↔ messy)",ex:"Bilik Ali kemas tetapi bilik adiknya selerak."},
+{w:"kedekut",m:"Berlawan: pemurah (stingy ↔ generous)",ex:"Pak Abu pemurah dan tidak kedekut."},
+{w:"lalu-lalang",m:"Kata gandaan: bergerak ke sana ke mari (going back and forth)",ex:"Banyak kereta lalu-lalang di jalan raya."},
+{w:"sayur-mayur",m:"Kata gandaan: pelbagai jenis sayur (all kinds of vegetables)",ex:"Pak Mail menanam sayur-mayur di kebunnya."},
+{w:"bertungkus-lumus",m:"Kata gandaan: bekerja bersungguh-sungguh (to toil, work very hard)",ex:"Mereka bertungkus-lumus menyiapkan projek itu."}],
+A:[
+{t:"mcq",q:"Pilih perkataan seerti: Adik berasa *riang* pada hari jadinya.",o:["gembira","sedih","marah","takut"],w:"riang",x:"riang = gembira."},
+{t:"mcq",q:"Pilih perkataan seerti: Nasi lemak itu sangat *lazat*.",o:["sedap","masin","pahit","mahal"],w:"lazat",x:"lazat = sedap = enak."},
+{t:"mcq",q:"Bilik itu kemas tetapi stor itu ___.",o:["selerak","bersih","rapi","cantik"],w:"kemas",x:"Lawan bagi kemas ialah selerak. Rapi dan bersih ialah seerti kemas."},
+{t:"mcq",q:"Banyak kenderaan ___ di hadapan sekolah pada waktu pagi.",o:["lalu-lalang","sayur-mayur","bertungkus-lumus","gunung-ganang"],w:"lalu-lalang",x:"Kenderaan yang bergerak ke sana ke mari: lalu-lalang."},
+{t:"mcq",q:"Murid yang *tekun* ialah murid yang ___.",o:["rajin dan bersungguh-sungguh","malas belajar","suka bermain","pendiam"],w:"tekun",x:"tekun = rajin, bersungguh-sungguh."}],
+B:[
+{t:"mcq",q:"Pilih perkataan seerti: Kancil itu berlari dengan *pantas*.",o:["laju","perlahan","jauh","lama"],w:"pantas",x:"pantas = laju = cepat. Perlahan ialah lawannya."},
+{t:"mcq",q:"Pilih perkataan seerti: Ayah *bimbang* kerana hujan sangat lebat.",o:["risau","gembira","marah","penat"],w:"bimbang",x:"bimbang = risau = khuatir."},
+{t:"mcq",q:"Pilih perkataan seerti: Abang *tekun* membaca buku di perpustakaan.",o:["rajin","malas","lambat","lemah"],w:"tekun",x:"tekun = rajin."},
+{t:"mcq",q:"Encik Rahman tidak kedekut. Dia seorang yang ___.",o:["pemurah","sombong","garang","malas"],w:"kedekut",x:"Lawan bagi kedekut ialah pemurah."},
+{t:"mcq",q:"Pagi tadi Mira riang tetapi petang ini dia kelihatan ___.",o:["sedih","gembira","ceria","seronok"],w:"riang",x:"Perkataan 'tetapi' memerlukan makna berlawan: riang ↔ sedih. Gembira, ceria dan seronok ialah seerti riang."},
+{t:"mcq",q:"Ibu membeli ___ segar di pasar untuk dimasak.",o:["sayur-mayur","lalu-lalang","bertungkus-lumus","huru-hara"],w:"sayur-mayur",x:"Pelbagai jenis sayur: sayur-mayur."},
+{t:"mcq",q:"Para pekerja ___ menyiapkan jambatan itu sebelum musim hujan.",o:["bertungkus-lumus","lalu-lalang","sayur-mayur","tawar-menawar"],w:"bertungkus-lumus",x:"Bekerja bersungguh-sungguh: bertungkus-lumus."},
+{t:"mcq",q:"Gantikan frasa bergaris dengan sepatah perkataan: Ibu berasa *tidak tenang dan takut sesuatu yang buruk berlaku* apabila adik demam.",o:["bimbang","riang","tekun","kemas"],w:"bimbang",x:"Tidak tenang dan takut sesuatu berlaku = bimbang."},
+{t:"mcq",q:"Gantikan frasa bergaris dengan sepatah perkataan: Pak Kassim seorang yang *tidak suka berkongsi wang atau barangnya*.",o:["kedekut","pemurah","pantas","riang"],w:"kedekut",x:"Tidak suka berkongsi wang = kedekut."},
+{t:"ord",tiles:["Rendang","yang","dimasak","nenek","sangat","lazat"],w:"lazat",x:"Rendang yang dimasak nenek sangat lazat."}],
+C:[
+{t:"clz",w:"",x:"Semak setiap tempat kosong dengan makna ayat.",
+text:"Pada hari Sabtu, keluarga Amin pergi ke pasar. Pasar itu sesak kerana ramai orang [1]. Ibu membeli [2] seperti kangkung dan bayam. Amin berasa [3] kerana dapat membantu ibu. Di rumah, ibu memasak dengan [4] dan hidangan tengah hari itu sungguh [5]. Selepas makan, Amin menyusun pinggan dengan [6] di atas rak.",
+bank:["lalu-lalang","sayur-mayur","riang","pantas","lazat","kemas","kedekut","bimbang"],a:[0,1,2,3,4,5]},
+{t:"mcq",q:"Pilih perkataan seerti: Kuih yang dibuat oleh Mak Cik Siti sangat *enak*.",o:["lazat","masin","pedas","mahal"],w:"lazat",x:"enak = lazat = sedap."},
+{t:"mcq",q:"Dia bukan seorang yang pemurah. Sebaliknya, dia sangat ___.",o:["kedekut","baik","kaya","rajin"],w:"kedekut",x:"Lawan bagi pemurah ialah kedekut."},
+{t:"mcq",q:"Semua murid ___ menyiapkan hiasan kelas sebelum Hari Guru.",o:["bertungkus-lumus","lalu-lalang","sayur-mayur","tawar-menawar"],w:"bertungkus-lumus",x:"Bekerja bersungguh-sungguh: bertungkus-lumus."},
+{t:"mcq",q:"Pilih perkataan seerti: Nenek *bimbang* akan kesihatan datuk.",o:["khuatir","gembira","yakin","tenang"],w:"bimbang",x:"bimbang = khuatir = risau."},
+{t:"typ",q:"Tulis kata lawan bagi *kemas*.",a:["selerak","berselerak","bersepah"],w:"kemas",x:"kemas ↔ selerak (berselerak dan bersepah juga diterima)."},
+{t:"ord",tiles:["Kakak","tekun","mengulang kaji","pelajaran","setiap","malam"],w:"tekun",x:"Kakak tekun mengulang kaji pelajaran setiap malam."}]},
+
+s3:{lvl:"Sec 3",name:"Menengah 3",theme:"Peribahasa, ungkapan dan ayat gramatis",mins:"20 minit",
+cards:[
+{w:"ringan tulang",m:"Rajin bekerja; suka membantu tanpa disuruh.",ex:"Siti ringan tulang; dia selalu membantu ibunya di dapur."},
+{w:"berat mulut",m:"Pendiam; tidak suka bercakap.",ex:"Murid baharu itu berat mulut pada minggu pertama."},
+{w:"buah tangan",m:"Hadiah atau oleh-oleh yang dibawa semasa berkunjung.",ex:"Kami membawa buah tangan semasa menziarahi nenek."},
+{w:"hangat-hangat tahi ayam",m:"Semangat yang tidak kekal lama.",ex:"Azamnya untuk bersenam hanya hangat-hangat tahi ayam."},
+{w:"bagai aur dengan tebing",m:"Saling membantu dan saling memerlukan.",ex:"Dua beradik itu bagai aur dengan tebing."},
+{w:"seperti kacang lupakan kulit",m:"Orang yang lupa asal usul atau jasa orang yang pernah membantunya.",ex:"Jangan jadi seperti kacang lupakan kulit setelah berjaya."},
+{w:"bagai menatang minyak yang penuh",m:"Menjaga atau memelihara dengan penuh kasih sayang.",ex:"Ibu bapanya membesarkannya bagai menatang minyak yang penuh."},
+{w:"bulat air kerana pembetung, bulat manusia kerana muafakat",m:"Kata sepakat dicapai melalui perbincangan.",ex:"Keputusan itu dibuat bersama; bulat air kerana pembetung, bulat manusia kerana muafakat."},
+{w:"dari / daripada",m:"dari: tempat, masa, arah. daripada: orang, perbandingan, asal bahan.",ex:"Dia datang dari Johor. Hadiah itu daripada ibu. Abang lebih tinggi daripada ayah."},
+{w:"Elakkan kelewahan",m:"Jangan gandakan maksud: 'para pelajar' (bukan 'para pelajar-pelajar'); 'sangat indah' atau 'indah sekali' (bukan 'sangat indah sekali').",ex:"Para pelajar berkumpul di dewan. Banyak rumah dibina di situ."}],
+A:[
+{t:"mcq",q:"Apakah maksud *ringan tulang*?",o:["Rajin bekerja","Malas bekerja","Badannya kurus","Cepat penat"],w:"ringan tulang",x:"Ringan tulang = rajin bekerja."},
+{t:"mcq",q:"Apakah maksud *hangat-hangat tahi ayam*?",o:["Semangat yang tidak kekal lama","Sangat marah","Cuaca yang panas","Sangat rajin"],w:"hangat-hangat tahi ayam",x:"Semangat yang cepat hilang."},
+{t:"mcq",q:"Hubungan jiran-jiran di kampung itu ___; mereka sentiasa tolong-menolong.",o:["bagai aur dengan tebing","seperti kacang lupakan kulit","berat mulut","hangat-hangat tahi ayam"],w:"bagai aur dengan tebing",x:"Saling membantu = bagai aur dengan tebing."},
+{t:"mcq",q:"Hadiah itu ___ ibu saudara saya.",o:["daripada","dari"],w:"dari / daripada",x:"Merujuk orang, jadi gunakan 'daripada'."},
+{t:"mcq",q:"Ayat manakah yang BETUL?",o:["Para pelajar berkumpul di dewan.","Para pelajar-pelajar berkumpul di dewan.","Para-para pelajar berkumpul di dewan.","Pelajar-pelajar para berkumpul di dewan."],w:"Elakkan kelewahan",x:"'Para' sudah menunjukkan jamak; jangan gandakan kata nama selepasnya."}],
+B:[
+{t:"mcq",q:"Walaupun pandai, Hafiz ___ dan jarang bertanya di dalam kelas.",o:["berat mulut","ringan tulang","buah tangan","kaki bangku"],w:"berat mulut",x:"Pendiam = berat mulut."},
+{t:"mcq",q:"Setiap kali pulang dari Melaka, ayah membawa dodol sebagai ___.",o:["buah tangan","ringan tulang","berat mulut","tangan terbuka"],w:"buah tangan",x:"Oleh-oleh = buah tangan."},
+{t:"mcq",q:"Setelah kaya, Rizal tidak lagi menghiraukan guru yang pernah membantunya. Dia ___.",o:["seperti kacang lupakan kulit","bagai aur dengan tebing","ringan tulang","bagai menatang minyak yang penuh"],w:"seperti kacang lupakan kulit",x:"Lupa jasa orang = seperti kacang lupakan kulit."},
+{t:"mcq",q:"Puan Aminah menjaga anak tunggalnya ___.",o:["bagai menatang minyak yang penuh","hangat-hangat tahi ayam","seperti kacang lupakan kulit","berat mulut"],w:"bagai menatang minyak yang penuh",x:"Menjaga dengan penuh kasih sayang."},
+{t:"mcq",q:"Keputusan mesyuarat dicapai setelah semua ahli berbincang. Peribahasa yang sesuai ialah ___.",o:["bulat air kerana pembetung, bulat manusia kerana muafakat","bagai aur dengan tebing","seperti kacang lupakan kulit","hangat-hangat tahi ayam"],w:"bulat air kerana pembetung, bulat manusia kerana muafakat",x:"Kata sepakat melalui perbincangan."},
+{t:"mcq",q:"Kereta api itu bertolak ___ Woodlands pada pukul 8 pagi.",o:["dari","daripada"],w:"dari / daripada",x:"Merujuk tempat: 'dari'."},
+{t:"mcq",q:"Abang lebih tinggi ___ ayah.",o:["daripada","dari"],w:"dari / daripada",x:"Perbandingan: 'daripada'."},
+{t:"mcq",q:"Pilih pembetulan bagi: 'Pemandangan di puncak bukit itu sangat indah sekali.'",o:["Pemandangan di puncak bukit itu sangat indah.","Pemandangan di puncak bukit itu sangat-sangat indah sekali.","Pemandangan di puncak bukit itu amat sangat indah.","Pemandangan di puncak bukit itu indah sekali sangat."],w:"Elakkan kelewahan",x:"Gunakan 'sangat' ATAU 'sekali', bukan kedua-duanya."},
+{t:"mcq",q:"Pilih pembetulan bagi: 'Banyak rumah-rumah di kampung itu dibina daripada kayu.'",o:["Banyak rumah di kampung itu dibina daripada kayu.","Banyak rumah-rumah di kampung itu dibina dari kayu.","Rumah-rumah banyak di kampung itu dibina daripada kayu.","Banyak-banyak rumah di kampung itu dibina daripada kayu."],w:"Elakkan kelewahan",x:"'Banyak' sudah jamak, jadi tidak perlu 'rumah-rumah'. 'Daripada kayu' betul kerana merujuk asal bahan."},
+{t:"mcq",q:"Minatnya terhadap gitar ___; selepas dua minggu dia berhenti berlatih.",o:["hangat-hangat tahi ayam","ringan tulang","bagai aur dengan tebing","buah tangan"],w:"hangat-hangat tahi ayam",x:"Semangat yang tidak kekal lama."}],
+C:[
+{t:"mcq",q:"Apakah maksud *bagai aur dengan tebing*?",o:["Saling membantu dan memerlukan","Selalu bergaduh","Tinggal berjauhan","Tidak mengenang jasa"],w:"bagai aur dengan tebing",x:"Saling membantu."},
+{t:"mcq",q:"Apakah maksud *berat mulut*?",o:["Pendiam","Suka bercakap","Suka makan","Bercakap kasar"],w:"berat mulut",x:"Pendiam, tidak suka bercakap."},
+{t:"mcq",q:"Aisyah sangat ___; tanpa disuruh dia membasuh pinggan selepas makan.",o:["ringan tulang","berat mulut","hangat-hangat tahi ayam","seperti kacang lupakan kulit"],w:"ringan tulang",x:"Rajin tanpa disuruh."},
+{t:"mcq",q:"Ali pulang ___ Johor Bahru semalam.",o:["dari","daripada"],w:"dari / daripada",x:"Tempat: 'dari'."},
+{t:"mcq",q:"Surat itu ___ pengetua sekolah.",o:["daripada","dari"],w:"dari / daripada",x:"Orang: 'daripada'."},
+{t:"mcq",q:"Ayat manakah yang BETUL?",o:["Mereka berbincang dengan teliti.","Mereka-mereka berbincang dengan teliti.","Para mereka berbincang dengan teliti.","Mereka semua-semua berbincang dengan teliti."],w:"Elakkan kelewahan",x:"'Mereka' sudah jamak, jadi jangan digandakan."},
+{t:"mcq",q:"Apakah maksud *bagai menatang minyak yang penuh*?",o:["Menjaga dengan penuh kasih sayang","Membawa barang yang berat","Membazir minyak","Bekerja dengan cuai"],w:"bagai menatang minyak yang penuh",x:"Menjaga dengan penuh kasih sayang."},
+{t:"mcq",q:"Faizal melupakan sahabat yang membantunya ketika susah. Dia bersikap ___.",o:["seperti kacang lupakan kulit","bagai aur dengan tebing","ringan tulang","berat mulut"],w:"seperti kacang lupakan kulit",x:"Lupa jasa orang."},
+{t:"typ",q:"Lengkapkan peribahasa: Bulat air kerana pembetung, bulat manusia kerana ___.",a:["muafakat"],w:"bulat air kerana pembetung, bulat manusia kerana muafakat",x:"…bulat manusia kerana muafakat."},
+{t:"typ",q:"Lengkapkan peribahasa: Seperti kacang lupakan ___.",a:["kulit"],w:"seperti kacang lupakan kulit",x:"Seperti kacang lupakan kulit."},
+{t:"wri",q:"Tulis SATU ayat kamu sendiri menggunakan peribahasa 'bagai aur dengan tebing' atau 'ringan tulang'. Sekurang-kurangnya 10 perkataan.",min:10,w:""}]}
+};
+/* ---------- MATHS: P2 Week 1, subtraction with borrowing ---------- */
+const M={
+p2:{lvl:"P2",name:"Primary 2",theme:"Subtraction with borrowing",mins:"12 min",
+cards:[
+{title:"Top digit too small? Borrow a ten.",a:53,b:16,op:"-",m:{1:"4",0:"13"},r:"37",
+ steps:["Ones: 3 − 6? 3 is smaller than 6, so we cannot.","Borrow 1 ten: 5 tens become 4 tens.","The ten joins the ones: 3 ones become 13 ones.","13 − 6 = 7. Then tens: 4 − 1 = 3.","Answer: 37."],warn:"Always start with the TOP number."},
+{title:"The trap: taking the small digit from the big one",a:53,b:16,op:"-",r:"43",wrong:true,
+ steps:["Ali did 6 − 3 = 3 in the ones. That is upside down.","He also left the tens as 5, so he got 5 − 1 = 4.","43 is wrong. The right answer is 37."],warn:"Never swap the digits. If the top digit is smaller, borrow."},
+{title:"Check by adding back",a:37,b:16,op:"+",r:"53",
+ steps:["Answer + the number you took away = the number you started with.","37 + 16 = 53. It matches, so 53 − 16 = 37 is correct."],warn:"Use this check whenever you are unsure."},
+{title:"Same idea with hundreds",a:352,b:128,op:"-",m:{1:"4",0:"12"},r:"224",
+ steps:["Ones: 2 − 8? Too small, so borrow from the tens.","5 tens become 4 tens; 2 ones become 12 ones.","12 − 8 = 4. Tens: 4 − 2 = 2. Hundreds: 3 − 1 = 2.","Answer: 224. The hundreds did not need to change."],warn:"Only the column you borrowed from goes down by 1."}],
+A:[
+{t:"stp",a:85,b:49,op:"-",w:"85 − 49",x:"85 − 49 = 36. Borrow, change 8 tens to 7, then 15 − 9 = 6 and 7 − 4 = 3.",steps:[
+ {p:"Look at the ones. Can we take 9 away from 5?",o:["No, 5 is smaller, so we borrow","Yes, 9 − 5 = 4"],a:"No, 5 is smaller, so we borrow",h:"Always start with the TOP number. 5 is smaller than 9."},
+ {p:"Borrow 1 ten. How many tens are left in 85?",a:"7",h:"8 tens take away 1 ten.",m:{1:"7"}},
+ {p:"The borrowed ten joins the 5 ones. How many ones now?",a:"15",h:"10 + 5.",m:{1:"7",0:"15"}},
+ {p:"Ones: 15 − 9 = ?",a:"6",h:"Count up from 9 to 15.",m:{1:"7",0:"15"}},
+ {p:"Tens: 7 − 4 = ?",a:"3",h:"Use the NEW tens digit, 7.",m:{1:"7",0:"15"},r:"6"},
+ {p:"So 85 − 49 = ?",a:"36",h:"Tens digit, then ones digit.",m:{1:"7",0:"15"},r:"36"}]},
+{t:"mcq",q:"Ali wrote 53 − 16 = 43. What did he do wrong?",o:["He took 3 from 6 instead of borrowing","He added instead of subtracting","He forgot the hundreds","Nothing, 43 is correct"],w:"spot the mistake",x:"3 is smaller than 6, so borrow: 13 − 6 = 7 and 4 − 1 = 3. The answer is 37."},
+{t:"col",a:62,b:27,op:"-"},{t:"col",a:40,b:18,op:"-"},{t:"col",a:91,b:45,op:"-"},{t:"col",a:74,b:38,op:"-"}],
+B:[
+{t:"col",a:83,b:56,op:"-"},{t:"col",a:50,b:24,op:"-"},{t:"col",a:66,b:29,op:"-"},
+{t:"col",a:352,b:128,op:"-"},{t:"col",a:645,b:219,op:"-"},{t:"col",a:786,b:452,op:"-"},
+{t:"mcq",q:"Mei wrote 352 − 128 = 234. What went wrong?",o:["She borrowed but did not change 5 tens to 4 tens","12 − 8 is not 4","3 − 1 is not 2","Nothing, 234 is correct"],w:"spot the mistake",x:"After borrowing, the tens become 4: 4 − 2 = 2. The answer is 224."},
+{t:"mcq",q:"Which addition checks that 73 − 48 = 25?",o:["25 + 48","25 + 73","73 + 48","48 − 25"],w:"check by adding",x:"Answer + the number taken away: 25 + 48 = 73."},
+{t:"num",q:"Write in numerals: two hundred and six",ans:206,w:"two hundred and six → 206",bug:{26:"zero",2006:"concat"},x:"206: 2 hundreds, 0 tens, 6 ones. The 0 keeps the tens place."},
+{t:"num",q:"901 = ___ + 0 + 1",ans:900,w:"901 = 900 + 0 + 1",bug:{9:"digitval",90:"digitval"},x:"The 9 is in the hundreds place, so it is worth 900."},
+{t:"wp",q:"A shop had 92 balloons. It sold 57 balloons. How many balloons were left?",a:92,b:57,op:"-",u:"balloons"},
+{t:"wp",q:"Mei Ling has 45 stickers. Her brother has 28 fewer stickers than her. How many stickers does her brother have?",a:45,b:28,op:"-",u:"stickers"}],
+C:[
+{t:"col",a:73,b:48,op:"-"},{t:"col",a:60,b:37,op:"-"},{t:"col",a:95,b:59,op:"-"},
+{t:"col",a:461,b:237,op:"-"},{t:"col",a:580,b:145,op:"-"},{t:"col",a:713,b:308,op:"-"},{t:"col",a:732,b:415,op:"-"},
+{t:"num",q:"Write in numerals: three hundred and four",ans:304,w:"three hundred and four → 304",bug:{34:"zero",3004:"concat"},x:"304: 3 hundreds, 0 tens, 4 ones."},
+{t:"num",q:"607 = ___ + 0 + 7",ans:600,w:"607 = 600 + 0 + 7",bug:{6:"digitval",60:"digitval"},x:"The 6 is in the hundreds place, so it is worth 600."},
+{t:"wp",q:"There were 84 children in the hall. 39 children went out. How many children were left in the hall?",a:84,b:39,op:"-",u:"children"},
+{t:"wp",q:"A book has 215 pages. Sam has read 136 pages. How many pages are left for him to read?",a:215,b:136,op:"-",u:"pages"},
+{t:"wp",q:"Ben had 56 marbles. He won 32 more marbles. How many marbles does he have now?",a:56,b:32,op:"+",u:"marbles"}]}};
+
+const DAYS={bm:{A:"Isnin · Kenal",B:"Rabu · Guna",C:"Khamis · Uji"},math:{A:"Tuesday · Learn",B:"Friday · Practise",C:"Saturday · Test"}};
+const DESC={bm:{A:"Belajar perkataan baharu, kemudian cuba soalan ringkas.",B:"Latihan menggunakan perkataan dalam ayat.",C:"Ujian tanpa bantuan. Markah ini menentukan sama ada kamu naik ke peringkat seterusnya."},
+ math:{A:"Watch how borrowing works, then try with help.",B:"Practise subtraction with borrowing, plus word problems.",C:"Test with no hints. This score decides if you move on."}};
+const SUBJ={bm:"Bahasa Melayu",math:"Maths"};
+const TX={bm:{back:"↺ Tukar",quit:"← Keluar",week:"Minggu 1",start:"Mula",order:"Buat mengikut urutan A → B → C. Soalan yang salah akan keluar semula dalam sesi seterusnya.",q:"Soalan",of:"/",rev:"Ulang semula",card:"Kad",prev:"← Sebelum",begin:"Mula soalan →",next:"Seterusnya →",results:"Lihat keputusan",right:"betul",great:"Hebat! Teruskan.",tried:"Bagus kerana mencuba. Soalan yang salah akan keluar semula.",sending:"Menghantar keputusan…",done:"Selesai",review:"Semak semula",sent:"Keputusan sudah dihantar kepada Ibu.",local:"Belum dihantar. Akan dihantar apabila ada internet.",g:["Belum diuji","Sedia untuk Minggu 2","Ulang yang salah dahulu","Ulang Minggu 1"]},
+ math:{back:"↺ Switch",quit:"← Exit",week:"Week 1",start:"Start",order:"Do them in order: A → B → C. Questions you get wrong come back in the next session.",q:"Question",of:"of",rev:"Try again",card:"Card",prev:"← Back",begin:"Start questions →",next:"Next →",results:"See results",right:"correct",great:"Great work! Keep going.",tried:"Good try. The ones you got wrong will come back next session.",sending:"Sending results…",done:"Done",review:"Let's look again",sent:"Results sent to Mum.",local:"Not sent yet. Will send when you are online.",g:["Not tested yet","Ready for Week 2","Redo the wrong ones first","Repeat Week 1"]}};
+const t=k=>TX[(cur&&cur.subj)||"bm"][k];
+const KIDS=["p2","p4","s3"];
+const BANK={bm:K,math:M};
+const C_=(k,subj)=>BANK[subj][k];
+const BYID={};
+for(const subj of ["bm","math"])for(const k of KIDS){const c=C_(k,subj);if(!c)continue;
+  for(const s of "ABC")c[s].forEach((q,i)=>{q.id=(subj==="math"?"m":"")+k+s+(i+1);q.subj=subj;
+    if(q.t==="col"||q.t==="wp"||q.t==="stp"){q.ans=q.op==="-"?q.a-q.b:q.a+q.b;if(!q.w)q.w=`${q.a} ${q.op==="-"?"−":"+"} ${q.b}`}
+    BYID[q.id]=q})}
+const subjsOf=k=>["bm","math"].filter(s=>C_(k,s));
+
+/* ---------- maths: misconception detection ---------- */
+const BUGS={zero:"Lost the zero (e.g. 206 written as 26)",concat:"Wrote the parts side by side (e.g. 2006)",digitval:"Wrote the digit, not its value (9 instead of 900)",sfl:"Took the smaller digit from the bigger one",nodec:"Borrowed but did not reduce the next column",nocarry:"Forgot to carry",drophund:"Left out the hundreds",reverse:"Digits in the wrong order",wrongop:"Chose the wrong operation (+ or −)",other:"Other slip"};
+const BUGMSG={zero:"You left out the zero. A number in the hundreds always has 3 digits.",concat:"Don't write 200 and 6 side by side. Two hundred and six = 2 hundreds, 0 tens, 6 ones = 206.",digitval:"Look at the place. In the hundreds place the digit is worth hundreds.",sfl:"You took the smaller digit from the bigger one. Always start with the TOP number. If it is too small, borrow a ten.",
+ nodec:"You borrowed, but forgot to make the next column one less.",nocarry:"You forgot to carry the ten into the next column.",
+ drophund:"You left out the hundreds digit.",reverse:"Your digits are in the wrong order.",
+ wrongop:"Read the question again. Does the amount get bigger or smaller?",other:"Check each column again, starting from the ones."};
+function bugOf(a,b,op,g){
+  const c=op==="-"?a-b:a+b,L=Math.max(String(a).length,String(b).length);
+  const D=n=>String(n).padStart(L,"0").split("").map(Number).reverse();const A=D(a),B=D(b);
+  if(op==="-"){const sfl=+A.map((x,i)=>Math.abs(x-B[i])).reverse().join("");
+    const nodec=+A.map((x,i)=>x<B[i]?x+10-B[i]:x-B[i]).reverse().join("");
+    if(g===sfl)return"sfl";if(g===nodec)return"nodec"}
+  else{const nc=+A.map((x,i)=>(x+B[i])%10).reverse().join("");if(g===nc)return"nocarry"}
+  if(c>=100&&g===c%100)return"drophund";
+  if(String(g).length>1&&String(g).split("").reverse().join("")===String(c))return"reverse";
+  return"other";
+}
+function colHTML(a,b,op,o={}){
+  const L=Math.max(String(a).length,String(b).length),A=String(a).padStart(L," ").split(""),B=String(b).padStart(L," ").split("");
+  const m=o.m||{},r=(o.r||"").padStart(L," ").split("");
+  const top=A.map((d,i)=>{const pos=L-1-i,nm=m[pos];return nm?`<span class="d mk"><small>${esc(nm)}</small><s>${esc(d)}</s></span>`:`<span class="d">${d===" "?"":esc(d)}</span>`}).join("");
+  return`<div class="colm ${o.wrong?"wr":""}" role="img" aria-label="${a} ${op==="-"?"minus":"plus"} ${b}"><div class="cr"><span class="d"></span>${top}</div>
+  <div class="cr"><span class="d op">${op==="-"?"−":"+"}</span>${B.map(d=>`<span class="d">${d===" "?"":esc(d)}</span>`).join("")}</div>
+  <div class="cr ln"><span class="d"></span>${r.map(d=>`<span class="d">${d===" "?"":esc(d)}</span>`).join("")}</div></div>`;
+}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>s.replace(/\*([^*]+)\*/g,"<u>$1</u>"); // own content only
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+/* ---------- storage: this device + Ibu's Google Sheet ---------- */
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbz8xmyASC9iDcWXey_yPc2_QVobZ5b4on39VLjD_4qgPGRE44Y4a7zUmn5X-YHKGhEZXA/exec";
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let attempts=LS.get("ulangkaji-attempts",[]),me=LS.get("ulangkaji-me",""),code=LS.get("ulangkaji-code","");
+const live=()=>/^https:\/\//.test(SCRIPT_URL);
+async function post(a){
+  const body=JSON.stringify({...a,answers:undefined,code,bugs:Object.fromEntries(Object.entries(a.bugs||{}).map(([k,n])=>[BUGS[k]||k,n]))});
+  try{const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});const j=await r.json();return j.ok?"ok":(j.error||"fail")}
+  catch(e){try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});return"ok"}catch(e2){return"offline"}}
+}
+async function flush(){if(!live())return;const q=LS.get("ulangkaji-pending",[]);if(!q.length)return;const left=[];for(const a of q){if(await post(a)==="offline")left.push(a)}LS.set("ulangkaji-pending",left)}
+async function saveAttempt(a){
+  attempts=[a,...attempts.filter(x=>x.id!==a.id)].slice(0,300);LS.set("ulangkaji-attempts",attempts);
+  if(!live())return false;
+  const r=await post(a);
+  if(r==="offline"){LS.set("ulangkaji-pending",[...LS.get("ulangkaji-pending",[]),a]);return false}
+  if(r==="code"){code="";LS.set("ulangkaji-code","");return false}
+  return r==="ok";
+}
+const kidName=(k,subj="bm")=>C_(k,subj).name;
+
+/* ---------- audio ---------- */
+let ttsP=null;
+async function speak(text){
+  try{ttsP=ttsP||claude.use("tts");const t=await ttsP;if(t){await t.speak(text,{language:"ms",rate:.9});return}}catch(e){}
+  try{const v=speechSynthesis.getVoices().find(v=>/^(ms|id)/i.test(v.lang));if(!v){toast("Audio Bahasa Melayu tidak tersedia pada peranti ini.");return}
+    const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("Audio tidak tersedia.")}
+}
+
+/* ---------- derived ---------- */
+const subjOfA=a=>a.subject||"bm";
+const latest=(k,s,subj)=>attempts.filter(a=>a.kid===k&&a.session===s&&subjOfA(a)===subj).sort((a,b)=>b.ts-a.ts)[0];
+const pct=a=>a&&a.max?Math.round(100*a.score/a.max):null;
+function gate(p,subj="bm"){const G=TX[subj].g;if(p==null)return[G[0],"y"];if(p>=80)return[G[1],"g"];if(p>=60)return[G[2],"y"];return[G[3],"r"]}
+const recent=(k,subj)=>{const wk=Date.now()-7*864e5;return attempts.filter(a=>a.kid===k&&subjOfA(a)===subj&&a.ts>wk)};
+function tally(list,key){const m={};for(const a of list){const v=a[key];if(Array.isArray(v))v.forEach(w=>{if(w)m[w]=(m[w]||0)+1});else if(v&&typeof v==="object")for(const[x,n]of Object.entries(v))m[x]=(m[x]||0)+(+n||0)}return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+
+/* ---------- views ---------- */
+let view="home",cur=null;
+function render(){if(!code)return codeView();if(view==="home")home();else if(view==="kid")kidView()}
+const dotsFor=(k,subj)=>[..."ABC"].map(s=>{const a=latest(k,s,subj);return`<span class="dot ${a?"done":""}"><b>${s} ${a?pct(a)+"%":"—"}</b>${esc(DAYS[subj][s].split(" · ")[1])}</span>`}).join("");
+function home(){
+  app.innerHTML=`<div class="top"><div><h1>Ulang Kaji</h1><p class="sub">Siapa kamu? Who are you? Pilih kad kamu. Peranti ini akan ingat.</p></div></div>
+  <div class="kids">${KIDS.map(k=>{const c=K[k];return`<button class="kid" data-k="${k}"><span class="lvl">${esc(c.lvl)}</span><h2>${esc(c.name)}</h2>
+  ${subjsOf(k).map(subj=>`<span class="sub"><b>${esc(SUBJ[subj])}</b> · ${esc(C_(k,subj).theme)}</span><span class="dots">${dotsFor(k,subj)}</span>`).join("")}</button>`}).join("")}</div>`;
+  app.querySelectorAll(".kid").forEach(b=>b.onclick=()=>{me=b.dataset.k;LS.set("ulangkaji-me",me);cur={kid:me,subj:"bm"};view="kid";render();scrollTo(0,0)});
+}
+function codeView(){
+  app.innerHTML=`<div class="col"><div class="card"><h1>Ulang Kaji</h1><p>Masukkan kod keluarga. Tanya Ibu.<br><span class="sub">Type the family code. Ask Mum.</span></p>
+  <input type="text" id="fc" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Kod keluarga"><p class="note" id="fcm" role="status"></p>
+  <div class="row"><button class="btn pri" id="fcb">Masuk · Enter</button></div></div></div>`;
+  const i=$("#fc"),m=$("#fcm");i.focus();
+  const go=async()=>{const v=i.value.trim();if(!v){m.textContent="Tulis kod dahulu. Type the code first.";return}
+    m.textContent="Menyemak… Checking…";let ok=true;
+    if(live()){try{const r=await fetch(SCRIPT_URL+"?check="+encodeURIComponent(v));const j=await r.json();ok=!!j.ok}catch(e){ok=true}}
+    if(!ok){m.textContent="Kod salah. Wrong code. Try again.";return}
+    code=v;LS.set("ulangkaji-code",code);render()};
+  $("#fcb").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function kidView(){
+  const k=cur.kid,subj=cur.subj,c=C_(k,subj),ss=subjsOf(k);
+  app.innerHTML=`<div class="col"><div class="top"><button class="btn" id="back">${t("back")}</button><span class="badge">${esc(c.lvl)}</span></div>
+  ${ss.length>1?`<div class="tabs" role="tablist">${ss.map(s=>`<button class="tab ${s===subj?"on":""}" role="tab" aria-selected="${s===subj}" data-sj="${s}">${esc(SUBJ[s])}</button>`).join("")}</div>`:""}
+  <div class="card"><h1>${esc(kidName(k,subj))}</h1><p class="sub">${esc(SUBJ[subj])} · ${t("week")} · ${esc(c.theme)} · ${esc(c.mins)}</p>
+  <div class="sess">${[..."ABC"].map(s=>{const a=latest(k,s,subj);return`<button class="srow" data-s="${s}"><span class="let">${s}</span><span class="meta"><b>${esc(DAYS[subj][s])}</b><br><span class="sub">${esc(DESC[subj][s])}</span></span><span class="sc">${a?pct(a)+"%":t("start")}</span></button>`}).join("")}</div>
+  <p class="note">${t("order")}</p></div></div>`;
+  $("#back").onclick=()=>{view="home";render()};
+  app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur={kid:k,subj:b.dataset.sj};render()});
+  app.querySelectorAll(".srow").forEach(b=>b.onclick=()=>start(k,b.dataset.s,subj));
+}
+
+/* ---------- session engine ---------- */
+function start(k,s,subj){
+  let items=C_(k,subj)[s].map(q=>({...q}));
+  const prev=s==="B"?"A":s==="C"?"B":null;
+  if(prev){const a=latest(k,prev,subj);const back=(a?.wrong||[]).map(id=>BYID[id]).filter(q=>q&&q.t!=="clz"&&q.t!=="wri"&&q.t!=="stp").slice(0,3);
+    items=items.concat(back.map(q=>({...q,rev:true})))}
+  cur={kid:k,subj,s,items,i:0,score:0,max:0,missed:[],wrong:[],bugs:{},answers:[],writing:"",fb:s!=="C",phase:s==="A"?"cards":"q",ci:0};
+  view="run";runView();
+}
+function runView(){
+  const c=C_(cur.kid,cur.subj);cur.lock=false;
+  if(cur.phase==="cards")return cardView(c);
+  if(cur.i>=cur.items.length)return finish();
+  const q=cur.items[cur.i],n=cur.items.length,L="ABCDEFGH";
+  const head=`<div class="col"><div class="top"><button class="btn" id="quit">${t("quit")}</button><span class="sub">${esc(c.lvl)} · ${esc(SUBJ[cur.subj])} · ${esc(DAYS[cur.subj][cur.s])}</span></div>
+  <div class="bar"><i style="width:${Math.round(100*cur.i/n)}%"></i></div><div class="card"><div class="qn">${t("q")} ${cur.i+1} ${t("of")} ${n}${q.rev?" · "+t("rev"):""}</div>`;
+  const pic=q.p?`<span class="pic" aria-hidden="true">${q.p}</span>`:"";
+  let body="";
+  if(q.t==="mcq"){cur.opts=shuffle(q.o);
+    body=`<div class="q">${pic}${fmt(q.q)}</div><div class="opts">${cur.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="n">(${j+1})</span>${esc(o)}</button>`).join("")}</div>`}
+  else if(q.t==="ord"){cur.bank=shuffle(q.tiles.map((w,j)=>({w,j})));cur.built=[];
+    body=`<div class="q">Susun perkataan menjadi ayat yang betul.</div><div class="tiles ans" id="built" aria-label="Ayat kamu"></div><div class="tiles" id="bank"></div><div class="row"><button class="btn pri" id="chk">Semak</button><button class="btn" id="rst">Mula semula</button></div>`}
+  else if(q.t==="typ"){body=`<div class="q">${pic}${fmt(q.q)}</div><input type="text" id="inp" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Jawapan"><div class="row"><button class="btn pri" id="chk">Semak</button></div>`}
+  else if(q.t==="clz"){body=`<div class="q">Isi tempat kosong dengan perkataan yang paling sesuai.</div><div class="bank">${q.bank.map((w,j)=>`<span>(${L[j]}) ${esc(w)}</span>`).join("")}</div>
+    <p class="passage">${esc(q.text).replace(/\[(\d)\]/g,(m,d)=>`<select data-b="${d-1}" aria-label="Tempat kosong ${d}"><option value="">(${d}) pilih</option>${q.bank.map((w,j)=>`<option value="${j}">${L[j]}: ${esc(w)}</option>`).join("")}</select>`)}</p><div class="row"><button class="btn pri" id="chk">Semak</button></div>`}
+  else if(q.t==="wri"){body=`<div class="q">${fmt(q.q)}</div><textarea id="txt" aria-label="Ayat kamu"></textarea><div class="row"><button class="btn pri" id="chk">Hantar</button><span class="sub" id="wc">0 perkataan</span></div>`}
+  else if(q.t==="col"){const hz=`<div class="eq hz"><span>${q.a} ${q.op==="-"?"−":"+"} ${q.b} =</span><input type="text" id="inp" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="numin sm" aria-label="Answer"></div>`;
+    body=`<div class="q">${q.op==="-"?"Subtract.":"Add."}</div>${cur.s==="A"?`<div class="mwrap">${colHTML(q.a,q.b,q.op)}</div>`:""}${hz}${cur.s==="B"?`<details class="work"><summary>Show the column to help me</summary>${colHTML(q.a,q.b,q.op)}</details>`:""}<div class="row"><button class="btn pri" id="chk">Check</button></div>`}
+  else if(q.t==="num"){body=`<div class="q">${esc(q.q)}</div><div class="eq"><input type="text" id="inp" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="numin sm" aria-label="Answer"></div><div class="row"><button class="btn pri" id="chk">Check</button></div>`}
+  else if(q.t==="wp"){cur.op=null;body=`<div class="q">${esc(q.q)}</div><p class="sub">1. Choose the operation</p><div class="row" style="margin-top:0"><button class="btn opb" data-op="+" aria-pressed="false">+ Add</button><button class="btn opb" data-op="-" aria-pressed="false">− Subtract</button></div>
+    <p class="sub">2. Work it out</p><div class="eq"><span class="bx">${q.a}</span><span class="cir" id="opc">?</span><span class="bx">${q.b}</span><span>=</span><input type="text" id="inp" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="numin sm" aria-label="Answer"><span class="sub">${esc(q.u)}</span></div><div class="row"><button class="btn pri" id="chk">Check</button></div>`}
+  else if(q.t==="stp"){cur.sti=0;cur.stpOk=true;body=`<div class="q">Let's do ${q.a} − ${q.b} together.</div><div id="stp"></div>`}
+  app.innerHTML=head+body+`<div id="fb"></div></div></div>`;
+  $("#quit").onclick=()=>{view="kid";render()};
+  if((q.t==="mcq"||q.t==="typ")&&cur.kid==="p2"&&cur.subj==="bm"){const b=document.createElement("button");b.className="spk";b.innerHTML=SPK;b.setAttribute("aria-label","Dengar soalan");b.onclick=()=>speak(q.q.replace(/\*|_+/g," ").replace(/<[^>]+>/g,""));$(".q").prepend(b)}
+  wire(q);
+}
+function numVal(i){const v=i.value.replace(/\s/g,"");return /^\d+$/.test(v)?+v:null}
+function wire(q){
+  if(q.t==="mcq")app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(cur.lock)return;cur.lock=true;const pick=cur.opts[+b.dataset.j],ok=pick===q.o[0];
+    if(cur.fb)app.querySelectorAll(".opt").forEach(x=>{const v=cur.opts[+x.dataset.j];if(v===q.o[0])x.classList.add("ok");else if(x===b)x.classList.add("no")});else b.classList.add("pick");
+    mark(q,ok,pick)});
+  if(q.t==="ord"){const draw=()=>{$("#built").innerHTML=cur.built.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.w)}</button>`).join("");$("#bank").innerHTML=cur.bank.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.w)}</button>`).join("");
+      $("#built").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(cur.lock)return;cur.bank.push(cur.built.splice(+b.dataset.i,1)[0]);draw()});
+      $("#bank").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(cur.lock)return;cur.built.push(cur.bank.splice(+b.dataset.i,1)[0]);draw()})};draw();
+    $("#rst").onclick=()=>{if(cur.lock)return;cur.bank=shuffle(cur.bank.concat(cur.built));cur.built=[];draw()};
+    $("#chk").onclick=()=>{if(cur.lock)return;if(cur.bank.length){toast("Gunakan semua perkataan dahulu.");return}cur.lock=true;const s=cur.built.map(t=>t.w).join(" ");mark(q,norm(s)===norm(q.tiles.join(" ")),s)}}
+  if(q.t==="typ"){const i=$("#inp");i.focus();const go=()=>{if(cur.lock)return;if(!i.value.trim()){toast("Tulis jawapan dahulu.");return}cur.lock=true;i.disabled=true;mark(q,q.a.includes(norm(i.value)),i.value)};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="col"){const i=$("#inp");i.focus();const go=()=>{if(cur.lock)return;const g=numVal(i);if(g==null){toast("Type a number first.");return}cur.lock=true;i.disabled=true;
+      const ok=g===q.ans;mark(q,ok,g,ok?null:bugOf(q.a,q.b,q.op,g))};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="num"){const i=$("#inp");i.focus();const go=()=>{if(cur.lock)return;const g=numVal(i);if(g==null){toast("Type a number first.");return}cur.lock=true;i.disabled=true;
+      const ok=g===q.ans;mark(q,ok,g,ok?null:(q.bug[g]||"other"))};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="wp"){app.querySelectorAll(".opb").forEach(b=>b.onclick=()=>{if(cur.lock)return;cur.op=b.dataset.op;app.querySelectorAll(".opb").forEach(x=>{x.classList.toggle("pri",x===b);x.setAttribute("aria-pressed",x===b)});$("#opc").textContent=cur.op==="-"?"−":"+"});
+    const i=$("#inp");const go=()=>{if(cur.lock)return;if(!cur.op){toast("Choose + or − first.");return}const g=numVal(i);if(g==null){toast("Type a number first.");return}cur.lock=true;i.disabled=true;
+      const ok=cur.op===q.op&&g===q.ans;let bug=null;if(!ok)bug=cur.op!==q.op?"wrongop":bugOf(q.a,q.b,q.op,g);mark(q,ok,`${q.a} ${cur.op} ${q.b} = ${g}`,bug)};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="stp")stepDraw(q);
+  if(q.t==="clz")$("#chk").onclick=()=>{if(cur.lock)return;const sels=[...app.querySelectorAll(".passage select")];if(sels.some(s=>s.value==="")){toast("Isi semua tempat kosong dahulu.");return}
+    cur.lock=true;let right=0;const miss=[];sels.forEach(s=>{const b=+s.dataset.b,ok=+s.value===q.a[b];if(ok)right++;else miss.push(q.bank[q.a[b]]);s.disabled=true;if(cur.fb)s.classList.add(ok?"ok":"no")});
+    cur.score+=right;cur.max+=sels.length;cur.missed.push(...miss);if(miss.length)cur.wrong.push(q.id);
+    cur.answers.push({id:q.id,ok:right===sels.length,given:right+"/"+sels.length});
+    if(!cur.fb){next();return}
+    showFb(right===sels.length,`${right} daripada ${sels.length} betul.`+(miss.length?` Jawapan yang terlepas: ${miss.join(", ")}.`:""))};
+  if(q.t==="wri"){const t=$("#txt"),wc=()=>t.value.trim()?t.value.trim().split(/\s+/).length:0;t.oninput=()=>$("#wc").textContent=wc()+" perkataan";
+    $("#chk").onclick=()=>{if(cur.lock)return;if(wc()<q.min){toast(`Sekurang-kurangnya ${q.min} perkataan.`);return}cur.lock=true;t.disabled=true;cur.writing=t.value.trim();showFb(true,"Terima kasih! Ibu akan membaca ayat kamu.")}}
+}
+function stepDraw(q){
+  const st=q.steps[cur.sti],box=$("#stp");
+  box.innerHTML=`${colHTML(q.a,q.b,q.op,{m:st.m||{},r:st.r||""})}<p class="q" style="font-size:20px">Step ${cur.sti+1} of ${q.steps.length}: ${esc(st.p)}</p>
+  ${st.o?`<div class="opts">${st.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div>`:`<div class="row" style="margin-top:0"><input type="text" id="sin" inputmode="numeric" class="numin sm" aria-label="Answer"><button class="btn pri" id="sok">Check</button></div>`}<p class="note" id="hint"></p>`;
+  const take=g=>{if(String(g).trim()===st.a){cur.sti++;if(cur.sti>=q.steps.length){box.innerHTML=colHTML(q.a,q.b,q.op,{m:st.m||{},r:String(q.ans)});mark(q,cur.stpOk,"guided")}else stepDraw(q)}
+    else{cur.stpOk=false;$("#hint").textContent="Not yet. Hint: "+st.h}};
+  if(st.o)box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>take(st.o[+b.dataset.j]));
+  else{const i=$("#sin");i.focus();$("#sok").onclick=()=>take(i.value);i.onkeydown=e=>{if(e.key==="Enter")take(i.value)}}
+}
+function mark(q,ok,given,bug){
+  cur.max++;if(ok)cur.score++;else{cur.missed.push(q.w);cur.wrong.push(q.id);if(bug)cur.bugs[bug]=(cur.bugs[bug]||0)+1}
+  cur.answers.push({id:q.id,ok,given:String(given).slice(0,120),bug:bug||""});
+  if(!cur.fb){setTimeout(next,350);return}
+  let msg=q.x||"";
+  if(q.t==="col"||q.t==="wp"){const sum=`${q.a} ${q.op==="-"?"−":"+"} ${q.b} = ${q.ans}`;msg=ok?`${sum}.`+(q.op==="-"?` Check: ${q.ans} + ${q.b} = ${q.a}.`:""):`${BUGMSG[bug]||BUGMSG.other} The answer is ${sum}.`}
+  if(q.t==="num")msg=ok?q.x:`${BUGMSG[bug]||BUGMSG.other} Answer: ${q.ans}. ${q.x}`;
+  if(q.t==="stp"&&!ok)msg="You needed some hints. "+msg;
+  showFb(ok,msg);
+}
+function showFb(ok,msg){
+  const q=cur.items[cur.i];let extra="";
+  if(!ok&&q.t==="typ")extra=` Jawapan: <b style="display:inline">${esc(q.a[0])}</b>.`;
+  if(!ok&&q.t==="ord")extra=` Ayat betul: <b style="display:inline">${esc(q.tiles.join(" "))}.</b>`;
+  const m=cur.subj==="math";
+  $("#fb").innerHTML=`<div class="fb ${ok?"":"no"}"><b>${ok?(m?"Correct! Well done.":"Betul! Syabas."):(m?"Not quite.":"Belum tepat.")}</b>${esc(msg)}${extra}</div><div class="row"><button class="btn acc" id="nx">${cur.i+1>=cur.items.length?t("results"):t("next")}</button></div>`;
+  $("#nx").onclick=next;$("#nx").focus();
+}
+function next(){cur.i++;runView();scrollTo(0,0)}
+function cardView(c){
+  const cd=c.cards[cur.ci],n=c.cards.length,m=cur.subj==="math";
+  const inner=m?`<h2>${esc(cd.title)}</h2>${colHTML(cd.a,cd.b,cd.op,{m:cd.m,r:cd.r,wrong:cd.wrong})}<ol class="steps">${cd.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="warn">${esc(cd.warn)}</p>`
+   :`${cd.p?`<span class="pic" aria-hidden="true">${cd.p}</span>`:""}<div class="w">${esc(cd.w)}</div><div class="m">${esc(cd.m)}</div><div class="ex">“${esc(cd.ex)}”</div><div class="row" style="justify-content:center"><button class="spk" id="say" aria-label="Dengar">${SPK}</button></div>`;
+  app.innerHTML=`<div class="col"><div class="top"><button class="btn" id="quit">${t("quit")}</button><span class="sub">${esc(c.lvl)} · ${t("card")} ${cur.ci+1} ${t("of")} ${n}</span></div>
+  <div class="bar"><i style="width:${Math.round(100*(cur.ci+1)/n)}%"></i></div><div class="card ${m?"mcard":"flash"}">${inner}</div>
+  <div class="row" style="justify-content:space-between"><button class="btn" id="prev" ${cur.ci?"":"disabled"}>${t("prev")}</button><button class="btn acc" id="nxt">${cur.ci+1>=n?t("begin"):t("next")}</button></div></div>`;
+  $("#quit").onclick=()=>{view="kid";render()};
+  if($("#say"))$("#say").onclick=()=>speak(cd.w+". "+cd.ex);
+  $("#prev").onclick=()=>{cur.ci--;cardView(c)};
+  $("#nxt").onclick=()=>{if(cur.ci+1>=n)cur.phase="q";else cur.ci++;runView()};
+}
+async function finish(){
+  const p=cur.max?Math.round(100*cur.score/cur.max):0,c=C_(cur.kid,cur.subj);
+  const a={id:`${cur.subj}-${cur.kid}-${cur.s}-${Date.now()}`,kid:cur.kid,subject:cur.subj,level:c.lvl,week:1,session:cur.s,score:cur.score,max:cur.max,pct:p,missed:[...new Set(cur.missed.filter(Boolean))],wrong:[...new Set(cur.wrong)],bugs:cur.bugs,answers:cur.answers,writing:cur.writing||"",ts:Date.now()};
+  const [g,cls]=gate(p,cur.subj);
+  const wrongList=cur.s==="C"?a.wrong.map(id=>BYID[id]).filter(Boolean):[];
+  const bugs=Object.entries(cur.bugs);
+  app.innerHTML=`<div class="col"><div class="card" style="text-align:center"><p class="sub">${esc(kidName(cur.kid,cur.subj))} · ${esc(SUBJ[cur.subj])} · ${esc(DAYS[cur.subj][cur.s])}</p><div class="big">${p}%</div><h2>${cur.score} / ${cur.max} ${t("right")}</h2>
+  ${cur.s==="C"?`<p><span class="badge ${cls}">${esc(g)}</span></p>`:`<p>${p>=80?t("great"):t("tried")}</p>`}
+  ${bugs.length?`<p class="sub">Mistakes to watch:</p><div class="chips" style="justify-content:center">${bugs.map(([b,n])=>`<span class="chip">${esc(BUGS[b]||b)}${n>1?" ×"+n:""}</span>`).join("")}</div>`:a.missed.length&&cur.subj==="bm"?`<p class="sub">Perkataan untuk diulang:</p><div class="chips" style="justify-content:center">${a.missed.map(w=>`<span class="chip">${esc(w)}</span>`).join("")}</div>`:""}
+  <p class="note" id="sv">${t("sending")}</p><div class="row" style="justify-content:center"><button class="btn pri" id="dn">${t("done")}</button></div></div>
+  ${wrongList.length?`<div class="card"><h3>${t("review")}</h3>${wrongList.map(q=>`<p><b>${q.t==="col"||q.t==="wp"?esc(q.w)+" = "+q.ans:q.t==="num"?esc(q.w):(q.p||"")+" "+fmt(q.q||"Petikan karangan")}</b>${q.x?`<br><span class="sub">${esc(q.x)}</span>`:""}</p>`).join("")}</div>`:""}</div>`;
+  $("#dn").onclick=()=>{view="kid";render()};
+  const shared=await saveAttempt(a);const sv=$("#sv");if(sv)sv.textContent=shared?t("sent"):t("local");
+}
+
+/* ---------- boot ---------- */
+{const hs=location.hash.slice(1);if(KIDS.includes(hs)){me=hs;LS.set("ulangkaji-me",me)}}
+if(me){cur={kid:me,subj:"bm"};view="kid"}
+render();flush();addEventListener("online",flush);
+}
+</script>
+</body>
+</html>
