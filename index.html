@@ -366,7 +366,7 @@ let ckWeek=null;
 const ckPhrases=(k,w)=>CAKAP[w].p.filter(p=>p[2]<=INFO[k].L);
 
 function cakapView(){
-  const k=cur.kid,ss=subjsOf(k);if(ckWeek==null)ckWeek=CW();
+  const k=cur.kid,ss=["dash",...subjsOf(k)];if(ckWeek==null)ckWeek=CW();
   const W=CAKAP[ckWeek],dg=W[INFO[k].d];
   const conf=CAKAP.map((x,i)=>{const a=latestW(k,"C",i);return a?a.score:0});
   app.innerHTML=`<div class="col"><div class="top"><button class="btn" id="back">${t("back")}</button><span class="badge">${esc(INFO[k].lvl)}</span></div>
@@ -458,6 +458,63 @@ async function ckFinish(){
   $("#dn").onclick=()=>{view="kid";render()};
   const shared=await saveAttempt(a);const sv=$("#sv");if(sv)sv.textContent=shared?"Keputusan sudah dihantar kepada Ibu.":"Belum dihantar. Akan dihantar apabila ada internet.";
 }
+const TT={"weeks":[["notyet","spotlight","stoic"],["parkinson","cobra","pareto"],["hardbit","thenwhat","theseus"],["rawls"],["bandwagon"],["goodhart","sunkcost"],["gambler"],["falsecause","strawman"],["adhom"],["socrates"],[]],"cards":{"goodhart":["Goodhart’s law","Sophie","Laws"],"cobra":["Cobra effect","Johan","Laws"],"pareto":["80/20 rule","Hana","Laws"],"parkinson":["Parkinson’s law","Sophie","Laws"],"adhom":["Attacking the person","Hana","Fallacies"],"bandwagon":["Bandwagon","Adam","Fallacies"],"falsecause":["False cause","Adam","Fallacies"],"strawman":["Straw man","Sophie","Fallacies"],"sunkcost":["Sunk cost","Johan","Fallacies"],"gambler":["Gambler’s fallacy","Hana","Fallacies"],"stoic":["What you control","Adam","Philosophy"],"theseus":["Ship of Theseus","Johan","Philosophy"],"rawls":["Fair teams","Hana","Philosophy"],"socrates":["How do you know?","Sophie","Philosophy"],"spotlight":["Spotlight effect","Hana","Mindset"],"notyet":["Not yet","Johan","Mindset"],"hardbit":["Practise the hard bit","Adam","Mindset"],"thenwhat":["Then what?","Sophie","Mindset"]}};
+
+/* ---------- PAPAN SAYA: each child's dashboard ---------- */
+SUBJ.dash="Papan saya";TX.dash=TX.bm;
+const TTM=()=>{try{return JSON.parse(localStorage.getItem("tt-mastery")||"{}")}catch(e){return{}}};
+let remoteDone={};
+async function pullRemote(k){
+  if(remoteDone[k]||!live()||!code)return;remoteDone[k]=true;
+  try{const r=await fetch(SCRIPT_URL+"?kid="+encodeURIComponent(k)+"&code="+encodeURIComponent(code));const j=await r.json();
+    if(!j.ok||!Array.isArray(j.rows))return;
+    const have=new Set(attempts.map(a=>a.id));let added=0;
+    for(const x of j.rows){if(!x.id||have.has(x.id))continue;
+      const subject=x.subject==="Maths"?"math":x.subject==="Cakap Melayu"?"cakap":"bm";
+      attempts.push({id:x.id,kid:x.kid,subject,level:x.level,week:+x.week||1,session:String(x.session),score:+x.score||0,max:+x.max||0,ts:+x.ts||0,remote:true});added++}
+    if(added){attempts.sort((a,b)=>b.ts-a.ts);attempts=attempts.slice(0,400);LS.set("ulangkaji-attempts",attempts);if(view==="kid"&&cur&&cur.subj==="dash"&&cur.kid===k)render()}
+  }catch(e){}
+}
+function dashView(){
+  const k=cur.kid,I=INFO[k],w=CW(),ss=subjsOf(k);pullRemote(k);LS.set("tt-who2",I.name);
+  const pc=a=>a?pct(a)+"%":"—";
+  const dot=(a,lab)=>`<span class="dot ${a?"done":""}"><b>${esc(lab)} ${a?(a.subject==="cakap"&&a.session==="C"?a.score+"/5":pct(a)+"%"):"—"}</b></span>`;
+  const bm=C_(k,"bm"),mt=C_(k,"math");
+  const bmA=[..."ABC"].map(s=>latest(k,s,"bm")),mtA=[..."ABC"].map(s=>latest(k,s,"math")),ckA=[..."ABC"].map(s=>latestW(k,s,w));
+  const conf=CAKAP.map((x,i)=>{const a=latestW(k,"C",i);return a?a.score:0});
+  const confs=conf.filter(Boolean);
+  const M=TTM()[I.name]||{},mastered=Object.keys(M).filter(id=>TT.cards[id]).length;
+  const wk=TT.weeks[w]||[],mine=Object.entries(TT.cards).filter(([id,c])=>c[1]===I.name);
+  const recentA=attempts.filter(a=>a.kid===k&&a.ts>Date.now()-7*864e5);
+  const days=new Set(recentA.map(a=>new Date(a.ts).toDateString())).size;
+  const next=[];
+  const firstUndone=(arr)=>"ABC"[arr.findIndex(a=>!a)];
+  {const s=firstUndone(ckA);if(s)next.push({lab:`Cakap Melayu · ${DAYS.cakap[s]}`,go:()=>{ckWeek=w;ckStart(k,s)}})}
+  if(bm){const s=firstUndone(bmA);if(s)next.push({lab:`Bahasa Melayu · ${DAYS.bm[s]}`,go:()=>start(k,s,"bm")})}
+  if(mt){const s=firstUndone(mtA);if(s)next.push({lab:`Maths · ${DAYS.math[s]}`,go:()=>start(k,s,"math")})}
+  const notMastered=wk.filter(id=>!M[id]);
+  if(notMastered.length)next.push({lab:`Thinking tools · ${TT.cards[notMastered[0]][0]}`,href:`hub.html#idea-${notMastered[0]}`});
+  const card=(title,body)=>`<div class="card" style="margin-bottom:0"><h2 style="margin-bottom:10px">${title}</h2>${body}</div>`;
+  app.innerHTML=`<div class="wrap" style="padding:0;max-width:1000px"><div class="top"><button class="btn" id="back">${t("back")}</button><span class="badge">${esc(I.lvl)}</span></div>
+  <div class="tabs" role="tablist">${["dash",...ss].map(s=>`<button class="tab ${s==="dash"?"on":""}" role="tab" aria-selected="${s==="dash"}" data-sj="${s}">${esc(SUBJ[s])}</button>`).join("")}</div>
+  <div class="card"><p class="sub" style="margin:0">Minggu ${w+1} daripada ${CAKAP.length} · ${esc(ckRange(w))}</p><h1>Hai, ${esc(I.name)}!</h1>
+  <div class="row" style="margin-top:10px"><span class="chip">${recentA.length} sesi minggu ini · sessions this week</span><span class="chip">${days} hari aktif · days active</span><span class="chip">${mastered}/18 idea dikuasai</span></div>
+  ${next.length?`<h3 style="margin-top:18px">Seterusnya · Up next</h3><div class="sess">${next.map((n,i)=>n.href?`<a class="srow" style="text-decoration:none;color:inherit" href="${n.href}"><span class="let">${i+1}</span><span class="meta"><b>${esc(n.lab)}</b></span><span class="sc">→</span></a>`:`<button class="srow" data-n="${i}"><span class="let">${i+1}</span><span class="meta"><b>${esc(n.lab)}</b></span><span class="sc">Mula</span></button>`).join("")}</div>`:`<p class="g" style="font-weight:800;margin-top:14px">Semua selesai minggu ini. All done this week. Hebat!</p>`}</div>
+  <div class="kids" style="gap:18px">
+  ${card("Bahasa Melayu",`<p class="sub"><b>Cakap Melayu</b> · ${esc(CAKAP[w].t)}</p><div class="dots">${ckA.map((a,i)=>dot(a,"ABC"[i])).join("")}</div>
+    <p class="sub" style="margin-top:12px">Keyakinan · Confidence ${confs.length?`: ${confs[confs.length-1]}/5`:""}</p>
+    <div style="display:flex;gap:4px;align-items:flex-end;height:56px">${conf.map((c,i)=>`<span title="Minggu ${i+1}" style="flex:1;border-radius:4px;background:${c?"var(--acc)":"var(--line)"};height:${c?c*20:8}%;${i===w?"outline:2px solid var(--ink)":""}"></span>`).join("")}</div>
+    ${bm?`<p class="sub" style="margin-top:12px"><b>Kosa kata</b> · ${esc(bm.theme)}</p><div class="dots">${bmA.map((a,i)=>dot(a,"ABC"[i])).join("")}</div><p style="margin:8px 0 0"><span class="badge ${gate(pct(bmA[2]))[1]}">${esc(gate(pct(bmA[2]))[0])}</span></p>`:""}`)}
+  ${card("Maths",mt?`<p class="sub">${esc(mt.theme)}</p><div class="dots">${mtA.map((a,i)=>dot(a,"ABC"[i])).join("")}</div><p style="margin:8px 0 0"><span class="badge ${gate(pct(mtA[2]),"math")[1]}">${esc(gate(pct(mtA[2]),"math")[0])}</span></p>`
+    :`<p class="sub">Belum ada set Maths untuk ${esc(I.lvl)}. No Maths sets for ${esc(I.lvl)} yet. Ask Mum.</p>`)}
+  ${card("Thinking tools",`<p class="sub">${mastered} daripada 18 idea dikuasai · mastered</p><div class="bar" style="margin:6px 0 14px"><i style="width:${Math.round(mastered/18*100)}%"></i></div>
+    <p class="sub"><b>Minggu ini · This week</b></p>${wk.length?wk.map(id=>`<a class="srow" style="text-decoration:none;color:inherit;margin-bottom:8px;padding:10px 12px" href="hub.html#idea-${id}"><span class="meta"><b>${esc(TT.cards[id][0])}</b><br><span class="sub">${esc(TT.cards[id][1])} mengajar · teaches it</span></span><span class="sc">${M[id]?"✓":"→"}</span></a>`).join(""):`<p>Minggu ulang kaji: semua 18 idea. Review week.</p>`}
+    <p class="sub" style="margin-top:10px"><b>Kad saya · My cards</b>: ${mine.map(([id,c])=>`${esc(c[0])}${M[id]?" ✓":""}`).join(" · ")}</p>`)}
+  </div></div>`;
+  $("#back").onclick=()=>{view="home";render()};
+  app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur={kid:k,subj:b.dataset.sj};render()});
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>next[+b.dataset.n].go());
+}
 
 /* ---------- views ---------- */
 let view="home",cur=null;
@@ -467,7 +524,7 @@ function home(){
   app.innerHTML=`<div class="top"><div><h1>Ulang Kaji</h1><p class="sub">Siapa kamu? Who are you? Pilih kad kamu. Peranti ini akan ingat.</p></div></div><div class="row" style="margin:-6px 0 22px"><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#week">Minggu ini · This week</a><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#roadmap">Peta laluan · Roadmap</a><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#ideas">Alat berfikir · Thinking tools</a></div>
   <div class="kids">${KIDS.map(k=>{const c=INFO[k];return`<button class="kid" data-k="${k}"><span class="lvl">${esc(c.lvl)}</span><h2>${esc(c.name)}</h2>
   ${subjsOf(k).map(subj=>`<span class="sub"><b>${esc(SUBJ[subj])}</b> · ${esc(subj==="cakap"?CAKAP[CW()].t+" (Minggu "+(CW()+1)+")":C_(k,subj).theme)}</span><span class="dots">${dotsFor(k,subj)}</span>`).join("")}</button>`}).join("")}</div>`;
-  app.querySelectorAll(".kid").forEach(b=>b.onclick=()=>{me=b.dataset.k;LS.set("ulangkaji-me",me);cur={kid:me,subj:C_(me,"bm")?"bm":"cakap"};view="kid";render();scrollTo(0,0)});
+  app.querySelectorAll(".kid").forEach(b=>b.onclick=()=>{me=b.dataset.k;LS.set("ulangkaji-me",me);cur={kid:me,subj:"dash"};view="kid";render();scrollTo(0,0)});
 }
 function codeView(){
   app.innerHTML=`<div class="col"><div class="card"><h1>Ulang Kaji</h1><p>Masukkan kod keluarga. Tanya Ibu.<br><span class="sub">Type the family code. Ask Mum.</span></p>
@@ -481,8 +538,8 @@ function codeView(){
     code=v;LS.set("ulangkaji-code",code);render()};
   $("#fcb").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};
 }
-function kidView(){if(cur.subj==="cakap")return cakapView();
-  const k=cur.kid,subj=cur.subj,c=C_(k,subj),ss=subjsOf(k);
+function kidView(){if(cur.subj==="dash")return dashView();if(cur.subj==="cakap")return cakapView();
+  const k=cur.kid,subj=cur.subj,c=C_(k,subj),ss=["dash",...subjsOf(k)];
   app.innerHTML=`<div class="col"><div class="top"><button class="btn" id="back">${t("back")}</button><span class="badge">${esc(c.lvl)}</span></div>
   ${ss.length>1?`<div class="tabs" role="tablist">${ss.map(s=>`<button class="tab ${s===subj?"on":""}" role="tab" aria-selected="${s===subj}" data-sj="${s}">${esc(SUBJ[s])}</button>`).join("")}</div>`:""}
   <div class="card"><h1>${esc(kidName(k,subj))}</h1><p class="sub">${esc(SUBJ[subj])} · ${t("week")} · ${esc(c.theme)} · ${esc(c.mins)}</p>
@@ -616,7 +673,7 @@ async function finish(){
 
 /* ---------- boot ---------- */
 {const hs=location.hash.slice(1);if(KIDS.includes(hs)){me=hs;LS.set("ulangkaji-me",me)}}
-if(me){cur={kid:me,subj:C_(me,"bm")?"bm":"cakap"};view="kid"}
+if(me){cur={kid:me,subj:"dash"};view="kid"}
 render();flush();addEventListener("online",flush);
 }
 </script>
