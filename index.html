@@ -1,663 +1,917 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
 <meta charset="utf-8">
-<script>if(/^#(p2|p4|s3|s4|board)$/.test(location.hash))location.replace("club.html"+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revision Club</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15161b);--ink:light-dark(#17171c,#f3f2ee);--soft:light-dark(#5b5a63,#b4b3bb);--card:light-dark(#ffffff,#21232b);--line:light-dark(#e7e3d8,#30323c);--tint:light-dark(#fff3c4,#3a3320);--lego:#ffcc29;--ball:#ff8a3d;--run:#38a85a;--exam:#3d6cf0;--Sophie:#8a55f2;--Adam:#14a37f;--Hana:#f2701c;--Johan:#e3262f;--ms:#d7263d}
+/* VOICE: warm, encouraging tutor; short Malay instructions, English support for younger kids.
+   IDEA: a school exercise book (buku latihan) that marks itself: numbered items, (1)-(4) options, a margin for Ibu.
+   PICTURE: the working session is the picture; home shows three big kid tiles with their week's progress.
+   COLOUR and TYPE: sunflower-yellow ground, aubergine ink, one hot red accent; Baloo 2 headings, Nunito body.
+   LAYOUT: single calm column up to 760px for sessions; tiles grid on home; dashboard as stacked cards. */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1430);--card:light-dark(#fffdf6,#2a1f42);--ink:light-dark(#23143a,#fbeecf);--mut:light-dark(#5b4a72,#c4b5da);--acc:#e8365d;--blu:light-dark(#1f63c9,#8ab8ff);--ok:light-dark(#17804b,#5fd39a);--bad:light-dark(#c8243f,#ff8197);--line:light-dark(#23143a24,#fbeecf2b);--soft:light-dark(#fff1b8,#362a52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
-button,select,input{font:inherit}
-button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:800}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--exam);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
-.pri{background:var(--ink);color:var(--bg)}
-.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 60px}
+.col{max-width:760px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sub{color:var(--mut);font-size:15px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:46px;padding:10px 20px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.kid{background:var(--card);border-radius:24px;padding:22px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px}
+.kid .lvl{font-family:"Baloo 2";font-size:44px;line-height:1;color:var(--acc)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{flex:1 1 70px;border-radius:12px;padding:6px 8px;font-size:13px;background:var(--soft);border:1.5px solid var(--line)}
+.dot b{display:block;font-size:15px}
+.dot.done{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin-bottom:20px}
+.sess{display:grid;gap:14px;margin-top:16px}
+.srow{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:14px 16px;border:1.5px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.srow .let{font-family:"Baloo 2";font-size:34px;width:48px;flex:none;color:var(--acc);text-align:center}
+.srow .meta{flex:1}.srow .sc{font-weight:800;white-space:nowrap}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qn{font-size:14px;color:var(--mut);font-weight:700}
+.q{font-size:clamp(19px,3vw,23px);margin:8px 0 18px;font-weight:700}
+.q u{text-decoration-thickness:3px;text-underline-offset:4px;color:var(--acc)}
+.pic{font-size:64px;line-height:1;display:block;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);cursor:pointer;font-weight:700;display:flex;gap:10px;align-items:center}
+.opt .n{color:var(--mut);font-weight:800;flex:none}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.opt.pick{border-color:var(--ink)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:6px solid var(--ok)}
+.fb.no{border-left-color:var(--bad)}.fb b{display:block}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border-radius:14px;border:2px dashed var(--line);margin-bottom:12px}
+.tile{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer}
+.ans{background:var(--soft)}
+.passage{line-height:2.3;font-size:18px}
+.passage select{min-height:40px;border-radius:10px;border:2px solid var(--ink);background:var(--soft);padding:2px 6px;font-size:16px;max-width:190px}
+.passage select.ok{border-color:var(--ok)}.passage select.no{border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;margin-bottom:14px;font-weight:700}
+input[type=text],textarea{width:100%;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--soft)}
+textarea{min-height:130px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.flash{text-align:center;padding:10px 0}
+.flash .w{font-family:"Baloo 2";font-size:clamp(40px,9vw,64px);line-height:1;color:var(--acc);margin:6px 0}
+.flash .m{font-weight:800}.flash .ex{margin-top:12px;font-size:19px}
+.spk{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
+.spk svg{width:22px;height:22px}
+.big{font-family:"Baloo 2";font-size:clamp(56px,12vw,96px);line-height:1;color:var(--acc)}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:14px;border:2px solid currentColor}
+.g{color:var(--ok)}.r{color:var(--bad)}.y{color:var(--blu)}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:3px 10px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line);font-size:14px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.sbars{display:grid;gap:6px;margin:10px 0}.sbar{display:grid;grid-template-columns:70px 1fr 48px;gap:8px;align-items:center;font-size:14px}.sbar .t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.sbar .t i{display:block;height:100%;background:var(--ink)}
+.writing{background:var(--soft);border-radius:12px;padding:10px 14px;margin:6px 0;font-size:15px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.names label{font-size:14px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:90vw}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg)}
+.colm{display:inline-grid;gap:2px;font-family:"Baloo 2",Nunito,sans-serif;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums;padding:8px 18px;border-radius:16px;background:var(--soft);margin:4px 0 12px}
+.colm.wr{outline:3px dashed var(--bad)}
+.cr{display:flex;justify-content:flex-end}.cr .d{width:.75em;text-align:center;position:relative}.cr.ln{border-top:3px solid var(--ink);padding-top:2px;min-height:1.1em;color:var(--acc)}
+.d.mk s{text-decoration-thickness:3px;text-decoration-color:var(--acc);color:var(--mut)}.d.mk small{position:absolute;top:-.55em;left:0;right:0;font-size:.48em;color:var(--acc);font-weight:800}
+.colm .cr:first-child{padding-top:.35em}
+.mwrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.mans{display:grid;gap:8px}
+.numin{font-size:28px!important;font-weight:800;max-width:180px;text-align:center}.numin.sm{max-width:120px;font-size:22px!important}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:22px;font-weight:800}.bx{border:2px solid var(--ink);border-radius:10px;padding:4px 12px;background:var(--soft)}.cir{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink)}
+.hz{font-size:30px;margin:6px 0}.work{margin-top:12px}.work summary{cursor:pointer;font-weight:700;color:var(--blu);min-height:44px;display:flex;align-items:center}
+.opb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mcard h2{margin-bottom:10px}.steps{margin:6px 0 10px;padding-left:1.3em}.steps li{margin:4px 0}.warn{font-weight:800;color:var(--acc);margin:0}
+.sblock+.sblock{border-top:2px dashed var(--line);margin-top:16px;padding-top:14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-
-<style>
-header{padding:24px 0 8px}
-header h1{font-size:clamp(34px,6vw,52px)}
-header p{margin:4px 0 0;color:var(--soft);max-width:62ch}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800}
-nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.view{padding-top:12px;padding-bottom:48px}
-</style>
-<header class="wrap">
-  <h1>The Revision Club</h1>
-  <p>Sophie, Adam, Hana and Johan. Malay conversation and thinking tools, week by week to the end of February.</p>
-  <nav aria-label="Sections">
-    <a href="#week" id="n-week">This week</a>
-    <a href="#roadmap" id="n-roadmap">Roadmap</a>
-    <a href="club.html" id="n-malay">My dashboard ↗</a>
-    <a href="club.html#board">Scoreboard ↗</a>
-    <a href="#ideas" id="n-ideas">Thinking tools</a>
-  </nav>
-</header>
-
-<style>
-.wk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.wk-top h2{font-size:clamp(28px,4.4vw,42px);flex:1 1 260px}
-.phase{display:inline-block;background:var(--tint);border-radius:999px;padding:4px 14px;font-weight:800;margin:10px 0 4px}
-.note{color:var(--soft);margin:4px 0 0}
-.flag{margin-top:12px;background:var(--card);border:2px solid var(--ms);border-radius:16px;padding:10px 14px;font-weight:700}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:18px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.panel h3{font-size:28px}
-.kick{font-weight:800;color:var(--soft);font-size:15px}
-.ml{background:var(--ms);color:#fff;border:0}
-.ml .kick{color:#ffd9de}
-.ml button{background:#fff;color:#17171c;align-self:flex-start}
-.ideas-list{display:grid;gap:8px}
-.ideas-list button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;min-height:52px}
-.ideas-list b{font-family:"Baloo 2",Nunito,sans-serif;font-size:20px}
-.ideas-list span.o{margin-left:auto;font-weight:700;color:var(--soft);font-size:14px}
-.rhythm{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
-.rhythm h3{font-size:24px;margin-bottom:10px}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.days div{border-radius:16px;background:var(--bg);border:1px solid var(--line);padding:12px}
-.days strong{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:20px}
-.days p{margin:4px 0 0;font-size:15px}
-</style>
-<main>
-<section class="view wrap" id="v-week" aria-label="This week" hidden>
-  <div class="wk-top">
-    <h2 id="wk-h"></h2>
-    <button class="sec" id="wk-prev" aria-label="Previous week">‹</button>
-    <button class="sec" id="wk-now">Today</button>
-    <button class="sec" id="wk-next" aria-label="Next week">›</button>
-  </div>
-  <span class="phase" id="wk-phase"></span>
-  <p class="note" id="wk-note"></p>
-  <div id="wk-flag"></div>
-  <div class="two">
-    <div class="panel ml">
-      <span class="kick">Cakap Melayu</span>
-      <h3 id="wk-mt"></h3>
-      <p id="wk-mg" style="margin:0"></p>
-      <button id="wk-mgo">Start Cakap Melayu</button>
-    </div>
-    <div class="panel">
-      <span class="kick">Thinking tools</span>
-      <h3 id="wk-it"></h3>
-      <div class="ideas-list" id="wk-ideas"></div>
-    </div>
-  </div>
-  <div class="rhythm">
-    <h3>The weekly rhythm</h3>
-    <div class="days">
-      <div><strong>Monday</strong><p>Malay: listen and say this week's phrases, 10 minutes. Ideas: watch the new card.</p></div>
-      <div><strong>Tuesday</strong><p>Malay dinner: the first 10 minutes of dinner in Malay only.</p></div>
-      <div><strong>Wednesday</strong><p>Malay: role-play the dialogue with a sibling, then swap parts.</p></div>
-      <div><strong>Thursday</strong><p>Malay dinner again. Spot this week's idea in real life.</p></div>
-      <div><strong>Friday</strong><p>Malay challenge done and rated. The card's owner teaches it at dinner.</p></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.goal{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:12px}
-.goal h2{font-size:clamp(26px,4vw,38px)}
-.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.targets div{border-radius:16px;padding:12px;color:#fff}
-.targets b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:34px;line-height:1}
-.strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:22px 0 6px}
-.strip button{min-height:56px;padding:0;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;position:relative}
-.strip button b{font-family:"Baloo 2",Nunito,sans-serif;font-size:18px;line-height:1}
-.strip button.now{background:var(--ink);color:var(--bg)}
-.strip button.hol{background:var(--tint)}
-.strip button.now.hol{background:var(--ink)}
-.strip i{position:absolute;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ms);border:2px solid var(--bg)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;font-weight:700}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.ph{margin-top:28px}
-.ph h3{font-size:26px}
-.ph p{margin:2px 0 10px;color:var(--soft)}
-.rows{display:grid;gap:8px}
-.rw{display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:400;min-height:64px}
-.rw.now{outline:3px solid var(--ink)}
-.rw .d{font-weight:800}
-.rw .t b{font-family:"Baloo 2",Nunito,sans-serif;font-size:20px;color:var(--ms);display:block;line-height:1.1}
-.rw .t span{font-size:14px;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{border-radius:999px;padding:2px 10px;color:#fff;font-size:13px;font-weight:800}
-.rw .e{font-size:14px;color:var(--soft);font-weight:700}
-@media(max-width:720px){.rw{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="view wrap" id="v-roadmap" aria-label="Roadmap" hidden>
-  <div class="goal">
-    <h2>By 28 February, all four hold an unscripted conversation in Malay and can explain all 18 ideas.</h2>
-    <div class="targets" id="rm-targets"></div>
-    <p class="note" style="margin:0">Each conversation goal is the length of the final-week challenge, with as little English as possible. Confidence is rated 1 to 5 in weeks 1, 6 and 11 to show the change.</p>
-  </div>
-  <div class="strip" id="rm-strip" aria-label="Weeks"></div>
-  <div class="legend"><span><span class="dot" style="background:var(--ms)"></span>Confidence check</span><span><span class="dot" style="background:var(--tint);border:1px solid var(--line)"></span>School holidays</span><span>Idea cards coloured by owner</span></div>
-  <div id="rm-phases"></div>
-</section>
-
-<style>
-.mtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.mtop select{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:800;font-size:16px}
-.kids{display:flex;gap:8px;flex-wrap:wrap}
-.kids button{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.kids button[aria-pressed=true]{color:#fff;border-color:transparent}
-.mhead{margin:18px 0 6px}
-.mhead h2{font-size:clamp(30px,5vw,46px);color:var(--ms)}
-.mhead p{margin:2px 0 0;font-weight:700}
-.blk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px}
-.blk h3{font-size:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.blk h3 small{font-family:Nunito;font-size:15px;color:var(--soft);font-weight:700}
-.mode{margin-left:auto;display:flex;gap:6px}
-.mode button{min-height:38px;padding:0 14px;font-size:15px;background:transparent;border:2px solid var(--line);color:var(--ink)}
-.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ph-list{display:grid;gap:8px;margin-top:12px}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--bg)}
-.pr .en{color:var(--soft);font-size:15px;font-weight:700}
-.pr .my{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
-.pr .hid{color:var(--soft);font-style:italic;font-family:Nunito;font-size:16px;font-weight:700}
-.pr .bt{display:flex;gap:6px}
-.pr button{min-height:40px;padding:0 12px;font-size:14px}
-.lis{background:var(--ms);color:#fff}
-.voice{font-size:14px;color:var(--soft);margin:10px 0 0}
-.roles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.roles button{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.roles button[aria-pressed=true]{background:var(--ms);color:#fff;border-color:var(--ms)}
-.dlg{display:grid;gap:10px}
-.ln{max-width:85%;border-radius:20px;padding:10px 14px;background:var(--bg);border:1px solid var(--line)}
-.ln.me{justify-self:end;background:var(--tint);border-color:transparent}
-.ln small{display:block;font-weight:800;color:var(--soft);font-size:13px}
-.ln .my{font-weight:800;font-size:18px}
-.ln .en{font-size:14px;color:var(--soft)}
-.ln button{min-height:36px;font-size:14px;padding:0 12px;margin-top:6px}
-.chal{font-size:clamp(20px,2.6vw,24px);font-weight:800;margin:8px 0 12px}
-.rate{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.rate button{width:48px;padding:0;background:transparent;border:2px solid var(--line);color:var(--ink)}
-.rate button[aria-pressed=true]{background:var(--ms);border-color:var(--ms);color:#fff}
-.done{display:flex;align-items:center;gap:10px;font-weight:800;margin:6px 0 12px;min-height:44px}
-.done input{width:26px;height:26px;accent-color:var(--ms)}
-.trend{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:12px}
-.trend div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;font-weight:800;color:var(--soft)}
-.trend span{width:100%;border-radius:8px 8px 4px 4px;background:var(--ms)}
-.trend span.e{background:var(--line);height:6px}
-</style>
-<section class="view wrap" id="v-malay" aria-label="Cakap Melayu" hidden>
-  <div class="mtop">
-    <div class="kids" id="m-kids" role="group" aria-label="Who is practising"></div>
-    <select id="m-week" aria-label="Week"></select>
-  </div>
-  <div class="mhead">
-    <h2 id="m-t"></h2>
-    <p id="m-e"></p>
-    <p class="note" id="m-g"></p>
-  </div>
-  <div class="blk">
-    <h3>Phrases <small id="m-pc"></small>
-      <span class="mode" role="group" aria-label="Mode"><button id="md-learn" aria-pressed="true">Learn</button><button id="md-test" aria-pressed="false">Test me</button></span>
-    </h3>
-    <div class="ph-list" id="m-ph"></div>
-    <p class="voice">"Listen" uses your device's own voice. If it sounds English, add a Malay text-to-speech voice in the device's settings.</p>
-  </div>
-  <div class="blk">
-    <h3>Role-play <small>Say your lines out loud, then check them</small></h3>
-    <div class="roles" id="m-roles" role="group" aria-label="Your part"></div>
-    <div class="dlg" id="m-dlg"></div>
-  </div>
-  <div class="blk">
-    <h3>This week's challenge</h3>
-    <p class="chal" id="m-ch"></p>
-    <label class="done"><input type="checkbox" id="m-done"> Done this week</label>
-    <div class="rate" role="group" aria-label="Confidence"><strong style="margin-right:6px">How confident did you feel?</strong><span id="m-rate"></span></div>
-    <p class="note" style="font-size:15px">1 means I froze, 5 means I kept talking easily.</p>
-  </div>
-  <div class="blk">
-    <h3 id="m-trh">Confidence, week by week</h3>
-    <div class="trend" id="m-trend"></div>
-    <p class="note" id="m-sum" style="font-size:15px"></p>
-  </div>
-</section>
-
-<style>
-.player{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.ptop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
-.ptop h2{font-size:clamp(24px,3.4vw,34px);flex:1 1 220px}
-.own{color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap}
-.grp{color:var(--soft);font-weight:700;font-size:14px}
-.stage{position:relative;width:100%;height:clamp(340px,56vw,580px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 20px 86px;overflow:hidden;color:#17171c}
-.stage.lego{background:var(--lego)}.stage.ball{background:var(--ball)}.stage.run{background:var(--run)}.stage.exam{background:var(--exam)}
-.stage.paused *{animation-play-state:paused!important}
-.vis{width:100%;max-width:760px;display:flex;justify-content:center;align-items:center;flex:1}
-.vis svg{width:100%;max-height:100%;overflow:visible}
-.cap{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:16px;padding:10px 16px;font-weight:800;font-size:clamp(16px,2.2vw,21px);text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.15);animation:fade .4s .1s both}
-.cap:empty{display:none}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
-@keyframes wob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
-@keyframes bar{from{width:0}}
-.a{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0) * .4s + .2s)}
-svg .a{transform-box:fill-box;transform-origin:center}
-.big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(48px,10vw,110px);line-height:1;background:#fff;border-radius:28px;padding:16px 36px;box-shadow:0 8px 0 rgba(0,0,0,.18);text-align:center}
-.say{display:flex;gap:14px;align-items:flex-end;max-width:640px}
-.face{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:15px;flex:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-.bub{background:#fff;border-radius:24px 24px 24px 6px;padding:16px 22px;font-size:clamp(19px,2.8vw,28px);font-weight:800;line-height:1.25;box-shadow:0 6px 0 rgba(0,0,0,.15)}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-.chip{background:#fff;border-radius:16px;padding:12px 18px;font-weight:800;font-size:clamp(16px,2.3vw,22px);box-shadow:0 5px 0 rgba(0,0,0,.15)}
-.arr{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:34px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%;max-width:680px}
-.vs>div{background:#fff;border-radius:20px;padding:16px;font-weight:800;font-size:clamp(16px,2.3vw,22px);text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.15)}
-.vs b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:44px;line-height:1}
-.vs .no{opacity:.55;text-decoration:line-through 3px}
-.ok b{color:#14a37f}.no b{color:#e3262f}
-.vs ul{list-style:none;margin:8px 0 0;padding:0;font-weight:700}
-.bars{width:100%;max-width:620px;display:grid;gap:14px}
-.bars div{background:rgba(255,255,255,.45);border-radius:14px;overflow:hidden}
-.bars span{display:block;background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;white-space:nowrap;animation:bar 1.4s .3s both cubic-bezier(.2,.8,.3,1)}
-.line{background:#fff;border-radius:28px;padding:22px 28px;max-width:680px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18)}
-.line q{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:clamp(26px,4.4vw,44px);line-height:1.1;quotes:"“" "”"}
-.line small{display:block;margin-top:10px;font-size:15px;font-weight:800;color:#5b5a63}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px}
-.prog{display:flex;gap:4px;flex:1 1 200px}
-.prog i{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
-.prog i.d::after,.prog i.c::after{content:"";display:block;height:100%;background:var(--ink)}
-.prog i.c::after{animation:bar var(--ms) linear both}
-.prog.paused i::after{animation-play-state:paused!important}
-.prac{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
-.prac h3{font-size:26px}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.who button{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.who button[aria-pressed=true]{color:#fff;border-color:transparent}
-.pbox{border-radius:18px;background:var(--bg);border:1px dashed var(--line);padding:16px;display:grid;gap:12px}
-.pbox p{margin:0}
-.hint{color:var(--soft);font-weight:700}
-.reveal{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:26px;line-height:1.15}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.got{background:#14a37f;color:#fff}.not{background:#ffcc29;color:#17171c}
-.score{color:var(--soft);font-weight:700}
-.lib{padding:34px 0 10px}
-.lib h2{font-size:clamp(30px,4vw,40px)}
-.filt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.filt button{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.lib h3{font-size:24px;margin:24px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.cd{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:96px;display:flex;flex-direction:column;gap:6px;font-weight:400}
-.cd:hover{border-color:var(--ink)}
-.cd.on{outline:3px solid var(--ink)}
-.cd strong{font-family:"Baloo 2",Nunito,sans-serif;font-size:22px;line-height:1.05}
-.cd .m{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:800}
-.tick{margin-left:auto;color:#14a37f}
-footer{color:var(--soft);font-size:14px;padding:0 0 40px}
-</style>
-<section class="view wrap" id="v-ideas" aria-label="Thinking tools" hidden>
-<div class="player" aria-label="Explainer player">
-  <div class="ptop">
-    <h2 id="ttl"></h2>
-    <span class="grp" id="grp"></span>
-    <span class="own" id="own"></span>
-  </div>
-  <div class="stage" id="stage" aria-live="polite"><div class="vis" id="vis"></div><div class="cap" id="cap"></div></div>
-  <div class="ctl">
-    <button class="sec" id="prev" aria-label="Previous idea">‹ Prev</button>
-    <button class="pri" id="play">Pause</button>
-    <button class="sec" id="again">Replay</button>
-    <button class="sec" id="next" aria-label="Next idea">Next ›</button>
-    <div class="prog" id="prog"></div>
-  </div>
-</div>
-<div class="prac" aria-label="Video"><h3>Video: the 80/20 rule</h3><p class="score" style="margin:4px 0 10px">A 30-second explainer for Hana's card.</p><video src="alat-8020.mp4" controls playsinline preload="metadata" style="width:100%;max-width:360px;border-radius:16px;display:block"></video></div>
-<div class="prac" aria-label="Practise saying it">
-  <h3>Say it from memory</h3>
-  <div class="who" id="who" role="group" aria-label="Who is practising"></div>
-  <div class="pbox" id="pbox"></div>
-  <p class="score" id="score"></p>
-</div>
-<div class="lib" aria-label="All ideas">
-  <h2>All 18 ideas</h2>
-  <div class="filt" id="filt" role="group" aria-label="Show ideas for"></div>
-  <div id="lib"></div>
-</div>
-</section>
-</main>
-<footer class="wrap">Progress, ratings and practice marks are saved on this device only.</footer>
-
-<script src="hub-data.js"></script>
+<main class="wrap" id="app"><h1>The Revision Club</h1><p class="sub">Loading…</p></main>
+<div class="toast" id="toast" role="status"></div>
 <script>
 {
-const K=["Sophie","Adam","Hana","Johan"];
-const C=[
-{id:"goodhart",n:"Goodhart’s law",g:"Laws",o:"Sophie",th:"exam",say:"When a score becomes the goal, people game the score.",b:[
-["big","Sophie wants a higher predicted grade.","6 → 8"],
-["icons","So she drills only the past-paper questions that keep coming up.",{n:6,fx:"grow"}],
-["flow","The number goes up. What she really understands goes down.",["Score ↑","Understanding ↓"]],
-["vs","A score is only useful while nobody is gaming it.",["Learn the topic","Learn the test"]]]},
-{id:"cobra",n:"Cobra effect",g:"Laws",o:"Johan",th:"lego",say:"A reward can make the problem bigger.",b:[
-["icons","Johan’s floor is covered in Lego.",{n:8,fx:"scatter"}],
-["say","",["Mum","I’ll pay you for every brick you tidy!"]],
-["flow","Johan has a clever idea…",["Tip the box out","Tidy it","Get paid again"]],
-["big","The reward made the mess bigger.","More mess!"],
-["say","It’s named after an old story: a reward for dead cobras made people breed more cobras.",["Johan","Oops."]]]},
-{id:"pareto",n:"80/20 rule",g:"Laws",o:"Hana",th:"ball",say:"A small part of the work gets most of the results.",b:[
-["icons","Hana’s team takes lots of different shots.",{n:10}],
-["bars","Most points come from a few kinds of shot.",[["Layups and free throws",80],["Everything else",20]]],
-["say","",["Hana","So which shots should I practise most?"]],
-["big","Practise the few shots that score most.","80 / 20"]]},
-{id:"parkinson",n:"Parkinson’s law",g:"Laws",o:"Sophie",th:"exam",say:"Work stretches to fill the time you give it.",b:[
-["big","Sophie gives one revision topic the whole of Saturday.","Saturday"],
-["bars","It takes… the whole of Saturday.",[["Time given",100],["Time it needed",30]]],
-["big","Next week she gives the same kind of topic 45 minutes.","45 min"],
-["flow","",["Same topic","Done in 45","Afternoon free"]]]},
-{id:"adhom",n:"Attacking the person",g:"Fallacies",o:"Hana",th:"ball",say:"Answer the point, not the person.",b:[
-["say","",["Hana","We should switch to zone defence."]],
-["say","",["Teammate","You’re the shortest! What would you know?"]],
-["vs","Her height has nothing to do with whether the idea works.",["Is the idea good?","How tall is Hana?"]],
-["big","","Point, not person"]]},
-{id:"bandwagon",n:"Bandwagon",g:"Fallacies",o:"Adam",th:"run",say:"Popular doesn’t mean right.",b:[
-["icons","At the start line, everyone has carbon-plate shoes.",{n:8}],
-["say","",["Adam","Everyone has them, so they must be the best."]],
-["flow","Popular tells you what’s common, not what works for you.",["Lots of people do it","≠","It’s right for you"]],
-["vs","",["Test what fits you","Copy the crowd"]]]},
-{id:"falsecause",n:"False cause",g:"Fallacies",o:"Adam",th:"run",say:"Happening after isn’t the same as happening because.",b:[
-["big","Adam runs his best time ever.","PB!"],
-["say","",["Adam","I wore my lucky socks. They work!"]],
-["flow","But what else changed? Training, sleep, the weather…",["Socks on","Fast race"]],
-["big","One thing coming after another doesn’t prove it caused it.","After ≠ because"]]},
-{id:"strawman",n:"Straw man",g:"Fallacies",o:"Sophie",th:"exam",say:"Argue with what they said, not a sillier version.",b:[
-["say","",["Mum","No phones after 9pm during exams."]],
-["say","",["Sophie","So you want me to have no life!"]],
-["vs","A straw man is a made-up, sillier version that’s easy to knock down.",["What Mum said: no phones after 9","What Sophie argued with: no life at all"]],
-["big","","Argue with the real thing"]]},
-{id:"sunkcost",n:"Sunk cost",g:"Fallacies",o:"Johan",th:"lego",say:"Time you’ve spent is gone. Choose what’s best now.",b:[
-["icons","Johan spends two hours on a tall Lego tower.",{n:6,fx:"grow"}],
-["icons","It keeps wobbling and falling over.",{n:6,fx:"wobble"}],
-["say","",["Johan","But I spent two hours on it!"]],
-["vs","The two hours are gone either way. What’s best now?",["Start again (quicker)","Keep fixing the wobbly one"]]]},
-{id:"gambler",n:"Gambler’s fallacy",g:"Fallacies",o:"Hana",th:"ball",say:"Each shot doesn’t remember the last one.",b:[
-["icons","Hana misses five free throws in a row.",{n:5,fx:"cross"}],
-["say","",["Hana","The next one HAS to go in!"]],
-["big","The ball doesn’t know what happened before.","Still 1 shot"],
-["flow","Change the technique, not the ‘luck’.",["Same technique","Same chance"]]]},
-{id:"stoic",n:"What you control",g:"Philosophy",o:"Adam",th:"run",say:"Spend your energy on what’s yours to change.",b:[
-["big","It’s muddy, it’s hot, and the fastest kids turned up.","Race day"],
-["cols","Adam sorts it into two piles.",[["Can’t control",["Mud","Heat","Who turns up"]],["Can control",["Pacing","Effort","Breathing"]]]],
-["say","The Stoic philosopher Epictetus said this nearly 2,000 years ago.",["Epictetus","Some things are up to us, and some are not."]],
-["hill","So Adam puts his energy into pacing the first hill."]]},
-{id:"theseus",n:"Ship of Theseus",g:"Philosophy",o:"Johan",th:"lego",say:"If every part changes, is it still the same thing?",b:[
-["icons","Johan builds a spaceship from six bricks.",{n:6}],
-["icons","Every day he swaps one old brick for a new one.",{n:6,fx:"swap"}],
-["big","After six days every brick is new. Is it still Johan’s spaceship?","?"],
-["say","It’s an ancient Greek puzzle about a ship whose planks were all replaced.",["Johan","Is it still my ship?"]]]},
-{id:"rawls",n:"Fair teams",g:"Philosophy",o:"Hana",th:"ball",say:"Make rules you’d accept from either side.",b:[
-["say","",["Teacher","Hana, you pick the PE teams."]],
-["big","First, imagine you don’t know which team you’ll be on.","Which team?"],
-["vs","If you could end up on either side, you make them fair.",["Mix strong and new players","All the best on one side"]],
-["say","The philosopher John Rawls called this the veil of ignorance.",["Hana","I’d be happy on either team."]]]},
-{id:"socrates",n:"How do you know?",g:"Philosophy",o:"Sophie",th:"exam",say:"Ask for the reason before you accept the claim.",b:[
-["say","An exam source makes a big claim.",["Source","The battle was a great victory."]],
-["flow","Sophie asks three questions.",["Who wrote it?","Why?","How would they know?"]],
-["big","Socrates asked this of everyone in Athens.","How do you know?"],
-["vs","",["Ask for the reason","Just accept it"]]]},
-{id:"spotlight",n:"Spotlight effect",g:"Mindset",o:"Hana",th:"ball",say:"People notice your mistakes much less than you think.",b:[
-["big","Hana’s shot misses everything.","Airball!"],
-["spot","She feels like the whole gym is staring at her.",0],
-["spot","Really, most players are thinking about their own game.",1],
-["say","In a famous study, about half as many people noticed as the students had guessed.",["Hana","So nobody’s really watching me."]]]},
-{id:"notyet",n:"Not yet",g:"Mindset",o:"Johan",th:"lego",say:"Not yet means I’m still learning.",b:[
-["big","Johan tries the big Lego set.","Too hard!"],
-["say","",["Johan","I can’t build this."]],
-["say","Add one small word.",["Johan","I can’t build this… yet."]],
-["icons","Step by step, page by page.",{n:7,fx:"grow"}]]},
-{id:"hardbit",n:"Practise the hard bit",g:"Mindset",o:"Adam",th:"run",say:"Practise what you’re bad at, not what you’re good at.",b:[
-["vs","Easy runs feel good. Hills feel hard.",["Hill repeats","Easy flat runs"]],
-["hill","Cross-country races are won and lost on the hills."],
-["flow","",["Find the weak bit","Practise it","It stops being weak"]],
-["big","So Adam does hill repeats.","Hills"]]},
-{id:"thenwhat",n:"Then what?",g:"Mindset",o:"Sophie",th:"exam",say:"Think one step past the first result.",b:[
-["say","",["Sophie","I’ll skip revision and watch one more episode."]],
-["flow","Step one looks fine…",["Watch the show","Then what?","Weak mock grade"]],
-["flow","…step two doesn’t.",["Weak mock","Then what?","Panic week before the exam"]],
-["big","Most choices look fine at step one.","One step further"]]}
-];
+/* ---------- CONTENT: Minggu 1 (original items in the workbook formats) ---------- */
+const K={
+p2:{lvl:"P2",name:"Darjah 2",theme:"Kata Sifat: saiz, rupa dan rasa",mins:"10–12 minit",
+cards:[
+{w:"besar",p:"🐘",m:"big",ex:"Gajah itu sangat besar."},
+{w:"kecil",p:"🐜",m:"small",ex:"Semut itu kecil."},
+{w:"tinggi",p:"🦒",m:"tall",ex:"Zirafah itu tinggi."},
+{w:"panjang",p:"🐍",m:"long",ex:"Ular itu panjang."},
+{w:"manis",p:"🍬",m:"sweet",ex:"Gula-gula itu manis."},
+{w:"masam",p:"🍋",m:"sour",ex:"Buah limau itu masam."},
+{w:"panas",p:"🔥",m:"hot",ex:"Air itu panas."},
+{w:"sejuk",p:"🧊",m:"cold",ex:"Ais itu sejuk."},
+{w:"comel",p:"🐰",m:"cute",ex:"Arnab itu comel."},
+{w:"cantik",p:"🌸",m:"pretty, beautiful",ex:"Bunga itu cantik."}],
+A:[
+{t:"mcq",p:"🐜",q:"Semut itu ___.",o:["kecil","besar","panas","manis"],w:"kecil",x:"Semut ialah haiwan yang kecil. (An ant is small.)"},
+{t:"mcq",p:"🍋",q:"Buah limau itu ___.",o:["masam","tinggi","comel","besar"],w:"masam",x:"Limau rasanya masam. (Lime tastes sour.)"},
+{t:"mcq",p:"🧊",q:"Ais itu ___.",o:["sejuk","panas","panjang","manis"],w:"sejuk",x:"Ais itu sejuk. (Ice is cold.)"},
+{t:"mcq",p:"🦒",q:"Zirafah itu ___.",o:["tinggi","masam","kecil","sejuk"],w:"tinggi",x:"Leher zirafah panjang, jadi zirafah tinggi. (A giraffe is tall.)"},
+{t:"mcq",p:"🌸",q:"Bunga itu ___.",o:["cantik","masam","panas","kecil"],w:"cantik",x:"Bunga itu cantik. (The flower is pretty.)"},
+{t:"mcq",q:"Mana satu bermaksud <i>sweet</i>?",o:["manis","masam","sejuk","besar"],w:"manis",x:"manis = sweet; masam = sour."}],
+B:[
+{t:"mcq",q:"Lawan bagi *besar* ialah ___.",o:["kecil","tinggi","manis","cantik"],w:"besar",x:"besar ↔ kecil (big ↔ small)."},
+{t:"mcq",q:"Lawan bagi *panas* ialah ___.",o:["sejuk","panjang","comel","masam"],w:"panas",x:"panas ↔ sejuk (hot ↔ cold)."},
+{t:"mcq",q:"Lawan bagi *panjang* ialah ___.",o:["pendek","besar","sejuk","comel"],w:"panjang",x:"panjang ↔ pendek (long ↔ short). Perkataan baharu: pendek."},
+{t:"mcq",q:"Ayah minum kopi yang ___.",o:["panas","kecil","tinggi","comel"],w:"panas",x:"Kopi biasanya panas. (Coffee is hot.)"},
+{t:"mcq",q:"Kek hari jadi adik sangat ___.",o:["manis","masam","panjang","sejuk"],w:"manis",x:"Kek rasanya manis. (Cake is sweet.)"},
+{t:"ord",tiles:["Kucing","itu","sangat","comel"],w:"comel",x:"Kucing itu sangat comel. (That cat is very cute.)"},
+{t:"ord",tiles:["Rumah","nenek","sangat","besar"],w:"besar",x:"Rumah nenek sangat besar. (Grandma's house is very big.)"},
+{t:"typ",p:"🐍",q:"Tulis perkataan yang betul: Ular itu ___.",a:["panjang"],w:"panjang",x:"Ular itu panjang. Ejaan: p-a-n-j-a-n-g."}],
+C:[
+{t:"mcq",p:"🐘",q:"Gajah itu ___.",o:["besar","kecil","masam","sejuk"],w:"besar",x:"Gajah itu besar."},
+{t:"mcq",q:"Lawan bagi *kecil* ialah ___.",o:["besar","comel","panas","manis"],w:"kecil",x:"kecil ↔ besar."},
+{t:"mcq",q:"Adik makan ais krim yang ___.",o:["sejuk","panas","tinggi","panjang"],w:"sejuk",x:"Ais krim itu sejuk."},
+{t:"mcq",q:"Mana satu bermaksud <i>cute</i>?",o:["comel","cantik","kecil","manis"],w:"comel",x:"comel = cute; cantik = pretty."},
+{t:"typ",p:"🍋",q:"Tulis perkataan yang betul: Buah limau itu ___.",a:["masam"],w:"masam",x:"Buah limau itu masam."},
+{t:"mcq",q:"Pokok kelapa itu sangat ___.",o:["tinggi","manis","sejuk","masam"],w:"tinggi",x:"Pokok kelapa tinggi."},
+{t:"ord",tiles:["Bunga","itu","sangat","cantik"],w:"cantik",x:"Bunga itu sangat cantik."},
+{t:"mcq",q:"Mana ayat yang betul?",o:["Gula itu manis.","Gula itu masam.","Gula itu sejuk.","Gula itu panjang."],w:"manis",x:"Gula rasanya manis."}]},
 
-const G=["Laws","Fallacies","Philosophy","Mindset"];
-const $=s=>document.getElementById(s);
-const H=window.HUB;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+p4:{lvl:"P4",name:"Darjah 4",theme:"Seerti, berlawan dan kata gandaan",mins:"15 minit",
+cards:[
+{w:"riang",m:"Seerti: gembira, ceria (cheerful)",ex:"Adik riang kerana mendapat hadiah."},
+{w:"pantas",m:"Seerti: cepat, laju (fast)",ex:"Pelari itu berlari dengan pantas."},
+{w:"tekun",m:"Seerti: rajin, bersungguh-sungguh (diligent)",ex:"Kakak tekun mengulang kaji pelajaran."},
+{w:"lazat",m:"Seerti: sedap, enak (delicious)",ex:"Rendang nenek sangat lazat."},
+{w:"bimbang",m:"Seerti: risau, khuatir (worried)",ex:"Ibu bimbang kerana adik belum pulang."},
+{w:"kemas",m:"Berlawan: selerak (neat ↔ messy)",ex:"Bilik Ali kemas tetapi bilik adiknya selerak."},
+{w:"kedekut",m:"Berlawan: pemurah (stingy ↔ generous)",ex:"Pak Abu pemurah dan tidak kedekut."},
+{w:"lalu-lalang",m:"Kata gandaan: bergerak ke sana ke mari (going back and forth)",ex:"Banyak kereta lalu-lalang di jalan raya."},
+{w:"sayur-mayur",m:"Kata gandaan: pelbagai jenis sayur (all kinds of vegetables)",ex:"Pak Mail menanam sayur-mayur di kebunnya."},
+{w:"bertungkus-lumus",m:"Kata gandaan: bekerja bersungguh-sungguh (to toil, work very hard)",ex:"Mereka bertungkus-lumus menyiapkan projek itu."}],
+A:[
+{t:"mcq",q:"Pilih perkataan seerti: Adik berasa *riang* pada hari jadinya.",o:["gembira","sedih","marah","takut"],w:"riang",x:"riang = gembira."},
+{t:"mcq",q:"Pilih perkataan seerti: Nasi lemak itu sangat *lazat*.",o:["sedap","masin","pahit","mahal"],w:"lazat",x:"lazat = sedap = enak."},
+{t:"mcq",q:"Bilik itu kemas tetapi stor itu ___.",o:["selerak","bersih","rapi","cantik"],w:"kemas",x:"Lawan bagi kemas ialah selerak. Rapi dan bersih ialah seerti kemas."},
+{t:"mcq",q:"Banyak kenderaan ___ di hadapan sekolah pada waktu pagi.",o:["lalu-lalang","sayur-mayur","bertungkus-lumus","gunung-ganang"],w:"lalu-lalang",x:"Kenderaan yang bergerak ke sana ke mari: lalu-lalang."},
+{t:"mcq",q:"Murid yang *tekun* ialah murid yang ___.",o:["rajin dan bersungguh-sungguh","malas belajar","suka bermain","pendiam"],w:"tekun",x:"tekun = rajin, bersungguh-sungguh."}],
+B:[
+{t:"mcq",q:"Pilih perkataan seerti: Kancil itu berlari dengan *pantas*.",o:["laju","perlahan","jauh","lama"],w:"pantas",x:"pantas = laju = cepat. Perlahan ialah lawannya."},
+{t:"mcq",q:"Pilih perkataan seerti: Ayah *bimbang* kerana hujan sangat lebat.",o:["risau","gembira","marah","penat"],w:"bimbang",x:"bimbang = risau = khuatir."},
+{t:"mcq",q:"Pilih perkataan seerti: Abang *tekun* membaca buku di perpustakaan.",o:["rajin","malas","lambat","lemah"],w:"tekun",x:"tekun = rajin."},
+{t:"mcq",q:"Encik Rahman tidak kedekut. Dia seorang yang ___.",o:["pemurah","sombong","garang","malas"],w:"kedekut",x:"Lawan bagi kedekut ialah pemurah."},
+{t:"mcq",q:"Pagi tadi Mira riang tetapi petang ini dia kelihatan ___.",o:["sedih","gembira","ceria","seronok"],w:"riang",x:"Perkataan 'tetapi' memerlukan makna berlawan: riang ↔ sedih. Gembira, ceria dan seronok ialah seerti riang."},
+{t:"mcq",q:"Ibu membeli ___ segar di pasar untuk dimasak.",o:["sayur-mayur","lalu-lalang","bertungkus-lumus","huru-hara"],w:"sayur-mayur",x:"Pelbagai jenis sayur: sayur-mayur."},
+{t:"mcq",q:"Para pekerja ___ menyiapkan jambatan itu sebelum musim hujan.",o:["bertungkus-lumus","lalu-lalang","sayur-mayur","tawar-menawar"],w:"bertungkus-lumus",x:"Bekerja bersungguh-sungguh: bertungkus-lumus."},
+{t:"mcq",q:"Gantikan frasa bergaris dengan sepatah perkataan: Ibu berasa *tidak tenang dan takut sesuatu yang buruk berlaku* apabila adik demam.",o:["bimbang","riang","tekun","kemas"],w:"bimbang",x:"Tidak tenang dan takut sesuatu berlaku = bimbang."},
+{t:"mcq",q:"Gantikan frasa bergaris dengan sepatah perkataan: Pak Kassim seorang yang *tidak suka berkongsi wang atau barangnya*.",o:["kedekut","pemurah","pantas","riang"],w:"kedekut",x:"Tidak suka berkongsi wang = kedekut."},
+{t:"ord",tiles:["Rendang","yang","dimasak","nenek","sangat","lazat"],w:"lazat",x:"Rendang yang dimasak nenek sangat lazat."}],
+C:[
+{t:"clz",w:"",x:"Semak setiap tempat kosong dengan makna ayat.",
+text:"Pada hari Sabtu, keluarga Amin pergi ke pasar. Pasar itu sesak kerana ramai orang [1]. Ibu membeli [2] seperti kangkung dan bayam. Amin berasa [3] kerana dapat membantu ibu. Di rumah, ibu memasak dengan [4] dan hidangan tengah hari itu sungguh [5]. Selepas makan, Amin menyusun pinggan dengan [6] di atas rak.",
+bank:["lalu-lalang","sayur-mayur","riang","pantas","lazat","kemas","kedekut","bimbang"],a:[0,1,2,3,4,5]},
+{t:"mcq",q:"Pilih perkataan seerti: Kuih yang dibuat oleh Mak Cik Siti sangat *enak*.",o:["lazat","masin","pedas","mahal"],w:"lazat",x:"enak = lazat = sedap."},
+{t:"mcq",q:"Dia bukan seorang yang pemurah. Sebaliknya, dia sangat ___.",o:["kedekut","baik","kaya","rajin"],w:"kedekut",x:"Lawan bagi pemurah ialah kedekut."},
+{t:"mcq",q:"Semua murid ___ menyiapkan hiasan kelas sebelum Hari Guru.",o:["bertungkus-lumus","lalu-lalang","sayur-mayur","tawar-menawar"],w:"bertungkus-lumus",x:"Bekerja bersungguh-sungguh: bertungkus-lumus."},
+{t:"mcq",q:"Pilih perkataan seerti: Nenek *bimbang* akan kesihatan datuk.",o:["khuatir","gembira","yakin","tenang"],w:"bimbang",x:"bimbang = khuatir = risau."},
+{t:"typ",q:"Tulis kata lawan bagi *kemas*.",a:["selerak","berselerak","bersepah"],w:"kemas",x:"kemas ↔ selerak (berselerak dan bersepah juga diterima)."},
+{t:"ord",tiles:["Kakak","tekun","mengulang kaji","pelajaran","setiap","malam"],w:"tekun",x:"Kakak tekun mengulang kaji pelajaran setiap malam."}]},
 
-/* dates */
-const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
-const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const range=i=>{const a=pd(H.weeks[i].s),b=new Date(a);b.setDate(a.getDate()+6);return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MO[b.getMonth()]}`:`${a.getDate()} ${MO[a.getMonth()]} – ${b.getDate()} ${MO[b.getMonth()]}`};
-const short=i=>{const a=pd(H.weeks[i].s);return `${a.getDate()} ${MO[a.getMonth()]}`};
-const today=new Date();today.setHours(0,0,0,0);
-const NOW=Math.max(0,Math.min(H.weeks.length-1,Math.floor((today-pd(H.weeks[0].s))/864e5/7)));
-const phaseOf=i=>H.phases.find(p=>p.w.includes(i));
-const card=id=>C.find(c=>c.id===id);
-const MS={baseline:"Confidence check: everyone rates their Malay from 1 to 5 this week. This is the starting point.",midpoint:"Halfway confidence check: rate your Malay again and compare with week 1.",final:"Final challenge: each child holds an unscripted Malay conversation, then gives a final confidence rating."};
+s3:{lvl:"Sec 3",name:"Menengah 3",theme:"Peribahasa, ungkapan dan ayat gramatis",mins:"20 minit",
+cards:[
+{w:"ringan tulang",m:"Rajin bekerja; suka membantu tanpa disuruh.",ex:"Siti ringan tulang; dia selalu membantu ibunya di dapur."},
+{w:"berat mulut",m:"Pendiam; tidak suka bercakap.",ex:"Murid baharu itu berat mulut pada minggu pertama."},
+{w:"buah tangan",m:"Hadiah atau oleh-oleh yang dibawa semasa berkunjung.",ex:"Kami membawa buah tangan semasa menziarahi nenek."},
+{w:"hangat-hangat tahi ayam",m:"Semangat yang tidak kekal lama.",ex:"Azamnya untuk bersenam hanya hangat-hangat tahi ayam."},
+{w:"bagai aur dengan tebing",m:"Saling membantu dan saling memerlukan.",ex:"Dua beradik itu bagai aur dengan tebing."},
+{w:"seperti kacang lupakan kulit",m:"Orang yang lupa asal usul atau jasa orang yang pernah membantunya.",ex:"Jangan jadi seperti kacang lupakan kulit setelah berjaya."},
+{w:"bagai menatang minyak yang penuh",m:"Menjaga atau memelihara dengan penuh kasih sayang.",ex:"Ibu bapanya membesarkannya bagai menatang minyak yang penuh."},
+{w:"bulat air kerana pembetung, bulat manusia kerana muafakat",m:"Kata sepakat dicapai melalui perbincangan.",ex:"Keputusan itu dibuat bersama; bulat air kerana pembetung, bulat manusia kerana muafakat."},
+{w:"dari / daripada",m:"dari: tempat, masa, arah. daripada: orang, perbandingan, asal bahan.",ex:"Dia datang dari Johor. Hadiah itu daripada ibu. Abang lebih tinggi daripada ayah."},
+{w:"Elakkan kelewahan",m:"Jangan gandakan maksud: 'para pelajar' (bukan 'para pelajar-pelajar'); 'sangat indah' atau 'indah sekali' (bukan 'sangat indah sekali').",ex:"Para pelajar berkumpul di dewan. Banyak rumah dibina di situ."}],
+A:[
+{t:"mcq",q:"Apakah maksud *ringan tulang*?",o:["Rajin bekerja","Malas bekerja","Badannya kurus","Cepat penat"],w:"ringan tulang",x:"Ringan tulang = rajin bekerja."},
+{t:"mcq",q:"Apakah maksud *hangat-hangat tahi ayam*?",o:["Semangat yang tidak kekal lama","Sangat marah","Cuaca yang panas","Sangat rajin"],w:"hangat-hangat tahi ayam",x:"Semangat yang cepat hilang."},
+{t:"mcq",q:"Hubungan jiran-jiran di kampung itu ___; mereka sentiasa tolong-menolong.",o:["bagai aur dengan tebing","seperti kacang lupakan kulit","berat mulut","hangat-hangat tahi ayam"],w:"bagai aur dengan tebing",x:"Saling membantu = bagai aur dengan tebing."},
+{t:"mcq",q:"Hadiah itu ___ ibu saudara saya.",o:["daripada","dari"],w:"dari / daripada",x:"Merujuk orang, jadi gunakan 'daripada'."},
+{t:"mcq",q:"Ayat manakah yang BETUL?",o:["Para pelajar berkumpul di dewan.","Para pelajar-pelajar berkumpul di dewan.","Para-para pelajar berkumpul di dewan.","Pelajar-pelajar para berkumpul di dewan."],w:"Elakkan kelewahan",x:"'Para' sudah menunjukkan jamak; jangan gandakan kata nama selepasnya."}],
+B:[
+{t:"mcq",q:"Walaupun pandai, Hafiz ___ dan jarang bertanya di dalam kelas.",o:["berat mulut","ringan tulang","buah tangan","kaki bangku"],w:"berat mulut",x:"Pendiam = berat mulut."},
+{t:"mcq",q:"Setiap kali pulang dari Melaka, ayah membawa dodol sebagai ___.",o:["buah tangan","ringan tulang","berat mulut","tangan terbuka"],w:"buah tangan",x:"Oleh-oleh = buah tangan."},
+{t:"mcq",q:"Setelah kaya, Rizal tidak lagi menghiraukan guru yang pernah membantunya. Dia ___.",o:["seperti kacang lupakan kulit","bagai aur dengan tebing","ringan tulang","bagai menatang minyak yang penuh"],w:"seperti kacang lupakan kulit",x:"Lupa jasa orang = seperti kacang lupakan kulit."},
+{t:"mcq",q:"Puan Aminah menjaga anak tunggalnya ___.",o:["bagai menatang minyak yang penuh","hangat-hangat tahi ayam","seperti kacang lupakan kulit","berat mulut"],w:"bagai menatang minyak yang penuh",x:"Menjaga dengan penuh kasih sayang."},
+{t:"mcq",q:"Keputusan mesyuarat dicapai setelah semua ahli berbincang. Peribahasa yang sesuai ialah ___.",o:["bulat air kerana pembetung, bulat manusia kerana muafakat","bagai aur dengan tebing","seperti kacang lupakan kulit","hangat-hangat tahi ayam"],w:"bulat air kerana pembetung, bulat manusia kerana muafakat",x:"Kata sepakat melalui perbincangan."},
+{t:"mcq",q:"Kereta api itu bertolak ___ Woodlands pada pukul 8 pagi.",o:["dari","daripada"],w:"dari / daripada",x:"Merujuk tempat: 'dari'."},
+{t:"mcq",q:"Abang lebih tinggi ___ ayah.",o:["daripada","dari"],w:"dari / daripada",x:"Perbandingan: 'daripada'."},
+{t:"mcq",q:"Pilih pembetulan bagi: 'Pemandangan di puncak bukit itu sangat indah sekali.'",o:["Pemandangan di puncak bukit itu sangat indah.","Pemandangan di puncak bukit itu sangat-sangat indah sekali.","Pemandangan di puncak bukit itu amat sangat indah.","Pemandangan di puncak bukit itu indah sekali sangat."],w:"Elakkan kelewahan",x:"Gunakan 'sangat' ATAU 'sekali', bukan kedua-duanya."},
+{t:"mcq",q:"Pilih pembetulan bagi: 'Banyak rumah-rumah di kampung itu dibina daripada kayu.'",o:["Banyak rumah di kampung itu dibina daripada kayu.","Banyak rumah-rumah di kampung itu dibina dari kayu.","Rumah-rumah banyak di kampung itu dibina daripada kayu.","Banyak-banyak rumah di kampung itu dibina daripada kayu."],w:"Elakkan kelewahan",x:"'Banyak' sudah jamak, jadi tidak perlu 'rumah-rumah'. 'Daripada kayu' betul kerana merujuk asal bahan."},
+{t:"mcq",q:"Minatnya terhadap gitar ___; selepas dua minggu dia berhenti berlatih.",o:["hangat-hangat tahi ayam","ringan tulang","bagai aur dengan tebing","buah tangan"],w:"hangat-hangat tahi ayam",x:"Semangat yang tidak kekal lama."}],
+C:[
+{t:"mcq",q:"Apakah maksud *bagai aur dengan tebing*?",o:["Saling membantu dan memerlukan","Selalu bergaduh","Tinggal berjauhan","Tidak mengenang jasa"],w:"bagai aur dengan tebing",x:"Saling membantu."},
+{t:"mcq",q:"Apakah maksud *berat mulut*?",o:["Pendiam","Suka bercakap","Suka makan","Bercakap kasar"],w:"berat mulut",x:"Pendiam, tidak suka bercakap."},
+{t:"mcq",q:"Aisyah sangat ___; tanpa disuruh dia membasuh pinggan selepas makan.",o:["ringan tulang","berat mulut","hangat-hangat tahi ayam","seperti kacang lupakan kulit"],w:"ringan tulang",x:"Rajin tanpa disuruh."},
+{t:"mcq",q:"Ali pulang ___ Johor Bahru semalam.",o:["dari","daripada"],w:"dari / daripada",x:"Tempat: 'dari'."},
+{t:"mcq",q:"Surat itu ___ pengetua sekolah.",o:["daripada","dari"],w:"dari / daripada",x:"Orang: 'daripada'."},
+{t:"mcq",q:"Ayat manakah yang BETUL?",o:["Mereka berbincang dengan teliti.","Mereka-mereka berbincang dengan teliti.","Para mereka berbincang dengan teliti.","Mereka semua-semua berbincang dengan teliti."],w:"Elakkan kelewahan",x:"'Mereka' sudah jamak, jadi jangan digandakan."},
+{t:"mcq",q:"Apakah maksud *bagai menatang minyak yang penuh*?",o:["Menjaga dengan penuh kasih sayang","Membawa barang yang berat","Membazir minyak","Bekerja dengan cuai"],w:"bagai menatang minyak yang penuh",x:"Menjaga dengan penuh kasih sayang."},
+{t:"mcq",q:"Faizal melupakan sahabat yang membantunya ketika susah. Dia bersikap ___.",o:["seperti kacang lupakan kulit","bagai aur dengan tebing","ringan tulang","berat mulut"],w:"seperti kacang lupakan kulit",x:"Lupa jasa orang."},
+{t:"typ",q:"Lengkapkan peribahasa: Bulat air kerana pembetung, bulat manusia kerana ___.",a:["muafakat"],w:"bulat air kerana pembetung, bulat manusia kerana muafakat",x:"…bulat manusia kerana muafakat."},
+{t:"typ",q:"Lengkapkan peribahasa: Seperti kacang lupakan ___.",a:["kulit"],w:"seperti kacang lupakan kulit",x:"Seperti kacang lupakan kulit."},
+{t:"wri",q:"Tulis SATU ayat kamu sendiri menggunakan peribahasa 'bagai aur dengan tebing' atau 'ringan tulang'. Sekurang-kurangnya 10 perkataan.",min:10,w:""}]}
+};
+/* ---------- MATHS: P2 Week 1, subtraction with borrowing ---------- */
+const M={
+p2:{lvl:"P2",name:"Primary 2",theme:"Subtraction with borrowing",mins:"12 min",
+cards:[
+{title:"Top digit too small? Borrow a ten.",a:53,b:16,op:"-",m:{1:"4",0:"13"},r:"37",
+ steps:["Ones: 3 − 6? 3 is smaller than 6, so we cannot.","Borrow 1 ten: 5 tens become 4 tens.","The ten joins the ones: 3 ones become 13 ones.","13 − 6 = 7. Then tens: 4 − 1 = 3.","Answer: 37."],warn:"Always start with the TOP number."},
+{title:"The trap: taking the small digit from the big one",a:53,b:16,op:"-",r:"43",wrong:true,
+ steps:["Ali did 6 − 3 = 3 in the ones. That is upside down.","He also left the tens as 5, so he got 5 − 1 = 4.","43 is wrong. The right answer is 37."],warn:"Never swap the digits. If the top digit is smaller, borrow."},
+{title:"Check by adding back",a:37,b:16,op:"+",r:"53",
+ steps:["Answer + the number you took away = the number you started with.","37 + 16 = 53. It matches, so 53 − 16 = 37 is correct."],warn:"Use this check whenever you are unsure."},
+{title:"Same idea with hundreds",a:352,b:128,op:"-",m:{1:"4",0:"12"},r:"224",
+ steps:["Ones: 2 − 8? Too small, so borrow from the tens.","5 tens become 4 tens; 2 ones become 12 ones.","12 − 8 = 4. Tens: 4 − 2 = 2. Hundreds: 3 − 1 = 2.","Answer: 224. The hundreds did not need to change."],warn:"Only the column you borrowed from goes down by 1."}],
+A:[
+{t:"stp",a:85,b:49,op:"-",w:"85 − 49",x:"85 − 49 = 36. Borrow, change 8 tens to 7, then 15 − 9 = 6 and 7 − 4 = 3.",steps:[
+ {p:"Look at the ones. Can we take 9 away from 5?",o:["No, 5 is smaller, so we borrow","Yes, 9 − 5 = 4"],a:"No, 5 is smaller, so we borrow",h:"Always start with the TOP number. 5 is smaller than 9."},
+ {p:"Borrow 1 ten. How many tens are left in 85?",a:"7",h:"8 tens take away 1 ten.",m:{1:"7"}},
+ {p:"The borrowed ten joins the 5 ones. How many ones now?",a:"15",h:"10 + 5.",m:{1:"7",0:"15"}},
+ {p:"Ones: 15 − 9 = ?",a:"6",h:"Count up from 9 to 15.",m:{1:"7",0:"15"}},
+ {p:"Tens: 7 − 4 = ?",a:"3",h:"Use the NEW tens digit, 7.",m:{1:"7",0:"15"},r:"6"},
+ {p:"So 85 − 49 = ?",a:"36",h:"Tens digit, then ones digit.",m:{1:"7",0:"15"},r:"36"}]},
+{t:"mcq",q:"Ali wrote 53 − 16 = 43. What did he do wrong?",o:["He took 3 from 6 instead of borrowing","He added instead of subtracting","He forgot the hundreds","Nothing, 43 is correct"],w:"spot the mistake",x:"3 is smaller than 6, so borrow: 13 − 6 = 7 and 4 − 1 = 3. The answer is 37."},
+{t:"col",a:62,b:27,op:"-"},{t:"col",a:40,b:18,op:"-"},{t:"col",a:91,b:45,op:"-"},{t:"col",a:74,b:38,op:"-"}],
+B:[
+{t:"col",a:83,b:56,op:"-"},{t:"col",a:50,b:24,op:"-"},{t:"col",a:66,b:29,op:"-"},
+{t:"col",a:352,b:128,op:"-"},{t:"col",a:645,b:219,op:"-"},{t:"col",a:786,b:452,op:"-"},
+{t:"mcq",q:"Mei wrote 352 − 128 = 234. What went wrong?",o:["She borrowed but did not change 5 tens to 4 tens","12 − 8 is not 4","3 − 1 is not 2","Nothing, 234 is correct"],w:"spot the mistake",x:"After borrowing, the tens become 4: 4 − 2 = 2. The answer is 224."},
+{t:"mcq",q:"Which addition checks that 73 − 48 = 25?",o:["25 + 48","25 + 73","73 + 48","48 − 25"],w:"check by adding",x:"Answer + the number taken away: 25 + 48 = 73."},
+{t:"num",q:"Write in numerals: two hundred and six",ans:206,w:"two hundred and six → 206",bug:{26:"zero",2006:"concat"},x:"206: 2 hundreds, 0 tens, 6 ones. The 0 keeps the tens place."},
+{t:"num",q:"901 = ___ + 0 + 1",ans:900,w:"901 = 900 + 0 + 1",bug:{9:"digitval",90:"digitval"},x:"The 9 is in the hundreds place, so it is worth 900."},
+{t:"wp",q:"A shop had 92 balloons. It sold 57 balloons. How many balloons were left?",a:92,b:57,op:"-",u:"balloons"},
+{t:"wp",q:"Mei Ling has 45 stickers. Her brother has 28 fewer stickers than her. How many stickers does her brother have?",a:45,b:28,op:"-",u:"stickers"}],
+C:[
+{t:"col",a:73,b:48,op:"-"},{t:"col",a:60,b:37,op:"-"},{t:"col",a:95,b:59,op:"-"},
+{t:"col",a:461,b:237,op:"-"},{t:"col",a:580,b:145,op:"-"},{t:"col",a:713,b:308,op:"-"},{t:"col",a:732,b:415,op:"-"},
+{t:"num",q:"Write in numerals: three hundred and four",ans:304,w:"three hundred and four → 304",bug:{34:"zero",3004:"concat"},x:"304: 3 hundreds, 0 tens, 4 ones."},
+{t:"num",q:"607 = ___ + 0 + 7",ans:600,w:"607 = 600 + 0 + 7",bug:{6:"digitval",60:"digitval"},x:"The 6 is in the hundreds place, so it is worth 600."},
+{t:"wp",q:"There were 84 children in the hall. 39 children went out. How many children were left in the hall?",a:84,b:39,op:"-",u:"children"},
+{t:"wp",q:"A book has 215 pages. Sam has read 136 pages. How many pages are left for him to read?",a:215,b:136,op:"-",u:"pages"},
+{t:"wp",q:"Ben had 56 marbles. He won 32 more marbles. How many marbles does he have now?",a:56,b:32,op:"+",u:"marbles"}]}};
 
-/* WEEK VIEW */
-let WK=NOW;
-function renderWeek(){
-  const w=H.weeks[WK],p=phaseOf(WK);
-  $("wk-h").textContent=`Week ${WK+1} of ${H.weeks.length} · ${range(WK)}`;
-  $("wk-phase").textContent=p.n;
-  $("wk-note").textContent=[w.ev,p.note].filter(Boolean).join(". ");
-  $("wk-flag").innerHTML=w.ms?`<p class="flag">${esc(MS[w.ms])}</p>`:"";
-  $("wk-mt").textContent=`${w.m.t}: ${w.m.e}`;
-  $("wk-mg").textContent=w.m.goal;
-  $("wk-mgo").onclick=()=>{location.href="club.html"};
-  if(w.cards.length){
-    $("wk-it").textContent=w.cards.length===1?"1 new idea":`${w.cards.length} new ideas`;
-    $("wk-ideas").innerHTML=w.cards.map(id=>{const c=card(id);return `<button data-id="${c.id}"><span class="dot" style="background:var(--${c.o})"></span><b>${esc(c.n)}</b><span class="o">${c.o} teaches it</span></button>`}).join("");
-  }else{
-    $("wk-it").textContent="Review week: all 18 ideas";
-    $("wk-ideas").innerHTML=`<p style="margin:0">Each child explains their own cards to a friend, then everyone tries the others' lines. Use the practice scores to find the gaps.</p><button data-id="${C[0].id}"><b>Start the review</b></button>`;
+const DAYS={bm:{A:"Isnin · Kenal",B:"Rabu · Guna",C:"Khamis · Uji"},math:{A:"Tuesday · Learn",B:"Friday · Practise",C:"Saturday · Test"}};
+const DESC={bm:{A:"Belajar perkataan baharu, kemudian cuba soalan ringkas.",B:"Latihan menggunakan perkataan dalam ayat.",C:"Ujian tanpa bantuan. Markah ini menentukan sama ada kamu naik ke peringkat seterusnya."},
+ math:{A:"Watch how borrowing works, then try with help.",B:"Practise subtraction with borrowing, plus word problems.",C:"Test with no hints. This score decides if you move on."}};
+const SUBJ={bm:"Bahasa Melayu",math:"Maths"};
+const TX={bm:{back:"↺ Tukar",quit:"← Keluar",week:"Minggu 1",start:"Mula",order:"Buat mengikut urutan A → B → C. Soalan yang salah akan keluar semula dalam sesi seterusnya.",q:"Soalan",of:"/",rev:"Ulang semula",card:"Kad",prev:"← Sebelum",begin:"Mula soalan →",next:"Seterusnya →",results:"Lihat keputusan",right:"betul",great:"Hebat! Teruskan.",tried:"Bagus kerana mencuba. Soalan yang salah akan keluar semula.",sending:"Menghantar keputusan…",done:"Selesai",review:"Semak semula",sent:"Keputusan sudah dihantar kepada Ibu.",local:"Belum dihantar. Akan dihantar apabila ada internet.",g:["Belum diuji","Sedia untuk Minggu 2","Ulang yang salah dahulu","Ulang Minggu 1"]},
+ math:{back:"↺ Switch",quit:"← Exit",week:"Week 1",start:"Start",order:"Do them in order: A → B → C. Questions you get wrong come back in the next session.",q:"Question",of:"of",rev:"Try again",card:"Card",prev:"← Back",begin:"Start questions →",next:"Next →",results:"See results",right:"correct",great:"Great work! Keep going.",tried:"Good try. The ones you got wrong will come back next session.",sending:"Sending results…",done:"Done",review:"Let's look again",sent:"Results sent to Mum.",local:"Not sent yet. Will send when you are online.",g:["Not tested yet","Ready for Week 2","Redo the wrong ones first","Repeat Week 1"]}};
+const t=k=>TX[(cur&&cur.subj)||"bm"][k];
+const KIDS=["p2","p4","s3","s4"];
+const BANK={bm:K,math:M};
+const C_=(k,subj)=>BANK[subj][k];
+const BYID={};
+for(const subj of ["bm","math"])for(const k of KIDS){const c=C_(k,subj);if(!c)continue;
+  for(const s of "ABC")c[s].forEach((q,i)=>{q.id=(subj==="math"?"m":"")+k+s+(i+1);q.subj=subj;
+    if(q.t==="col"||q.t==="wp"||q.t==="stp"){q.ans=q.op==="-"?q.a-q.b:q.a+q.b;if(!q.w)q.w=`${q.a} ${q.op==="-"?"−":"+"} ${q.b}`}
+    BYID[q.id]=q})}
+const subjsOf=k=>[...["bm","math"].filter(s=>C_(k,s)),"cakap"];
+
+/* ---------- maths: misconception detection ---------- */
+const BUGS={zero:"Lost the zero (e.g. 206 written as 26)",concat:"Wrote the parts side by side (e.g. 2006)",digitval:"Wrote the digit, not its value (9 instead of 900)",sfl:"Took the smaller digit from the bigger one",nodec:"Borrowed but did not reduce the next column",nocarry:"Forgot to carry",drophund:"Left out the hundreds",reverse:"Digits in the wrong order",wrongop:"Chose the wrong operation (+ or −)",other:"Other slip"};
+const BUGMSG={zero:"You left out the zero. A number in the hundreds always has 3 digits.",concat:"Don't write 200 and 6 side by side. Two hundred and six = 2 hundreds, 0 tens, 6 ones = 206.",digitval:"Look at the place. In the hundreds place the digit is worth hundreds.",sfl:"You took the smaller digit from the bigger one. Always start with the TOP number. If it is too small, borrow a ten.",
+ nodec:"You borrowed, but forgot to make the next column one less.",nocarry:"You forgot to carry the ten into the next column.",
+ drophund:"You left out the hundreds digit.",reverse:"Your digits are in the wrong order.",
+ wrongop:"Read the question again. Does the amount get bigger or smaller?",other:"Check each column again, starting from the ones."};
+function bugOf(a,b,op,g){
+  const c=op==="-"?a-b:a+b,L=Math.max(String(a).length,String(b).length);
+  const D=n=>String(n).padStart(L,"0").split("").map(Number).reverse();const A=D(a),B=D(b);
+  if(op==="-"){const sfl=+A.map((x,i)=>Math.abs(x-B[i])).reverse().join("");
+    const nodec=+A.map((x,i)=>x<B[i]?x+10-B[i]:x-B[i]).reverse().join("");
+    if(g===sfl)return"sfl";if(g===nodec)return"nodec"}
+  else{const nc=+A.map((x,i)=>(x+B[i])%10).reverse().join("");if(g===nc)return"nocarry"}
+  if(c>=100&&g===c%100)return"drophund";
+  if(String(g).length>1&&String(g).split("").reverse().join("")===String(c))return"reverse";
+  return"other";
+}
+function colHTML(a,b,op,o={}){
+  const L=Math.max(String(a).length,String(b).length),A=String(a).padStart(L," ").split(""),B=String(b).padStart(L," ").split("");
+  const m=o.m||{},r=(o.r||"").padStart(L," ").split("");
+  const top=A.map((d,i)=>{const pos=L-1-i,nm=m[pos];return nm?`<span class="d mk"><small>${esc(nm)}</small><s>${esc(d)}</s></span>`:`<span class="d">${d===" "?"":esc(d)}</span>`}).join("");
+  return`<div class="colm ${o.wrong?"wr":""}" role="img" aria-label="${a} ${op==="-"?"minus":"plus"} ${b}"><div class="cr"><span class="d"></span>${top}</div>
+  <div class="cr"><span class="d op">${op==="-"?"−":"+"}</span>${B.map(d=>`<span class="d">${d===" "?"":esc(d)}</span>`).join("")}</div>
+  <div class="cr ln"><span class="d"></span>${r.map(d=>`<span class="d">${d===" "?"":esc(d)}</span>`).join("")}</div></div>`;
+}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>s.replace(/\*([^*]+)\*/g,"<u>$1</u>"); // own content only
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+/* ---------- storage: this device + Ibu's Google Sheet ---------- */
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbz8xmyASC9iDcWXey_yPc2_QVobZ5b4on39VLjD_4qgPGRE44Y4a7zUmn5X-YHKGhEZXA/exec";
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let attempts=LS.get("ulangkaji-attempts",[]),me=LS.get("ulangkaji-me",""),code=LS.get("ulangkaji-code","");
+const live=()=>/^https:\/\//.test(SCRIPT_URL);
+async function post(a){
+  const body=JSON.stringify({...a,answers:undefined,code,bugs:Object.fromEntries(Object.entries(a.bugs||{}).map(([k,n])=>[BUGS[k]||k,n]))});
+  try{const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});const j=await r.json();return j.ok?"ok":(j.error||"fail")}
+  catch(e){try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});return"ok"}catch(e2){return"offline"}}
+}
+async function flush(){if(!live())return;const q=LS.get("ulangkaji-pending",[]);if(!q.length)return;const left=[];for(const a of q){if(await post(a)==="offline")left.push(a)}LS.set("ulangkaji-pending",left)}
+async function saveAttempt(a){
+  attempts=[a,...attempts.filter(x=>x.id!==a.id)].slice(0,300);LS.set("ulangkaji-attempts",attempts);
+  if(!live())return false;
+  const r=await post(a);
+  if(r==="offline"){LS.set("ulangkaji-pending",[...LS.get("ulangkaji-pending",[]),a]);return false}
+  if(r==="code"){code="";LS.set("ulangkaji-code","");return false}
+  return r==="ok";
+}
+const kidName=(k,subj="bm")=>INFO[k].name;
+
+/* ---------- audio ---------- */
+let ttsP=null;
+async function speak(text){
+  try{ttsP=ttsP||claude.use("tts");const t=await ttsP;if(t){await t.speak(text,{language:"ms",rate:.9});return}}catch(e){}
+  try{const v=speechSynthesis.getVoices().find(v=>/^(ms|id)/i.test(v.lang));if(!v){toast("Audio Bahasa Melayu tidak tersedia pada peranti ini.");return}
+    const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("Audio tidak tersedia.")}
+}
+
+/* ---------- derived ---------- */
+const subjOfA=a=>a.subject||"bm";
+const latest=(k,s,subj)=>attempts.filter(a=>a.kid===k&&a.session===s&&subjOfA(a)===subj).sort((a,b)=>b.ts-a.ts)[0];
+const pct=a=>a&&a.max?Math.round(100*a.score/a.max):null;
+function gate(p,subj="bm"){const G=TX[subj].g;if(p==null)return[G[0],"y"];if(p>=80)return[G[1],"g"];if(p>=60)return[G[2],"y"];return[G[3],"r"]}
+const recent=(k,subj)=>{const wk=Date.now()-7*864e5;return attempts.filter(a=>a.kid===k&&subjOfA(a)===subj&&a.ts>wk)};
+function tally(list,key){const m={};for(const a of list){const v=a[key];if(Array.isArray(v))v.forEach(w=>{if(w)m[w]=(m[w]||0)+1});else if(v&&typeof v==="object")for(const[x,n]of Object.entries(v))m[x]=(m[x]||0)+(+n||0)}return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+
+const CAKAP=[{"t":"Kenal diri","e":"Introducing yourself","goal":"I can introduce myself and ask someone about themselves.","p":[["Apa khabar?","How are you?",1],["Khabar baik, terima kasih.","I'm fine, thank you.",1],["Nama saya Johan.","My name is Johan.",1],["Siapa nama awak?","What's your name?",1],["Saya berumur lapan tahun.","I'm eight years old.",1],["Saya tinggal di Singapura.","I live in Singapore.",1],["Boleh awak ulang sekali lagi?","Could you say that again?",1],["Saya suka bermain bola keranjang.","I like playing basketball.",2],["Awak pula, apa hobi awak?","What about you, what's your hobby?",2],["Seronok berkenalan dengan awak.","Nice to meet you.",2],["Apa yang awak suka buat pada hujung minggu?","What do you like doing at weekends?",3],["Saya sedang belajar untuk peperiksaan tahun ini.","I'm studying for my exams this year.",3]],"d1":[["A","Apa khabar?","How are you?"],["B","Khabar baik. Nama saya Hana. Siapa nama awak?","Fine. My name is Hana. What's your name?"],["A","Nama saya Johan. Saya berumur lapan tahun.","My name is Johan. I'm eight."],["B","Saya berumur sepuluh tahun. Saya suka bola keranjang.","I'm ten. I like basketball."],["A","Saya suka main Lego!","I like playing Lego!"],["B","Seronok berkenalan dengan awak.","Nice to meet you."]],"d2":[["A","Hai, saya Adam. Saya di menengah tiga.","Hi, I'm Adam. I'm in Sec 3."],["B","Hai Adam, saya Sophie, menengah empat. Apa yang awak suka buat pada hujung minggu?","Hi Adam, I'm Sophie, Sec 4. What do you like doing at weekends?"],["A","Saya suka lari merentas desa. Saya berlatih tiga kali seminggu.","I like cross-country running. I train three times a week."],["B","Wah, rajinnya! Saya dulu main bola keranjang, tetapi sekarang saya fokus pada peperiksaan.","Wow, so dedicated! I used to play basketball, but now I'm focusing on exams."],["A","Peperiksaan apa?","Which exams?"],["B","Peperiksaan besar. Agak tertekan, tetapi saya cuba sedaya upaya.","Big exams. It's a bit stressful, but I'm doing my best."]],"ch":{"p2":"Tell someone in Malay your name, your age and one thing you like.","p4":"Introduce yourself in Malay, then ask two questions back.","s3":"Hold a one-minute introduction chat with a sibling, with no English.","s4":"Introduce yourself for one minute, then ask three follow-up questions."}},{"t":"Keluarga dan rumah","e":"Family and home","goal":"I can talk about my family and say who people are.","p":[["Berapa orang adik-beradik awak?","How many brothers and sisters do you have?",1],["Saya ada lima adik-beradik.","I have five brothers and sisters.",1],["Ini abang saya.","This is my older brother.",1],["Ini kakak saya.","This is my older sister.",1],["Ini adik saya.","This is my younger brother or sister.",1],["Maaf, saya tak faham.","Sorry, I don't understand.",1],["Kakak saya belajar di universiti.","My older sister studies at university.",2],["Siapa yang paling kelakar dalam keluarga awak?","Who's the funniest in your family?",2],["Pada hujung minggu, kami selalu makan bersama.","At weekends we always eat together.",2],["Saya rapat dengan adik saya.","I'm close to my younger sibling.",2],["Keluarga saya besar, jadi rumah kami tak pernah sunyi.","My family is big, so our house is never quiet.",3],["Apa yang keluarga awak selalu buat bersama?","What does your family usually do together?",3]],"d1":[["A","Berapa orang adik-beradik awak?","How many brothers and sisters do you have?"],["B","Saya ada lima adik-beradik!","I have five!"],["A","Wah, ramainya! Siapa yang paling kelakar?","Wow, that's a lot! Who's the funniest?"],["B","Adik saya, Johan. Dia suka buat lawak.","My little brother, Johan. He loves telling jokes."],["A","Kakak awak di mana?","Where's your older sister?"],["B","Kakak saya belajar di universiti.","My older sister studies at university."]],"d2":[["A","Keluarga awak besar, kan?","Your family's big, isn't it?"],["B","Ya, kami ramai adik-beradik. Rumah kami tak pernah sunyi.","Yes, there are lots of us. Our house is never quiet."],["A","Siapa yang paling rapat dengan awak?","Who are you closest to?"],["B","Mungkin Hana, sebab kami berdua suka bola keranjang.","Probably Hana, because we both like basketball."],["A","Apa yang keluarga awak selalu buat bersama?","What does your family usually do together?"],["B","Kami selalu bersukan bersama, terutamanya berenang.","We often do sport together, especially swimming."]],"ch":{"p2":"Show someone three family photos and say who each person is in Malay.","p4":"Describe two family members in Malay: their name and one thing they like.","s3":"Talk about your family for one minute in Malay, including one funny story.","s4":"Ask a relative three questions about their family in Malay, then tell us what you learned."}},{"t":"Makan di pusat penjaja","e":"Ordering food at the hawker centre","goal":"I can order food and drinks and ask the price.","p":[["Saya nak satu nasi lemak.","I'd like one nasi lemak.",1],["Teh O ais satu.","One iced tea without milk.",1],["Berapa harganya?","How much is it?",1],["Makan sini.","To eat here.",1],["Bungkus.","Takeaway.",1],["Sedapnya!","It's delicious!",1],["Tak nak pedas, boleh?","Not spicy, please?",2],["Makanan kegemaran saya ialah mi goreng.","My favourite food is mee goreng.",2],["Saya lapar sangat!","I'm so hungry!",2],["Boleh tambah sedikit lagi kuah?","Could I have a bit more gravy?",3],["Saya rasa makanan ini terlalu masin.","I think this food is too salty.",3],["Gerai mana yang paling sedap di sini?","Which stall is the best here?",3]],"d1":[["Penjual","Nak makan apa?","What would you like to eat?"],["Anak","Saya nak satu nasi lemak.","I'd like one nasi lemak."],["Penjual","Makan sini atau bungkus?","Eat here or takeaway?"],["Anak","Makan sini. Berapa harganya?","Eat here. How much is it?"],["Penjual","Empat dolar.","Four dollars."],["Anak","Terima kasih!","Thank you!"]],"d2":[["A","Makanan kegemaran awak apa?","What's your favourite food?"],["B","Saya suka laksa, tetapi kadang-kadang terlalu pedas.","I like laksa, but sometimes it's too spicy."],["A","Saya pula suka mi goreng selepas berlatih lari.","I like mee goreng after running training."],["B","Kenapa?","Why?"],["A","Sebab saya lapar sangat dan harganya murah!","Because I'm really hungry and it's cheap!"],["B","Jom kita makan di pusat penjaja malam ini.","Let's eat at the hawker centre tonight."]],"ch":{"p2":"Order your own food in Malay at a hawker centre, with a grown-up nearby.","p4":"Order food and a drink for yourself and a sibling in Malay, and ask the price.","s3":"Order for the whole family table in Malay.","s4":"Order in Malay, then ask the stallholder one extra question, such as what's most popular."}},{"t":"Sekolah","e":"Back to school","goal":"I can talk about my school, my subjects and my friends.","p":[["Hari ini hari pertama sekolah.","Today is the first day of school.",1],["Siapa guru kelas awak?","Who's your form teacher?",1],["Mata pelajaran kegemaran saya ialah sains.","My favourite subject is science.",1],["Saya ada kawan baru.","I've got a new friend.",1],["Boleh saya pinjam pensel awak?","Can I borrow your pencil?",1],["Cikgu, boleh saya bertanya?","Teacher, may I ask a question?",2],["Kerja rumah saya banyak hari ini.","I have a lot of homework today.",2],["Saya rasa matematik susah tetapi menarik.","I think maths is hard but interesting.",2],["Jadual saya sangat padat minggu ini.","My timetable is really packed this week.",3],["Tahun ini saya mahu bercakap bahasa Melayu dengan lebih yakin.","This year I want to speak Malay more confidently.",3]],"d1":[["A","Bagaimana hari pertama sekolah?","How was the first day of school?"],["B","Seronok! Saya ada kawan baru.","Fun! I've got a new friend."],["A","Siapa nama dia?","What's their name?"],["B","Nama dia Aisyah. Dia duduk sebelah saya.","Her name is Aisyah. She sits next to me."],["A","Mata pelajaran kegemaran awak apa?","What's your favourite subject?"],["B","Sains!","Science!"]],"d2":[["A","Tahun ini macam mana?","How's this year going?"],["B","Jadual saya sangat padat, sebab ini tahun peperiksaan.","My timetable is really packed, because it's an exam year."],["A","Mata pelajaran mana yang paling susah?","Which subject is hardest?"],["B","Matematik. Tetapi saya rasa ia menarik.","Maths. But I find it interesting."],["A","Apa matlamat awak tahun ini?","What's your goal this year?"],["B","Saya mahu bercakap bahasa Melayu dengan lebih yakin.","I want to speak Malay more confidently."]],"ch":{"p2":"Tell someone three things about your school day in Malay.","p4":"Ask your Malay teacher one question in Malay this week.","s3":"Have a two-minute chat in Malay about your first week back.","s4":"Explain your subjects and your goal for the year in Malay."}},{"t":"Sukan dan hobi","e":"Sport and hobbies","goal":"I can talk about my sport or hobby and invite someone to join in.","p":[["Saya suka bermain Lego.","I like playing with Lego.",1],["Saya sedang membina kapal angkasa.","I'm building a spaceship.",1],["Saya bermain bola keranjang setiap minggu.","I play basketball every week.",1],["Pasukan kami menang semalam!","Our team won yesterday!",1],["Awak nak main dengan saya?","Do you want to play with me?",1],["Saya kalah, tetapi tak apa.","I lost, but that's okay.",2],["Berapa lama awak berlatih?","How long do you train?",2],["Saya berlatih lari merentas desa.","I train for cross-country running.",2],["Bahagian paling susah ialah bukit.","The hardest part is the hills.",3],["Bermain dalam pasukan mengajar saya bekerjasama.","Playing in a team taught me to work with others.",3]],"d1":[["Johan","Hana, awak nak main Lego dengan saya?","Hana, do you want to play Lego with me?"],["Hana","Nanti dulu, saya nak berlatih bola keranjang.","Wait a bit, I want to practise basketball."],["Johan","Berapa lama?","How long?"],["Hana","Tiga puluh minit. Lepas itu kita main sama-sama.","Thirty minutes. After that we'll play together."],["Johan","Okey! Saya bina kapal angkasa dulu.","Okay! I'll build the spaceship first."]],"d2":[["Sophie","Bagaimana perlumbaan merentas desa awak?","How was your cross-country race?"],["Adam","Saya dapat tempat kelima. Bahagian paling susah ialah bukit.","I came fifth. The hardest part was the hills."],["Sophie","Awak rasa kenapa?","Why do you think that was?"],["Adam","Saya kurang berlatih di bukit. Minggu ini saya akan buat latihan bukit.","I didn't train on hills enough. This week I'll do hill training."],["Sophie","Bagus. Saya rindu bermain bola keranjang dalam pasukan.","Good. I miss playing basketball in a team."]],"ch":{"p2":"Explain your latest Lego build in Malay: what it is and two of its colours.","p4":"Teach a sibling three basketball words in Malay.","s3":"Describe your last training session in Malay for one minute.","s4":"Talk for one minute in Malay about what basketball taught you."}},{"t":"Perasaan","e":"Feelings and how was your day","goal":"I can say how I feel and why, and ask someone else.","p":[["Bagaimana hari awak?","How was your day?",1],["Saya gembira.","I'm happy.",1],["Saya sedih.","I'm sad.",1],["Saya penat.","I'm tired.",1],["Kenapa awak sedih?","Why are you sad?",1],["Saya marah sebab...","I'm angry because...",2],["Saya rasa risau tentang ujian.","I feel worried about the test.",2],["Tak apa, saya ada di sini.","It's okay, I'm here.",2],["Saya bangga dengan diri saya.","I'm proud of myself.",2],["Sejujurnya, saya rasa sedikit tertekan minggu ini.","Honestly, I feel a bit stressed this week.",3],["Apa yang boleh membantu awak?","What would help you?",3],["Terima kasih kerana mendengar.","Thank you for listening.",3]],"d1":[["Hana","Johan, bagaimana hari awak?","Johan, how was your day?"],["Johan","Saya sedih.","I'm sad."],["Hana","Kenapa awak sedih?","Why are you sad?"],["Johan","Menara Lego saya jatuh.","My Lego tower fell down."],["Hana","Tak apa, saya tolong awak bina semula.","It's okay, I'll help you build it again."],["Johan","Terima kasih, kakak!","Thank you, big sister!"]],"d2":[["Adam","Awak nampak penat. Bagaimana hari awak?","You look tired. How was your day?"],["Sophie","Sejujurnya, saya rasa sedikit tertekan. Banyak ujian minggu ini.","Honestly, I feel a bit stressed. Lots of tests this week."],["Adam","Apa yang boleh membantu awak?","What would help you?"],["Sophie","Mungkin berjalan sekejap selepas makan malam.","Maybe a short walk after dinner."],["Adam","Jom, saya teman awak.","Come on, I'll go with you."],["Sophie","Terima kasih kerana mendengar.","Thank you for listening."]],"ch":{"p2":"Every evening this week, tell someone in Malay how you feel and why.","p4":"Ask two family members “Bagaimana hari awak?” and listen to the answer.","s3":"Describe the best and worst moment of your week in Malay.","s4":"Have a two-minute conversation about your week using three feeling words."}},{"t":"Tempat dan arah","e":"Places and directions","goal":"I can ask where something is and give simple directions.","p":[["Di mana tandas?","Where's the toilet?",1],["Belok kiri.","Turn left.",1],["Belok kanan.","Turn right.",1],["Jalan terus.","Go straight on.",1],["Stesen MRT di mana?","Where's the MRT station?",1],["Saya naik bas ke sekolah.","I take the bus to school.",1],["Maaf, boleh tolong saya? Saya sesat.","Excuse me, can you help me? I'm lost.",2],["Ia di sebelah kedai buku.","It's next to the bookshop.",2],["Berapa lama nak sampai ke sekolah?","How long does it take to get to school?",2],["Naik MRT, kemudian turun di stesen ketiga.","Take the MRT, then get off at the third station.",3],["Lebih cepat kalau kita jalan kaki.","It's quicker if we walk.",3]],"d1":[["Johan","Maaf, di mana tandas?","Excuse me, where's the toilet?"],["Pekerja","Jalan terus, kemudian belok kiri.","Go straight on, then turn left."],["Johan","Belok kiri?","Turn left?"],["Pekerja","Ya, di sebelah kedai buku.","Yes, next to the bookshop."],["Johan","Terima kasih!","Thank you!"]],"d2":[["Sophie","Macam mana nak ke stadium dari sini?","How do we get to the stadium from here?"],["Adam","Naik MRT, kemudian turun di stesen ketiga.","Take the MRT, then get off at the third station."],["Sophie","Berapa lama?","How long does it take?"],["Adam","Lebih kurang dua puluh minit. Tetapi lebih cepat kalau kita jalan kaki sebahagian.","About twenty minutes. But it's quicker if we walk part of it."],["Sophie","Okey, awak tunjuk jalan.","Okay, you lead the way."]],"ch":{"p2":"Guide a sibling to a hidden Lego piece using only Malay directions.","p4":"With a grown-up, ask a staff member in Malay where something is.","s3":"Explain your route to school in Malay.","s4":"Plan a family outing and explain the route in Malay."}},{"t":"Membeli-belah","e":"Shopping and numbers","goal":"I can ask prices, compare and decide what to buy.","p":[["Berapa harga baju ini?","How much is this shirt?",1],["Mahal sangat!","That's very expensive!",1],["Saya nak saiz kecil.","I'd like a small size.",1],["Saya ada sepuluh dolar.","I have ten dollars.",1],["Satu, dua, tiga, sepuluh, dua puluh, seratus.","One, two, three, ten, twenty, a hundred.",1],["Ada yang lebih murah?","Is there a cheaper one?",2],["Boleh saya cuba?","Can I try it?",2],["Saya nak bayar dengan kad.","I'd like to pay by card.",2],["Kalau beli dua, ada diskaun?","If I buy two, is there a discount?",3],["Saya rasa harga ini berpatutan.","I think this price is reasonable.",3]],"d1":[["Hana","Berapa harga bola ini?","How much is this ball?"],["Penjual","Dua puluh lima dolar.","Twenty-five dollars."],["Hana","Mahal sangat! Ada yang lebih murah?","That's very expensive! Is there a cheaper one?"],["Penjual","Yang ini lima belas dolar.","This one is fifteen dollars."],["Hana","Okey, saya ambil yang ini.","Okay, I'll take this one."]],"d2":[["Adam","Kasut lari ini berapa?","How much are these running shoes?"],["Penjual","Dua ratus dolar.","Two hundred dollars."],["Adam","Wah, mahalnya. Kalau saya beli sekarang, ada diskaun?","Wow, that's expensive. If I buy now, is there a discount?"],["Penjual","Ada, sepuluh peratus.","Yes, ten per cent."],["Adam","Saya fikir dulu. Saya rasa kasut biasa pun sudah cukup.","I'll think about it first. I think ordinary shoes are good enough."]],"ch":{"p2":"Play shop at home: sell five Lego sets in Malay and say each price.","p4":"Ask the price of something in a real shop in Malay.","s3":"Compare two prices in Malay and say which is better value, and why.","s4":"In a role-play, bargain politely in Malay and explain your reasoning."}},{"t":"Perayaan dan kunjungan","e":"Festivals and visiting","goal":"I can greet hosts, thank them and talk about a festival.","p":[["Selamat Tahun Baru Cina!","Happy Chinese New Year!",1],["Jemput masuk.","Please come in.",1],["Kuih ini sedap sangat.","This cake is really delicious.",1],["Selamat Hari Raya!","Happy Hari Raya!",1],["Terima kasih kerana menjemput kami.","Thank you for inviting us.",2],["Perayaan apa yang awak paling suka?","Which festival do you like best?",2],["Kami menyambut perayaan bersama keluarga.","We celebrate festivals with our family.",2],["Di Singapura, kita menyambut banyak perayaan bersama.","In Singapore we celebrate many festivals together.",3],["Pada pendapat saya, perayaan mengeratkan hubungan keluarga.","In my view, festivals bring families closer.",3]],"d1":[["Tuan rumah","Jemput masuk!","Please come in!"],["Johan","Terima kasih. Selamat Tahun Baru Cina!","Thank you. Happy Chinese New Year!"],["Tuan rumah","Selamat Tahun Baru Cina juga! Nak kuih?","Happy Chinese New Year to you too! Would you like a cake?"],["Johan","Nak! Kuih ini sedap sangat.","Yes please! This cake is really delicious."],["Tuan rumah","Ambil lagi, jangan malu.","Have more, don't be shy."]],"d2":[["Sophie","Perayaan apa yang awak paling suka?","Which festival do you like best?"],["Adam","Hari Raya, sebab seluruh keluarga berkumpul.","Hari Raya, because the whole family gets together."],["Sophie","Saya pula suka Tahun Baru Cina di Singapura, sebab semua orang menyambutnya.","I like Chinese New Year in Singapore, because everyone celebrates it."],["Adam","Betul. Pada pendapat saya, perayaan mengeratkan hubungan keluarga.","True. In my view, festivals bring families closer."]],"ch":{"p2":"Greet three hosts or visitors in Malay this week.","p4":"Thank a host in Malay and say something nice about the food.","s3":"Explain one festival to a friend in Malay.","s4":"Talk for one minute in Malay about why festivals matter in Singapore."}},{"t":"Pendapat","e":"Giving opinions and disagreeing politely","goal":"I can give my opinion with a reason and disagree politely.","p":[["Saya setuju.","I agree.",1],["Saya tak setuju.","I disagree.",1],["Saya rasa... sebab...","I think... because...",1],["Kenapa awak fikir begitu?","Why do you think that?",2],["Pada pendapat saya...","In my opinion...",2],["Betul juga, tetapi...","That's true, but...",2],["Contohnya...","For example...",2],["Bagaimana awak tahu?","How do you know?",2],["Saya faham pendapat awak, tetapi saya melihatnya dari sudut lain.","I understand your view, but I see it from another angle.",3],["Ada bukti tak?","Is there any evidence?",3],["Kesimpulannya...","In conclusion...",3]],"d1":[["Johan","Saya rasa Lego lebih seronok daripada bola keranjang.","I think Lego is more fun than basketball."],["Hana","Saya tak setuju!","I disagree!"],["Johan","Kenapa awak fikir begitu?","Why do you think that?"],["Hana","Sebab bola keranjang main dengan kawan-kawan.","Because you play basketball with friends."],["Johan","Betul juga, tetapi Lego pun boleh main dengan kawan!","That's true, but you can play Lego with friends too!"]],"d2":[["Sophie","Pada pendapat saya, telefon patut dilarang semasa minggu peperiksaan.","In my opinion, phones should be banned during exam week."],["Adam","Saya tak setuju. Kenapa awak fikir begitu?","I disagree. Why do you think that?"],["Sophie","Sebab telefon mengganggu tumpuan. Contohnya, saya selalu semak mesej.","Because phones break concentration. For example, I keep checking messages."],["Adam","Betul juga, tetapi ada aplikasi yang membantu kita belajar. Bagaimana awak tahu telefon yang menjadi masalah?","That's true, but some apps help us study. How do you know the phone is the problem?"],["Sophie","Soalan yang bagus. Kesimpulannya, mungkin had masa lebih baik daripada larangan.","Good question. In conclusion, maybe a time limit is better than a ban."]],"ch":{"p2":"At dinner, say “Saya rasa... sebab...” about three different things.","p4":"Have a friendly debate with a sibling in Malay: basketball against another sport.","s3":"Debate one topic in Malay for two minutes, using “Pada pendapat saya” and “Contohnya”.","s4":"Lead a three-minute family debate in Malay and sum it up with “Kesimpulannya”."}},{"t":"Cabaran akhir","e":"The final conversation challenge","goal":"I can keep a conversation going, even when I don't know a word.","p":[["Boleh awak ulang sekali lagi?","Could you say that again?",1],["Boleh cakap perlahan sedikit?","Could you speak a bit more slowly?",1],["Apa maksud perkataan itu?","What does that word mean?",1],["Macam mana nak cakap “...” dalam bahasa Melayu?","How do you say “...” in Malay?",1],["Awak pula?","And you?",1],["Tunggu sekejap, saya fikir dulu.","Wait a moment, let me think.",2],["Maksud saya...","What I mean is...",2],["Biar saya terangkan dengan cara lain.","Let me explain it another way.",3]],"d1":[["A","Apa khabar? Bagaimana minggu awak?","How are you? How was your week?"],["B","Baik! Saya... tunggu sekejap, saya fikir dulu.","Good! I... wait a moment, let me think."],["A","Tak apa.","That's okay."],["B","Macam mana nak cakap “goal” dalam bahasa Melayu?","How do you say “goal” in Malay?"],["A","Gol! Sama saja.","Gol! It's nearly the same."],["B","Oh! Pasukan saya menjaringkan tiga gol!","Oh! My team scored three goals!"]],"d2":[["A","Awak rasa program bahasa Melayu ini berjaya?","Do you think this Malay programme worked?"],["B","Pada pendapat saya, ya. Saya lebih yakin sekarang.","In my opinion, yes. I'm more confident now."],["A","Bagaimana awak tahu?","How do you know?"],["B","Contohnya, saya boleh bercakap tiga minit tanpa bahasa Inggeris. Maksud saya, hampir tanpa!","For example, I can talk for three minutes without English. Well, almost without!"],["A","Apa langkah seterusnya?","What's the next step?"],["B","Kesimpulannya, kita teruskan makan malam bahasa Melayu.","In conclusion, we keep doing Malay dinners."]],"ch":{"p2":"Final challenge: a two-minute chat in Malay about your name, family, Lego, food and feelings.","p4":"Final challenge: a three-minute chat in Malay, including two questions you ask back.","s3":"Final challenge: a four-minute unscripted chat in Malay, including one opinion with a reason.","s4":"Final challenge: a five-minute unscripted chat in Malay, including a short debate."}}];
+SUBJ.cakap="Cakap Melayu";DAYS.cakap={A:"Isnin · Dengar",B:"Rabu · Lakon",C:"Jumaat · Cabaran"};DESC.cakap={A:"Dengar dan sebut frasa minggu ini, kemudian kuiz ringkas. Listen, say, then a quick quiz.",B:"Lakonkan dialog. Sebut ayat kamu dahulu, kemudian semak. Say your line, then check.",C:"Cabaran bercakap dalam dunia sebenar, kemudian nilai keyakinan kamu. Real-life challenge, then rate your confidence."};TX.cakap=TX.bm;
+
+/* ---------- CAKAP MELAYU: conversation programme, 14 Dec 2026 to 28 Feb 2027 ---------- */
+const INFO={p2:{lvl:"P2",name:"Johan",L:1,d:"d1"},p4:{lvl:"P4",name:"Hana",L:2,d:"d1"},s3:{lvl:"Sec 3",name:"Adam",L:3,d:"d2"},s4:{lvl:"Sec 4",name:"Sophie",L:3,d:"d2"}};
+const CK_START=new Date(2026,11,14);
+const CW=()=>{const d=new Date();d.setHours(0,0,0,0);return Math.max(0,Math.min(CAKAP.length-1,Math.floor((d-CK_START)/864e5/7)))};
+const CKMO=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+const ckRange=i=>{const a=new Date(CK_START);a.setDate(a.getDate()+7*i);const b=new Date(a);b.setDate(a.getDate()+6);return `${a.getDate()} ${CKMO[a.getMonth()]} – ${b.getDate()} ${CKMO[b.getMonth()]}`};
+const latestW=(k,s,w)=>attempts.filter(a=>a.kid===k&&a.subject==="cakap"&&a.session===s&&a.week===w+1).sort((a,b)=>b.ts-a.ts)[0];
+let ckWeek=null;
+const ckPhrases=(k,w)=>CAKAP[w].p.filter(p=>p[2]<=INFO[k].L);
+
+function cakapView(){
+  const k=cur.kid,ss=["dash",...subjsOf(k)];if(ckWeek==null)ckWeek=CW();
+  const W=CAKAP[ckWeek],dg=W[INFO[k].d];
+  const conf=CAKAP.map((x,i)=>{const a=latestW(k,"C",i);return a?a.score:0});
+  app.innerHTML=`<div class="col"><div class="top"><button class="btn" id="back">${t("back")}</button><span class="badge">${esc(INFO[k].lvl)}</span></div>
+  ${ss.length>1?`<div class="tabs" role="tablist">${ss.map(s=>`<button class="tab ${s==="cakap"?"on":""}" role="tab" aria-selected="${s==="cakap"}" data-sj="${s}">${esc(SUBJ[s])}</button>`).join("")}</div>`:""}
+  <div class="card"><h1>${esc(W.t)}</h1><p class="sub">Cakap Melayu · Minggu ${ckWeek+1} daripada ${CAKAP.length} · ${esc(ckRange(ckWeek))}</p>
+  <p><b>${esc(W.e)}.</b> Matlamat: ${esc(W.goal)}</p>
+  <div class="row" style="margin-top:6px"><button class="btn" id="wp" ${ckWeek?"":"disabled"}>← Minggu sebelum</button><button class="btn" id="wn" ${ckWeek<CAKAP.length-1?"":"disabled"}>Minggu seterusnya →</button></div>
+  <div class="sess">${[..."ABC"].map(s=>{const a=latestW(k,s,ckWeek);return`<button class="srow" data-s="${s}"><span class="let">${s}</span><span class="meta"><b>${esc(DAYS.cakap[s])}</b><br><span class="sub">${esc(DESC.cakap[s])}</span></span><span class="sc">${a?(s==="C"?a.score+"/5":pct(a)+"%"):"Mula"}</span></button>`}).join("")}</div>
+  <p class="note">${ckPhrases(k,ckWeek).length} frasa dan ${dg.length} baris dialog minggu ini. Tuesday and Thursday: the first 10 minutes of dinner in Malay only.</p></div>
+  <div class="card"><h3>Keyakinan bercakap, minggu demi minggu</h3><p class="sub">Confidence from each Friday challenge, out of 5.</p>
+  <div class="sbars">${conf.map((c,i)=>`<div class="sbar"><span>Minggu ${i+1}</span><span class="t"><i style="display:block;height:100%;width:${c*20}%;background:var(--acc)"></i></span><span>${c?c+"/5":"—"}</span></div>`).join("")}</div></div></div>`;
+  $("#back").onclick=()=>{view="home";render()};
+  app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur={kid:k,subj:b.dataset.sj};render()});
+  $("#wp").onclick=()=>{ckWeek--;render()};$("#wn").onclick=()=>{ckWeek++;render()};
+  app.querySelectorAll(".srow").forEach(b=>b.onclick=()=>ckStart(k,b.dataset.s));
+}
+function ckStart(k,s){
+  const w=ckWeek,W=CAKAP[w];
+  cur={kid:k,subj:"cakap",w,s,i:0,score:0,max:0,missed:[],answers:[],writing:""};
+  if(s==="A"){const ps=ckPhrases(k,w);const pool=W.p.map(p=>p[0]);
+    cur.cards=ps;cur.ci=0;cur.phase="cards";
+    cur.items=shuffle(ps).map(p=>({en:p[1],my:p[0],o:[p[0],...shuffle(pool.filter(x=>x!==p[0])).slice(0,3)]}))}
+  if(s==="B"){const dg=W[INFO[k].d];cur.dg=dg;cur.roles=[...new Set(dg.map(x=>x[0]))];cur.role=null}
+  view="run";ckRun();
+}
+function ckHead(n,i){return `<div class="col"><div class="top"><button class="btn" id="quit">← Keluar</button><span class="sub">${esc(INFO[cur.kid].lvl)} · Minggu ${cur.w+1} · ${esc(DAYS.cakap[cur.s])}</span></div>${n?`<div class="bar"><i style="width:${Math.round(100*i/n)}%"></i></div>`:""}`}
+function ckWire(){$("#quit").onclick=()=>{view="kid";render()}}
+function ckRun(){
+  const s=cur.s;
+  if(s==="A"&&cur.phase==="cards"){const p=cur.cards[cur.ci],n=cur.cards.length;
+    app.innerHTML=ckHead(n,cur.ci+1)+`<div class="card flash"><div class="m">${esc(p[1])}</div><div class="w" style="font-size:clamp(32px,7vw,52px)">${esc(p[0])}</div>
+    <div class="row" style="justify-content:center"><button class="spk" id="say" aria-label="Dengar">${SPK}</button></div><p class="note">Dengar, kemudian sebut dengan kuat dua kali. Listen, then say it out loud twice.</p></div>
+    <div class="row" style="justify-content:space-between"><button class="btn" id="prev" ${cur.ci?"":"disabled"}>← Sebelum</button><button class="btn acc" id="nxt">${cur.ci+1>=n?"Mula kuiz →":"Seterusnya →"}</button></div></div>`;
+    ckWire();$("#say").onclick=()=>speak(p[0]);$("#prev").onclick=()=>{cur.ci--;ckRun()};
+    $("#nxt").onclick=()=>{if(cur.ci+1>=n)cur.phase="q";else cur.ci++;ckRun();scrollTo(0,0)};return}
+  if(s==="A"){if(cur.i>=cur.items.length)return ckFinish();
+    const q=cur.items[cur.i],n=cur.items.length;cur.opts=shuffle(q.o);cur.lock=false;
+    app.innerHTML=ckHead(n,cur.i)+`<div class="card"><div class="qn">Soalan ${cur.i+1} / ${n}</div><div class="q">Bagaimana kita sebut: “${esc(q.en)}”?</div>
+    <div class="opts">${cur.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="n">(${j+1})</span>${esc(o)}</button>`).join("")}</div><div id="fb"></div></div></div>`;
+    ckWire();
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(cur.lock)return;cur.lock=true;const pick=cur.opts[+b.dataset.j],ok=pick===q.my;
+      app.querySelectorAll(".opt").forEach(x=>{const v=cur.opts[+x.dataset.j];if(v===q.my)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+      cur.max++;if(ok)cur.score++;else cur.missed.push(q.my);cur.answers.push({id:"q"+cur.i,ok,given:pick.slice(0,120)});
+      $("#fb").innerHTML=`<div class="fb ${ok?"":"no"}"><b>${ok?"Betul! Syabas.":"Belum tepat."}</b>${ok?"":"Jawapan: "+esc(q.my)} <button class="spk" id="say2" aria-label="Dengar" style="margin-left:8px">${SPK}</button></div><div class="row"><button class="btn acc" id="nx">${cur.i+1>=n?"Lihat keputusan":"Seterusnya →"}</button></div>`;
+      $("#say2").onclick=()=>speak(q.my);$("#nx").onclick=()=>{cur.i++;ckRun();scrollTo(0,0)};$("#nx").focus()});return}
+  if(s==="B"){
+    if(cur.role==null){app.innerHTML=ckHead()+`<div class="card"><h2>Pilih watak kamu</h2><p class="sub">Choose your part. Ask a sibling or Ibu to read the other part, or listen to it here.</p>
+      <div class="row">${cur.roles.map((r,j)=>`<button class="btn pri" data-r="${j}">Saya ${esc(r==="A"||r==="B"?"penutur "+r:r)}</button>`).join("")}</div></div></div>`;
+      ckWire();app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{cur.role=cur.roles[+b.dataset.r];ckRun()});return}
+    const dg=cur.dg;if(cur.i>=dg.length)return ckFinish();
+    const ln=dg[cur.i],me=ln[0]===cur.role,n=dg.length;
+    const past=dg.slice(0,cur.i).map(x=>`<p style="margin:4px 0"><b>${esc(x[0]===cur.role?"Kamu":x[0])}:</b> ${esc(x[1])}</p>`).join("");
+    app.innerHTML=ckHead(n,cur.i)+`<div class="card">${past?`<div class="writing">${past}</div>`:""}
+      ${me?`<div class="qn">Giliran kamu · Your turn</div><div class="q">Sebut dalam bahasa Melayu: “${esc(ln[2])}”</div><div id="rv"><button class="btn pri" id="show">Saya sudah sebut. Semak.</button></div>`
+          :`<div class="qn">${esc(ln[0])}</div><div class="q">${esc(ln[1])}</div><p class="sub">${esc(ln[2])}</p><div class="row"><button class="spk" id="say" aria-label="Dengar">${SPK}</button><button class="btn acc" id="nx">Seterusnya →</button></div>`}</div></div>`;
+    ckWire();
+    if(!me){$("#say").onclick=()=>speak(ln[1]);$("#nx").onclick=()=>{cur.i++;ckRun()};return}
+    $("#show").onclick=()=>{$("#rv").innerHTML=`<div class="fb"><b>${esc(ln[1])}</b><button class="spk" id="say" aria-label="Dengar" style="margin-top:6px">${SPK}</button></div><p class="sub">Bagaimana kamu sebut? How did you do?</p>
+      <div class="row"><button class="btn acc" data-m="2">Betul</button><button class="btn" data-m="1">Hampir</button><button class="btn" data-m="0">Belum</button></div>`;
+      $("#say").onclick=()=>speak(ln[1]);
+      app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=+b.dataset.m;cur.max+=2;cur.score+=m;if(m<2)cur.missed.push(ln[1]);cur.answers.push({id:"l"+cur.i,ok:m===2,given:["belum","hampir","betul"][m]});cur.i++;ckRun();scrollTo(0,0)})};
+    return}
+  if(s==="C"){const ch=CAKAP[cur.w].ch[cur.kid];cur.conf=0;
+    app.innerHTML=ckHead()+`<div class="card"><h2>Cabaran minggu ini</h2><p class="q">${esc(ch)}</p>
+    <label class="row" style="margin-top:0;font-weight:800"><input type="checkbox" id="cd" style="width:26px;height:26px;accent-color:var(--acc)"> Saya sudah buat · I did it</label>
+    <p class="sub" style="margin-top:14px">Berapa yakin kamu? How confident did you feel? 1 = I froze, 5 = I kept talking easily.</p>
+    <div class="row" style="margin-top:6px">${[1,2,3,4,5].map(n=>`<button class="btn opb" data-c="${n}" aria-pressed="false" style="min-width:52px">${n}</button>`).join("")}</div>
+    <p class="sub" style="margin-top:14px">Berapa minit kamu bercakap? Minutes spoken in Malay:</p>
+    <input type="text" id="mn" inputmode="numeric" class="numin sm" aria-label="Minit">
+    <p class="sub" style="margin-top:14px">Apa yang kamu cakap? (pilihan) What did you say? (optional)</p>
+    <textarea id="nt" aria-label="Nota"></textarea>
+    <div class="row"><button class="btn acc" id="sb">Hantar kepada Ibu</button></div></div></div>`;
+    ckWire();
+    app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cur.conf=+b.dataset.c;app.querySelectorAll("[data-c]").forEach(x=>{x.classList.toggle("pri",x===b);x.setAttribute("aria-pressed",x===b)})});
+    $("#sb").onclick=()=>{if(!cur.conf){toast("Pilih 1 hingga 5 dahulu. Choose 1 to 5 first.");return}
+      const mins=parseInt($("#mn").value,10)||0,done=$("#cd").checked;
+      cur.score=cur.conf;cur.max=5;cur.writing=`Cabaran ${done?"selesai":"belum selesai"} · Keyakinan ${cur.conf}/5 · ${mins} minit · ${$("#nt").value.trim()}`.slice(0,600);
+      cur.answers=[{id:"cabaran",ok:done,given:`${cur.conf}/5, ${mins} min`}];ckFinish()};
   }
-  document.querySelectorAll("#wk-ideas button").forEach(b=>b.onclick=()=>{location.hash="idea-"+b.dataset.id});
 }
-$("wk-prev").onclick=()=>{WK=Math.max(0,WK-1);renderWeek()};
-$("wk-next").onclick=()=>{WK=Math.min(H.weeks.length-1,WK+1);renderWeek()};
-$("wk-now").onclick=()=>{WK=NOW;renderWeek()};
+async function ckFinish(){
+  const p=cur.max?Math.round(100*cur.score/cur.max):0,k=cur.kid,s=cur.s;
+  const a={id:`cakap-${k}-w${cur.w+1}-${s}-${Date.now()}`,kid:k,subject:"cakap",level:INFO[k].lvl,week:cur.w+1,session:s,score:cur.score,max:cur.max,pct:p,missed:[...new Set(cur.missed)],wrong:[],bugs:{},answers:cur.answers,writing:cur.writing||"",ts:Date.now()};
+  const head=s==="C"?`<div class="big">${cur.score}/5</div><h2>${cur.score>=4?"Hebat! Kamu semakin yakin.":"Bagus kerana mencuba. Cuba lagi minggu depan."}</h2>`
+    :`<div class="big">${p}%</div><h2>${p>=80?"Hebat! Teruskan.":"Bagus kerana mencuba. Ulang frasa yang terlepas."}</h2>`;
+  app.innerHTML=`<div class="col"><div class="card" style="text-align:center"><p class="sub">${esc(INFO[k].name)} · Cakap Melayu · Minggu ${cur.w+1} · ${esc(DAYS.cakap[s])}</p>${head}
+  ${a.missed.length?`<p class="sub">Frasa untuk diulang:</p><div class="chips" style="justify-content:center">${a.missed.map(w=>`<span class="chip">${esc(w)}</span>`).join("")}</div>`:""}
+  <p class="note" id="sv">Menghantar keputusan…</p><div class="row" style="justify-content:center"><button class="btn pri" id="dn">Selesai</button></div></div></div>`;
+  $("#dn").onclick=()=>{view="kid";render()};
+  const shared=await saveAttempt(a);const sv=$("#sv");if(sv)sv.textContent=shared?"Keputusan sudah dihantar kepada Ibu.":"Belum dihantar. Akan dihantar apabila ada internet.";
+}
+const TT={"weeks":[["notyet","spotlight","stoic"],["parkinson","cobra","pareto"],["hardbit","thenwhat","theseus"],["rawls"],["bandwagon"],["goodhart","sunkcost"],["gambler"],["falsecause","strawman"],["adhom"],["socrates"],[]],"cards":{"goodhart":["Goodhart’s law","Sophie","Laws"],"cobra":["Cobra effect","Johan","Laws"],"pareto":["80/20 rule","Hana","Laws"],"parkinson":["Parkinson’s law","Sophie","Laws"],"adhom":["Attacking the person","Hana","Fallacies"],"bandwagon":["Bandwagon","Adam","Fallacies"],"falsecause":["False cause","Adam","Fallacies"],"strawman":["Straw man","Sophie","Fallacies"],"sunkcost":["Sunk cost","Johan","Fallacies"],"gambler":["Gambler’s fallacy","Hana","Fallacies"],"stoic":["What you control","Adam","Philosophy"],"theseus":["Ship of Theseus","Johan","Philosophy"],"rawls":["Fair teams","Hana","Philosophy"],"socrates":["How do you know?","Sophie","Philosophy"],"spotlight":["Spotlight effect","Hana","Mindset"],"notyet":["Not yet","Johan","Mindset"],"hardbit":["Practise the hard bit","Adam","Mindset"],"thenwhat":["Then what?","Sophie","Mindset"]}};
 
-/* ROADMAP */
-function renderRoad(){
-  const tg={Johan:"2 min",Hana:"3 min",Adam:"4 min",Sophie:"5 min"};
-  $("rm-targets").innerHTML=H.kids.map(k=>`<div style="background:var(--${k.n})"><b>${tg[k.n]}</b>${k.n}, ${k.lv}</div>`).join("");
-  $("rm-strip").innerHTML=H.weeks.map((w,i)=>`<button class="${i===NOW?"now":""} ${i<3?"hol":""}" data-w="${i}" aria-label="Week ${i+1}, ${range(i)}">${w.ms?"<i></i>":""}<b>${i+1}</b>${short(i)}</button>`).join("");
-  $("rm-phases").innerHTML=H.phases.map(p=>`<div class="ph"><h3>${esc(p.n)}</h3><p>${esc(p.note)}</p><div class="rows">${p.w.map(i=>{const w=H.weeks[i];
-    const ch=w.cards.length?w.cards.map(id=>{const c=card(id);return `<span style="background:var(--${c.o})">${esc(c.n)}</span>`}).join(""):`<span style="background:var(--ink);color:var(--bg)">Review all 18</span>`;
-    return `<button class="rw ${i===NOW?"now":""}" data-w="${i}"><span class="d">Week ${i+1}<br>${range(i)}</span><span class="t"><b>${esc(w.m.t)}</b><span>${esc(w.m.e)}</span></span><span class="chips">${ch}</span><span class="e">${esc([w.ev,w.ms?"Confidence check":""].filter(Boolean).join(" · "))}</span></button>`}).join("")}</div></div>`).join("");
-  document.querySelectorAll("#v-roadmap [data-w]").forEach(b=>b.onclick=()=>{WK=+b.dataset.w;location.hash="week"});
+/* ---------- PAPAN SAYA: each child's dashboard ---------- */
+SUBJ.dash="My dashboard";TX.dash=TX.math;
+const ENM=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const enRange=i=>{const a=new Date(CK_START);a.setDate(a.getDate()+7*i);const b=new Date(a);b.setDate(a.getDate()+6);return `${a.getDate()} ${ENM[a.getMonth()]} – ${b.getDate()} ${ENM[b.getMonth()]}`};
+const ENDAY={cakap:{A:"Monday · Listen",B:"Wednesday · Role-play",C:"Friday · Challenge"},bm:{A:"Monday · Learn",B:"Wednesday · Use",C:"Thursday · Test"},math:{A:"Tuesday · Learn",B:"Friday · Practise",C:"Saturday · Test"}};
+const KC={p2:"#e8365d",p4:"#f2701c",s3:"#14a37f",s4:"#8a55f2"};
+const OWNC={Johan:"#e8365d",Hana:"#f2701c",Adam:"#14a37f",Sophie:"#8a55f2"};
+if(!document.getElementById("dash-css")){const st=document.createElement("style");st.id="dash-css";st.textContent=`
+.dsh{display:grid;gap:18px}
+.dh{border-radius:28px;padding:clamp(20px,4vw,32px);color:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.dh .av{width:clamp(64px,12vw,92px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-size:clamp(34px,6vw,50px);font-weight:800;border:3px solid var(--ink)}
+.dh h1{color:#fff;font-size:clamp(34px,6vw,52px)}
+.dh .meta{font-weight:700;opacity:.95;margin-top:4px}
+.dh .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dh .st{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);border-radius:18px;padding:10px 12px}
+.dh .st b{display:block;font-family:"Baloo 2";font-size:clamp(26px,5vw,36px);line-height:1}
+.dh .st span{font-size:13px;font-weight:700}
+.days7{display:flex;gap:5px;margin-top:6px}.days7 i{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.35)}.days7 i.on{background:#fff}
+.nx{background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(18px,3vw,26px);display:grid;gap:12px;border:2px solid var(--ink)}
+.nx .k{font-weight:800;font-size:14px;opacity:.8}
+.nx h2{color:var(--bg);font-size:clamp(26px,4.5vw,36px)}
+.nx .go{justify-self:start;min-height:52px;padding:0 24px;border-radius:16px;border:0;background:var(--acc);color:#fff;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.nx .more{display:flex;flex-wrap:wrap;gap:8px}
+.nx .more a,.nx .more button{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:var(--bg);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rg{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:22px;padding:14px 10px;text-align:center;cursor:pointer;display:grid;justify-items:center;gap:4px;color:var(--ink);font:inherit}
+.rg svg{width:min(100%,110px);height:auto}
+.rg b{font-family:"Baloo 2";font-size:18px;line-height:1.1}
+.rg small{font-size:12px;color:var(--mut);font-weight:700}
+.pn{background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:24px;padding:clamp(16px,3vw,24px)}
+.pn h3{font-size:22px;margin-bottom:4px}
+.pn .sub{margin:0 0 12px}
+.cbars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;align-items:end;height:120px}
+.cbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:11px;font-weight:800;color:var(--mut)}
+.cbars span{width:100%;border-radius:8px 8px 3px 3px;background:var(--acc)}
+.cbars span.e{background:var(--line);height:6px}
+.cbars div.now{color:var(--ink)}.cbars div.now span.e{background:var(--ink)}
+.jr{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.jr div{border-radius:10px;padding:6px 0;text-align:center;font-size:11px;font-weight:800;border:2px solid var(--line);background:var(--soft)}
+.jr div b{display:block;font-family:"Baloo 2";font-size:16px;line-height:1}
+.jr div.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.jr div.now{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.jr div.ms::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin:3px auto 0}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.stk a{border-radius:14px;padding:8px;min-height:74px;text-decoration:none;color:var(--ink);font-weight:800;font-size:13px;line-height:1.15;border:2px dashed var(--line);display:flex;flex-direction:column;justify-content:space-between;background:var(--soft)}
+.stk a.got{border-style:solid;color:#fff}
+.stk a small{font-weight:700;font-size:11px;opacity:.8}
+.stk a.wk{border-color:var(--ink)}
+.two2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+@media(max-width:520px){.dh .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.rg b{font-size:15px}}
+`;document.head.appendChild(st)}
+const TTM=()=>{try{return JSON.parse(localStorage.getItem("tt-mastery")||"{}")}catch(e){return{}}};
+let remoteDone={};
+async function pullRemote(k){
+  if(remoteDone[k]||!live()||!code)return;remoteDone[k]=true;
+  try{const r=await fetch(SCRIPT_URL+"?kid="+encodeURIComponent(k)+"&code="+encodeURIComponent(code));const j=await r.json();
+    if(!j.ok||!Array.isArray(j.rows))return;
+    const have=new Set(attempts.map(a=>a.id));let added=0;
+    for(const x of j.rows){if(!x.id||have.has(x.id))continue;
+      const subject=x.subject==="Maths"?"math":x.subject==="Cakap Melayu"?"cakap":x.subject==="Thinking tools"?"thinking":"bm";
+      attempts.push({id:x.id,kid:x.kid,subject,level:x.level,week:+x.week||1,session:String(x.session),score:+x.score||0,max:+x.max||0,ts:+x.ts||0,remote:true});added++}
+    if(added){attempts.sort((a,b)=>b.ts-a.ts);attempts=attempts.slice(0,400);LS.set("ulangkaji-attempts",attempts);if(view==="kid"&&cur&&cur.subj==="dash"&&cur.kid===k)render()}
+  }catch(e){}
 }
+function ring(frac,col,big,small){
+  const r=42,c=2*Math.PI*r,f=Math.max(0,Math.min(1,frac||0));
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="currentColor">${big}</text><text x="50" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".7">${small}</text></svg>`;
+}
+function dashView(){
+  const k=cur.kid,I=INFO[k],w=CW(),ss=subjsOf(k),col=KC[k];pullRemote(k);LS.set("tt-who2",I.name);
+  const bm=C_(k,"bm"),mt=C_(k,"math");
+  const bmA=[..."ABC"].map(s=>latest(k,s,"bm")),mtA=[..."ABC"].map(s=>latest(k,s,"math")),ckA=[..."ABC"].map(s=>latestW(k,s,w));
+  const conf=CAKAP.map((x,i)=>{const a=latestW(k,"C",i);return a?a.score:0});
+  const M=Object.assign({},TTM()[I.name]||{},Object.fromEntries(attempts.filter(a=>a.kid===k&&a.subject==="thinking").map(a=>[a.session,1]))),mastered=Object.keys(M).filter(id=>TT.cards[id]).length;
+  const wk=TT.weeks[w]||[];
+  const mine=attempts.filter(a=>a.kid===k&&a.subject!=="thinking");
+  const recentA=mine.filter(a=>a.ts>Date.now()-7*864e5);
+  const dayOn=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);const e=new Date(d);e.setDate(d.getDate()+1);return mine.some(a=>a.ts>=d&&a.ts<e)});
+  const days=dayOn.filter(Boolean).length;
+  const ckDone=ckA.filter(Boolean).length,mtDone=mtA.filter(Boolean).length,ttDone=wk.filter(id=>M[id]).length;
+  const next=[];const firstUndone=arr=>"ABC"[arr.findIndex(a=>!a)];
+  {const s=firstUndone(ckA);if(s)next.push({lab:"Cakap Melayu",sub:ENDAY.cakap[s],go:()=>{ckWeek=w;ckStart(k,s)}})}
+  if(bm){const s=firstUndone(bmA);if(s)next.push({lab:"Malay vocabulary",sub:ENDAY.bm[s],go:()=>start(k,s,"bm")})}
+  if(mt){const s=firstUndone(mtA);if(s)next.push({lab:"Maths",sub:ENDAY.math[s],go:()=>start(k,s,"math")})}
+  const nm=wk.filter(id=>!M[id]);if(nm.length)next.push({lab:"Thinking tools",sub:TT.cards[nm[0]][0],href:`hub.html#idea-${nm[0]}`});
+  const n0=next[0];
+  const lastConf=conf.filter(Boolean).slice(-1)[0];
+  app.innerHTML=`<div class="dsh"><div class="top" style="margin:0"><button class="btn" id="back">${t("back")}</button><button class="btn" id="tosb">Scoreboard</button>
+  <div class="tabs" role="tablist" style="margin:0;flex:1 1 auto;max-width:560px">${["dash",...ss].map(s=>`<button class="tab ${s==="dash"?"on":""}" role="tab" aria-selected="${s==="dash"}" data-sj="${s}">${esc(SUBJ[s])}</button>`).join("")}</div></div>
 
-/* MALAY */
-let MW=NOW,MK=store("hub-mk")||"Johan",MODE="learn",ROLE=0;
-let MD=store("hub-malay")||{};
-const lvl=()=>H.kids.find(k=>k.n===MK).lvl;
-function speak(t){
-  try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/“|”/g,""));u.lang="ms-MY";
-    const vs=s.getVoices(),v=vs.find(v=>/^ms/i.test(v.lang))||vs.find(v=>/^id/i.test(v.lang));if(v)u.voice=v;u.rate=.85;s.speak(u)}catch(e){}
-}
-function renderMalay(){
-  $("m-kids").innerHTML=H.kids.map(k=>`<button data-k="${k.n}" aria-pressed="${k.n===MK}" style="${k.n===MK?`background:var(--${k.n})`:""}">${k.n}</button>`).join("");
-  document.querySelectorAll("#m-kids button").forEach(b=>b.onclick=()=>{MK=b.dataset.k;store("hub-mk",MK);ROLE=0;renderMalay()});
-  $("m-week").innerHTML=H.weeks.map((w,i)=>`<option value="${i}" ${i===MW?"selected":""}>Week ${i+1} · ${range(i)} · ${esc(w.m.t)}</option>`).join("");
-  const w=H.weeks[MW].m,L=lvl();
-  $("m-t").textContent=w.t;$("m-e").textContent=w.e;$("m-g").textContent="Goal: "+w.goal;
-  const ps=w.p.filter(p=>p[2]<=L);
-  $("m-pc").textContent=`${ps.length} for ${MK}`;
-  $("md-learn").setAttribute("aria-pressed",MODE==="learn");$("md-test").setAttribute("aria-pressed",MODE==="test");
-  $("m-ph").innerHTML=ps.map((p,i)=>`<div class="pr"><div><div class="en">${esc(p[1])}</div><div class="my" id="ph${i}">${MODE==="test"?`<span class="hid">Say it in Malay first</span>`:esc(p[0])}</div></div><div class="bt">${MODE==="test"?`<button class="sec" data-r="${i}">Show</button>`:""}<button class="lis" data-s="${i}">Listen</button></div></div>`).join("");
-  document.querySelectorAll("#m-ph [data-s]").forEach(b=>b.onclick=()=>speak(ps[+b.dataset.s][0]));
-  document.querySelectorAll("#m-ph [data-r]").forEach(b=>b.onclick=()=>{$("ph"+b.dataset.r).textContent=ps[+b.dataset.r][0];b.remove()});
-  const d=L>=3?w.d2:w.d1,names=[...new Set(d.map(x=>x[0]))];
-  if(ROLE>=names.length)ROLE=0;
-  $("m-roles").innerHTML=names.map((n,i)=>`<button data-ro="${i}" aria-pressed="${i===ROLE}">I'm ${esc(n==="A"||n==="B"?"speaker "+n:n)}</button>`).join("");
-  document.querySelectorAll("#m-roles button").forEach(b=>b.onclick=()=>{ROLE=+b.dataset.ro;renderMalay()});
-  $("m-dlg").innerHTML=d.map((x,i)=>{const me=x[0]===names[ROLE];return `<div class="ln ${me?"me":""}"><small>${esc(me?"You ("+x[0]+")":x[0])}</small>${me?`<div class="my" id="dl${i}"><span class="hid">Say your line, then check</span></div><div class="en">${esc(x[2])}</div><button class="sec" data-dr="${i}">Check my line</button>`:`<div class="my">${esc(x[1])}</div><div class="en">${esc(x[2])}</div><button class="lis" data-ds="${i}">Listen</button>`}</div>`}).join("");
-  document.querySelectorAll("#m-dlg [data-ds]").forEach(b=>b.onclick=()=>speak(d[+b.dataset.ds][1]));
-  document.querySelectorAll("#m-dlg [data-dr]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dr;$("dl"+i).textContent=d[i][1];b.textContent="Listen";b.className="lis";b.onclick=()=>speak(d[i][1])});
-  $("m-ch").textContent=w.ch[MK];
-  const rec=((MD[MK]||{})[MW])||{};
-  $("m-done").checked=!!rec.done;
-  $("m-rate").innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${rec.conf===n}">${n}</button>`).join("");
-  document.querySelectorAll("#m-rate button").forEach(b=>b.onclick=()=>{save({conf:+b.dataset.n})});
-  $("m-trh").textContent=`${MK}'s confidence, week by week`;
-  const R=MD[MK]||{};
-  $("m-trend").innerHTML=H.weeks.map((x,i)=>{const c=(R[i]||{}).conf;return `<div title="Week ${i+1}">${c?`<span style="height:${c*20}%"></span>`:`<span class="e"></span>`}${i+1}</div>`}).join("");
-  const done=Object.values(R).filter(r=>r.done).length,cs=Object.keys(R).filter(i=>R[i].conf).map(i=>[+i,R[i].conf]).sort((a,b)=>a[0]-b[0]);
-  $("m-sum").textContent=`${done} of 11 challenges done.`+(cs.length>1?` Confidence has gone from ${cs[0][1]} in week ${cs[0][0]+1} to ${cs[cs.length-1][1]} in week ${cs[cs.length-1][0]+1}.`:cs.length?` First rating: ${cs[0][1]} out of 5.`:" No ratings yet.");
-}
-function save(p){MD[MK]=MD[MK]||{};MD[MK][MW]=Object.assign(MD[MK][MW]||{},p);store("hub-malay",MD);renderMalay()}
-$("m-done").onchange=e=>save({done:e.target.checked});
-$("m-week").onchange=e=>{MW=+e.target.value;ROLE=0;renderMalay()};
-$("md-learn").onclick=()=>{MODE="learn";renderMalay()};
-$("md-test").onclick=()=>{MODE="test";renderMalay()};
-try{speechSynthesis.getVoices()}catch(e){}
+  <section class="dh" style="background:${col}">
+    <div class="av" style="color:${col}">${esc(I.name[0])}</div>
+    <div><h1>Hi, ${esc(I.name)}!</h1><div class="meta">${esc(I.lvl)} · Week ${w+1} of ${CAKAP.length} · ${esc(enRange(w))}</div></div>
+    <div class="stats">
+      <div class="st"><b>${recentA.length}</b><span>sessions this week</span></div>
+      <div class="st"><b>${days}/7</b><span>days active</span><div class="days7">${dayOn.map(o=>`<i class="${o?"on":""}"></i>`).join("")}</div></div>
+      <div class="st"><b>${mastered}/18</b><span>ideas mastered</span></div>
+    </div>
+  </section>
 
-/* THINKING TOOLS PLAYER */
-const BR=["#e3262f","#3d6cf0","#14a37f","#ffffff","#17171c","#8a55f2","#ff8a3d"];
-const brick=(x,y,c,cls="",i=0,extra="")=>`<g transform="translate(${x} ${y})"><g class="a ${cls}" style="--i:${i}">${extra}<rect x="9" y="0" width="13" height="9" rx="2" fill="${c}"/><rect x="36" y="0" width="13" height="9" rx="2" fill="${c}"/><rect y="7" width="58" height="32" rx="4" fill="${c}"/><rect y="31" width="58" height="8" rx="3" fill="#000" opacity=".18"/></g></g>`;
-const ballI=(x,y,i,cls="")=>`<g transform="translate(${x} ${y})"><g class="a ${cls}" style="--i:${i}"><circle r="26" fill="#e8701a" stroke="#5a2a08" stroke-width="2.5"/><path d="M-26 0H26M0-26V26M-18-18Q0 0-18 18M18-18Q0 0 18 18" fill="none" stroke="#5a2a08" stroke-width="2.5"/></g></g>`;
-const shoe=(x,y,i,c)=>`<g transform="translate(${x} ${y})"><g class="a" style="--i:${i}"><path d="M2 30Q2 10 16 10H28Q34 20 50 22Q64 24 64 34V38H2Z" fill="${c}"/><rect x="0" y="36" width="66" height="8" rx="4" fill="#17171c"/><path d="M20 14l6 6M26 13l6 6" stroke="#fff" stroke-width="2.5"/></g></g>`;
-const paper=(x,y,i)=>`<g transform="translate(${x} ${y})"><g class="a" style="--i:${i}"><rect width="46" height="58" rx="4" fill="#fff"/><rect y="50" width="46" height="8" rx="3" fill="#000" opacity=".12"/><path d="M8 12H38M8 22H38M8 32H30" stroke="#b9bcc8" stroke-width="3"/><circle cx="34" cy="42" r="7" fill="none" stroke="#e3262f" stroke-width="2.5"/></g></g>`;
-function icons(th,o){
-  const n=o.n,fx=o.fx||"";let s="",W=640,H2=220;
-  if(th==="lego"&&(fx==="grow"||fx==="wobble")){
-    let st="";for(let i=0;i<n;i++)st+=brick(291,180-i*30,BR[i%BR.length],"",fx==="grow"?i:0);
-    s=`<g ${fx==="wobble"?'style="animation:wob 1s ease-in-out infinite;transform-box:view-box;transform-origin:320px 220px"':''}>${st}</g>`;
-  }else if(th==="lego"&&fx==="swap"){
-    for(let i=0;i<n;i++){const x=100+i*76;s+=brick(x,100,"#9aa0ad","",0,"");
-      s+=`<g transform="translate(${x} 100)"><g opacity="0"><animate attributeName="opacity" begin="${0.6+i*0.55}s" dur=".25s" to="1" fill="freeze"/><rect x="9" y="0" width="13" height="9" rx="2" fill="${BR[i%3]}"/><rect x="36" y="0" width="13" height="9" rx="2" fill="${BR[i%3]}"/><rect y="7" width="58" height="32" rx="4" fill="${BR[i%3]}"/></g></g>`;}
-  }else{
-    const per=Math.min(n,6),rows=Math.ceil(n/per);
-    for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per,cnt=Math.min(per,n-r*per),x=320+(c-(cnt-1)/2)*92,y=H2/2+(r-(rows-1)/2)*84;
-      const rot=fx==="scatter"?`rotate(${(i*47)%50-25} ${x} ${y})`:"";
-      let g=th==="lego"?brick(x-29,y-20,BR[i%BR.length],"",i):th==="ball"?ballI(x,y,i):th==="run"?shoe(x-33,y-22,i,BR[i%BR.length]):paper(x-23,y-29,i);
-      if(rot)g=`<g transform="${rot}">${g}</g>`;
-      if(fx==="cross")g+=`<path d="M${x-24} ${y-24}L${x+24} ${y+24}M${x+24} ${y-24}L${x-24} ${y+24}" stroke="#e3262f" stroke-width="7" stroke-linecap="round" stroke-dasharray="120" style="animation:draw .4s ${0.5+i*0.4}s both"/>`;
-      s+=g;}
-  }
-  return `<svg viewBox="0 0 ${W} ${H2}" role="img" aria-hidden="true">${s}</svg>`;
-}
-function spot(v){
-  let s=`<ellipse cx="320" cy="200" rx="130" ry="26" fill="#fff" opacity=".35"/><circle class="a" cx="320" cy="120" r="22" fill="#17171c"/><rect class="a" x="296" y="146" width="48" height="56" rx="18" fill="#17171c"/>`;
-  const pos=[[90,60],[170,40],[470,40],[550,60],[70,160],[570,160],[150,200],[490,200]];
-  pos.forEach(([x,y],i)=>{const dx=v?(x<320?-5:5):(x<320?5:-5),dy=v?0:(y<120?3:-3);
-    s+=`<g class="a" style="--i:${i*.4}"><circle cx="${x}" cy="${y}" r="20" fill="#fff"/><circle cx="${x-6+dx}" cy="${y-2+dy}" r="3.5" fill="#17171c"/><circle cx="${x+6+dx}" cy="${y-2+dy}" r="3.5" fill="#17171c"/></g>`;});
-  if(v)s+=`<text x="320" y="40" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#17171c">Everyone else: “My own game…”</text>`;
-  return `<svg viewBox="0 0 640 240" role="img" aria-hidden="true">${s}</svg>`;
-}
-function hill(){
-  const p="M0 220 Q170 220 270 120 Q330 62 410 66 Q510 72 640 200";
-  return `<svg viewBox="0 0 640 240" role="img" aria-hidden="true"><path d="${p} V240 H0Z" fill="#1f7a3e"/><path d="${p}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" opacity=".7"/><g><circle r="14" fill="#17171c"/><circle r="5" cy="-20" fill="#17171c"/><animateMotion dur="4.4s" fill="freeze" path="M90 205 Q170 205 260 118 Q320 58 405 56"/></g></svg>`;
-}
-function beatHTML(bt,c){
-  const [t,cap,p]=bt;let v="";
-  if(t==="big")v=`<div class="big a">${p}</div>`;
-  else if(t==="say")v=`<div class="say"><div class="face a">${p[0]}</div><div class="bub a" style="--i:1">“${p[1]}”</div></div>`;
-  else if(t==="flow")v=`<div class="flow">${p.map((x,i)=>(i?`<span class="arr a" style="--i:${i*2-1}">${x==="≠"||p[i-1]==="≠"?"":"→"}</span>`:"")+(x==="≠"?`<span class="arr a" style="--i:${i*2}">≠</span>`:`<span class="chip a" style="--i:${i*2}">${x}</span>`)).join("")}</div>`;
-  else if(t==="vs")v=`<div class="vs"><div class="ok a"><b>✓</b>${p[0]}</div><div class="no a" style="--i:1.5"><b>✕</b>${p[1]}</div></div>`;
-  else if(t==="cols")v=`<div class="vs">${p.map((col,i)=>`<div class="a ${i?"ok":"no"}" style="--i:${i*1.5};${i?"":"text-decoration:none;opacity:.8"}">${col[0]}<ul>${col[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`;
-  else if(t==="bars")v=`<div class="bars">${p.map(([l,w])=>`<div><span style="width:${w}%">${l}${w>=50?" — most":""}</span></div>`).join("")}</div>`;
-  else if(t==="icons")v=icons(c.th,p);
-  else if(t==="spot")v=spot(p);
-  else if(t==="hill")v=hill();
-  else if(t==="line")v=`<div class="line a"><q>${p}</q><small>${c.o}’s card · Now say it to a friend</small></div>`;
-  return [v,cap||""];
-}
-let cur=0,beat=0,playing=false,t0=0,left=0,timer=0;
-const beats=c=>[...c.b,["line","",c.say]];
-const dur=b=>b[0]==="line"?7000:6000;
-function setProg(ms){$("prog").innerHTML=beats(C[cur]).map((b,i)=>`<i class="${i<beat?"d":i===beat?"c":""}" style="--ms:${ms}ms"></i>`).join("")}
-function show(){
-  const c=C[cur],bs=beats(c),b=bs[beat],[v,cap]=beatHTML(b,c);
-  $("stage").className="stage "+c.th;$("vis").innerHTML=v;$("cap").textContent=cap;
-  setProg(dur(b));clearTimeout(timer);
-  if(playing){t0=Date.now();left=dur(b);timer=setTimeout(step,left);pauseVis(false)}else{pauseVis(true)}
-  $("play").textContent=playing?"Pause":"Play";
-}
-function pauseVis(p){
-  $("stage").classList.toggle("paused",p);$("prog").classList.toggle("paused",p);
-  document.querySelectorAll("#vis svg").forEach(s=>{try{p?s.pauseAnimations():s.unpauseAnimations()}catch(e){}});
-}
-function step(){const n=beats(C[cur]).length;if(beat<n-1){beat++;show()}else{playing=false;left=0;pauseVis(false);$("play").textContent="Play again"}}
-function pause(){if(playing){playing=false;clearTimeout(timer);left-=Date.now()-t0;pauseVis(true);$("play").textContent="Play"}}
-function toggle(){
-  const n=beats(C[cur]).length;
-  if(!playing&&beat===n-1&&left<=0){beat=0;playing=true;show();return}
-  if(playing)pause();else{playing=true;pauseVis(false);t0=Date.now();timer=setTimeout(step,left);$("play").textContent="Pause"}
-}
-function load(i){
-  cur=(i+C.length)%C.length;beat=0;playing=true;
-  const c=C[cur];$("ttl").textContent=c.n;$("grp").textContent=c.g;
-  const o=$("own");o.textContent=c.o+"’s card";o.style.background=`var(--${c.o})`;
-  show();renderLib();resetPrac();
-}
-const go=i=>{location.hash="idea-"+C[(i+C.length)%C.length].id};
-$("play").onclick=toggle;$("again").onclick=()=>load(cur);$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+  ${n0?`<section class="nx"><span class="k">UP NEXT</span><h2>${esc(n0.lab)}: ${esc(n0.sub)}</h2>
+    ${n0.href?`<a class="go" href="${n0.href}">Start now →</a>`:`<button class="go" data-n="0">Start now →</button>`}
+    ${next.length>1?`<div class="more">${next.slice(1).map((n,i)=>n.href?`<a href="${n.href}">${esc(n.lab)} · ${esc(n.sub)}</a>`:`<button data-n="${i+1}">${esc(n.lab)} · ${esc(n.sub)}</button>`).join("")}</div>`:""}</section>`
+   :`<section class="nx"><span class="k">THIS WEEK</span><h2>All done. Great work, ${esc(I.name)}!</h2><p style="margin:0">Everything for this week is done. Try explaining one idea to a friend.</p></section>`}
 
-let M=store("tt-mastery")||{},who=store("tt-who2")||"Johan";
-const has=(k,id)=>!!(M[k]&&M[k][id]);
-function renderWho(){
-  $("who").innerHTML=K.map(k=>`<button id="who-${k}" aria-pressed="${k===who}" style="${k===who?`background:var(--${k})`:""}">${k}</button>`).join("");
-  K.forEach(k=>$("who-"+k).onclick=()=>{who=k;store("tt-who2",who);renderWho();resetPrac();renderLib()});
-  $("score").textContent=`${who} has mastered ${C.filter(c=>has(who,c.id)).length} of 18 ideas.`;
-}
-function resetPrac(){
-  const c=C[cur];
-  $("pbox").innerHTML=`<p><strong>${c.n}.</strong> ${who}, say the line out loud without looking.</p><p class="hint" id="hintTxt"></p><div class="row"><button class="sec" id="hintB">Give me a hint</button><button class="pri" id="revB">Show the line</button></div>`;
-  $("hintB").onclick=()=>{$("hintTxt").textContent="It starts: “"+c.say.split(" ").slice(0,3).join(" ")+"…”"};
-  $("revB").onclick=()=>{
-    $("pbox").innerHTML=`<p class="reveal">“${c.say}”</p><p>Did you say it, in your own words or exactly?</p><div class="row"><button class="got" id="gotB">Got it</button><button class="not" id="notB">Not yet</button></div>`;
-    $("gotB").onclick=()=>mark(true);$("notB").onclick=()=>mark(false);
-  };
-}
-function mark(ok){
-  M[who]=M[who]||{};if(ok)M[who][C[cur].id]=1;else delete M[who][C[cur].id];store("tt-mastery",M);if(ok){try{const code=JSON.parse(localStorage.getItem("ulangkaji-code")||"null"),KK={Johan:"p2",Hana:"p4",Adam:"s3",Sophie:"s4"},wk=H.weeks.findIndex(w=>w.cards.includes(C[cur].id));if(code&&KK[who])fetch("https://script.google.com/macros/s/AKfycbz8xmyASC9iDcWXey_yPc2_QVobZ5b4on39VLjD_4qgPGRE44Y4a7zUmn5X-YHKGhEZXA/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:"think-"+KK[who]+"-"+C[cur].id,kid:KK[who],level:"",subject:"thinking",week:wk+1,session:C[cur].id,score:1,max:1,missed:[],bugs:{},writing:C[cur].n,ts:Date.now(),code})})}catch(e){}}renderWho();renderLib();
-  $("pbox").innerHTML=`<p class="reveal">${ok?"Brilliant. Now try it on a friend.":"Not yet means you’re still learning. Watch it once more."}</p><div class="row"><button class="pri" id="nxB">Next idea</button><button class="sec" id="rpB">Try again</button></div>`;
-  $("nxB").onclick=()=>go(cur+1);$("rpB").onclick=resetPrac;
-}
-let F="All";
-function renderLib(){
-  $("filt").innerHTML=["All",...K].map(k=>`<button id="f-${k}" aria-pressed="${k===F}">${k==="All"?"Everyone":k+"’s cards"}</button>`).join("");
-  ["All",...K].forEach(k=>$("f-"+k).onclick=()=>{F=k;renderLib()});
-  const wkOf=id=>H.weeks.findIndex(w=>w.cards.includes(id));
-  $("lib").innerHTML=G.map(g=>{
-    const cs=C.map((c,i)=>[c,i]).filter(([c])=>c.g===g&&(F==="All"||c.o===F));
-    if(!cs.length)return"";
-    return `<h3>${g}</h3><div class="grid">${cs.map(([c,i])=>`<button class="cd${i===cur?" on":""}" data-id="${c.id}"><strong>${c.n}</strong><span class="m"><span class="dot" style="background:var(--${c.o})"></span>${c.o} · week ${wkOf(c.id)+1}${has(who,c.id)?`<span class="tick">✓ ${who}</span>`:""}</span></button>`).join("")}</div>`;
-  }).join("");
-  document.querySelectorAll(".cd").forEach(b=>b.onclick=()=>{location.hash="idea-"+b.dataset.id;window.scrollTo({top:0,behavior:"smooth"})});
+  <section class="rings">
+    <button class="rg" data-sj="cakap">${ring(ckDone/3,col,ckDone+"/3","sessions")}<b>Cakap Melayu</b><small>${esc(CAKAP[w].t)}</small></button>
+    <button class="rg" data-sj="${mt?"math":""}" ${mt?"":"disabled style=\"opacity:.55;cursor:default\""}>${mt?ring(mtDone/3,col,mtDone+"/3","sessions"):ring(0,col,"—","none yet")}<b>Maths</b><small>${mt?esc(mt.theme):"No sets yet"}</small></button>
+    <a class="rg" href="hub.html#ideas" style="text-decoration:none">${ring(wk.length?ttDone/wk.length:mastered/18,col,wk.length?ttDone+"/"+wk.length:mastered+"/18","ideas")}<b>Thinking tools</b><small>${wk.length?"This week's cards":"Review week"}</small></a>
+  </section>
+
+  <div class="two2">
+    <section class="pn"><h3>Speaking confidence</h3><p class="sub">Your rating after each Friday Malay challenge, out of 5${lastConf?` · latest <b>${lastConf}/5</b>`:""}</p>
+      <div class="cbars">${conf.map((c,i)=>`<div class="${i===w?"now":""}" title="Week ${i+1}">${c?`<span style="height:${c*20}%;background:${col}"></span>`:`<span class="e"></span>`}${i+1}</div>`).join("")}</div>
+      ${bm?`<p class="sub" style="margin:14px 0 6px"><b>Malay vocabulary</b> · ${esc(bm.theme)}</p><div class="dots">${bmA.map((a,i)=>`<span class="dot ${a?"done":""}"><b>${"ABC"[i]} ${a?pct(a)+"%":"—"}</b></span>`).join("")}</div>`:""}
+    </section>
+    <section class="pn"><h3>My journey</h3><p class="sub">11 weeks to the final conversation challenge. Green = Friday challenge done.</p>
+      <div class="jr">${CAKAP.map((x,i)=>`<div class="${latestW(k,"C",i)?"done":""} ${i===w?"now":""} ${[0,5,10].includes(i)?"ms":""}" title="${esc(x.t)}"><b>${i+1}</b>${esc(enRange(i).split(" ").slice(0,2).join(" "))}</div>`).join("")}</div>
+      <p class="sub" style="margin:12px 0 0">Red dots: confidence checks in weeks 1, 6 and 11.</p>
+    </section>
+  </div>
+
+  <section class="pn"><h3>Idea collection</h3><p class="sub">${mastered} of 18 collected. Outlined cards are this week's. Tap one to watch it.</p>
+    <div class="stk">${Object.entries(TT.cards).map(([id,c])=>`<a href="hub.html#idea-${id}" class="${M[id]?"got":""} ${wk.includes(id)?"wk":""}" style="${M[id]?`background:${OWNC[c[1]]||col};border-color:${OWNC[c[1]]||col}`:""}">${esc(c[0])}<small>${esc(c[1])}${M[id]?" · ✓":""}</small></a>`).join("")}</div>
+  </section>
+  </div>`;
+  $("#back").onclick=()=>{view="home";render()};$("#tosb").onclick=()=>{view="board";render()};
+  app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur={kid:k,subj:b.dataset.sj};render()});
+  app.querySelectorAll(".rg[data-sj]").forEach(b=>{if(b.dataset.sj)b.onclick=()=>{cur={kid:k,subj:b.dataset.sj};render()}});
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>next[+b.dataset.n].go());
 }
 
-/* ROUTER */
-const V=["week","roadmap","malay","ideas"];
-function route(){
-  let h=location.hash.slice(1)||"week",v=h,id=null;
-  if(h.startsWith("idea-")){v="ideas";id=h.slice(5)}
-  if(!V.includes(v))v="week";
-  V.forEach(x=>{$("v-"+x).hidden=x!==v;$("n-"+x).toggleAttribute("aria-current",x===v);if(x===v)$("n-"+x).setAttribute("aria-current","page")});
-  if(v!=="ideas")pause();
-  if(v==="week")renderWeek();
-  if(v==="roadmap")renderRoad();
-  if(v==="malay")renderMalay();
-  if(v==="ideas"){renderWho();const i=id?C.findIndex(c=>c.id===id):cur;load(i>=0?i:0)}
+/* ---------- SCOREBOARD: by week, by child, by subject ---------- */
+const KIDN={p2:"Johan",p4:"Hana",s3:"Adam",s4:"Sophie"};
+const WK_OF=ts=>Math.max(0,Math.min(CAKAP.length-1,Math.floor((ts-CK_START)/864e5/7)));
+let allDone=false,bWeek=null,bMod="total";
+async function pullAll(){
+  if(allDone||!live()||!code)return;allDone=true;
+  try{const r=await fetch(SCRIPT_URL+"?kid=all&code="+encodeURIComponent(code));const j=await r.json();
+    if(!j.ok||!Array.isArray(j.rows))return;
+    const have=new Set(attempts.map(a=>a.id));let added=0;
+    for(const x of j.rows){if(!x.id||have.has(x.id))continue;
+      const subject=x.subject==="Maths"?"math":x.subject==="Cakap Melayu"?"cakap":x.subject==="Thinking tools"?"thinking":"bm";
+      attempts.push({id:x.id,kid:x.kid,subject,level:x.level,week:+x.week||1,session:String(x.session),score:+x.score||0,max:+x.max||0,ts:+x.ts||0,remote:true});added++}
+    if(added){attempts.sort((a,b)=>b.ts-a.ts);attempts=attempts.slice(0,1500);LS.set("ulangkaji-attempts",attempts);if(view==="board")render()}
+  }catch(e){}
 }
-window.addEventListener("hashchange",route);
-route();
+/* points: 10 per session done, +5 if strong (80%+, or confidence 4+); 10 per idea mastered */
+function pts(a){if(a.subject==="thinking")return 10;const strong=a.subject==="cakap"&&a.session==="C"?a.score>=4:(a.max&&a.score/a.max>=.8);return 10+(strong?5:0)}
+const MOD=a=>a.subject==="math"?"maths":a.subject==="thinking"?"thinking":"malay";
+function tallyBoard(){
+  const T={};for(const k of KIDS){T[k]=[...Array(CAKAP.length)].map(()=>({malay:0,maths:0,thinking:0,n:0}))}
+  const seen=new Set();
+  for(const a of attempts){if(!T[a.kid]||!a.ts)continue;
+    const key=a.subject==="thinking"?a.id:`${a.kid}|${a.subject}|${a.week}|${a.session}|${WK_OF(a.ts)}`;
+    if(seen.has(key))continue;seen.add(key);
+    const w=WK_OF(a.ts),c=T[a.kid][w];c[MOD(a)]+=pts(a);c.n++}
+  for(const k of KIDS)for(const c of T[k])c.total=c.malay+c.maths+c.thinking;
+  return T;
+}
+
+/* ---------- completion tracker: who has / hasn't done what ---------- */
+const DUE={cakap:{A:0,B:2,C:4},bm:{A:0,B:2,C:3},math:{A:1,B:4,C:5}};
+const DAYN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function itemsFor(k,w){
+  const it=[];
+  for(const s of "ABC")it.push({mod:"Malay",lab:"Cakap "+s,sub:ENDAY.cakap[s].split(" · ")[1],due:DUE.cakap[s],done:!!latestW(k,s,w)});
+  if(C_(k,"bm"))for(const s of "ABC")it.push({mod:"Malay",lab:"Vocab "+s,sub:ENDAY.bm[s].split(" · ")[1],due:DUE.bm[s],done:w===0?!!latest(k,s,"bm"):null});
+  if(C_(k,"math"))for(const s of "ABC")it.push({mod:"Maths",lab:"Maths "+s,sub:ENDAY.math[s].split(" · ")[1],due:DUE.math[s],done:w===0?!!latest(k,s,"math"):null});
+  const M=Object.assign({},TTM()[KIDN[k]]||{},Object.fromEntries(attempts.filter(a=>a.kid===k&&a.subject==="thinking").map(a=>[a.session,1])));
+  for(const id of (TT.weeks[w]||[]))it.push({mod:"Thinking",lab:TT.cards[id][0],sub:TT.cards[id][1]===KIDN[k]?"teaches it":"learn it",due:6,done:!!M[id]});
+  return it;
+}
+function stat(it,w){
+  if(it.done===null)return"na";if(it.done)return"done";
+  const due=new Date(CK_START);due.setDate(due.getDate()+7*w+it.due);due.setHours(23,59,59,0);
+  const start=new Date(CK_START);start.setDate(start.getDate()+7*w);
+  const now=new Date();if(now>due)return"late";if(now<start)return"later";return"open";
+}
+if(!document.getElementById("trk-css")){const st=document.createElement("style");st.id="trk-css";st.textContent=`
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+.kpis div{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.kpis b{display:block;font-family:"Baloo 2";font-size:clamp(24px,4vw,34px);line-height:1}
+.kpis span{font-size:13px;font-weight:700;color:var(--mut)}
+.trk td{vertical-align:middle}
+.rag{display:inline-block;color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:4px}
+.ci{display:inline-block;min-width:26px;text-align:center;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:800;border:2px solid transparent}
+.ci.done{background:#14a37f;color:#fff}
+.ci.open,.ci.later{background:var(--card);border-color:var(--ink);color:var(--ink)}
+.ci.late{background:#d7263d;color:#fff}
+.ci.na{background:var(--line);color:var(--mut)}
+.legend2{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;font-weight:700;color:var(--mut)}
+.legend2 i{display:inline-block;width:14px;height:14px;min-width:0;padding:0;vertical-align:-2px;margin-right:4px}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.todo div{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:12px}
+.todo ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.todo li.late{color:#d7263d}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+`;document.head.appendChild(st)}
+
+/* ---------- MAIN PAGE: one-screen board ---------- */
+if(!document.getElementById("brd-css")){const st=document.createElement("style");st.id="brd-css";st.textContent=`
+main.wide{max-width:1440px;padding:14px 18px 18px}
+.brd{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) minmax(200px,250px);gap:14px;align-items:start}
+.btop{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btop h1{font-size:clamp(24px,2.6vw,32px);margin-right:auto}
+.btop .btn,.btop a.btn{min-height:40px;padding:6px 14px;font-size:14px;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.side{display:grid;gap:12px}
+.nk{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:18px;padding:12px 14px}
+.nk h3{font-size:20px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.nk h3 .rag{margin-left:auto}
+.nk ol{margin:0;padding-left:18px;font-size:13.5px;line-height:1.35}
+.nk li{margin:3px 0}.nk li.late{color:#d7263d;font-weight:800}
+.nk .more{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
+.nk .go{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:var(--ink)}
+.ctr{display:grid;gap:12px}
+.ctr .pn{padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
+.ctr h3{font-size:19px}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kp div{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:8px 10px}
+.kp b{display:block;font-family:"Baloo 2";font-size:24px;line-height:1}
+.kp span{font-size:12px;font-weight:700;color:var(--mut)}
+.bt{width:100%;border-collapse:collapse;font-size:13.5px}
+.bt th{font-size:12px;color:var(--mut);text-align:left;padding:4px 6px;border-bottom:2px solid var(--line)}
+.bt .chipsrow{flex-wrap:nowrap}.bt .ci{min-width:24px;padding:2px 5px;font-size:11.5px}
+.bt td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bt .num{text-align:right}
+.bt .pts b{font-family:"Baloo 2";font-size:20px}
+.bt .pts small{display:block;font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap}
+.wg td{padding:3px 2px;text-align:center}.wg th{text-align:center}
+.wg span{display:inline-grid;place-items:center;width:100%;max-width:44px;height:24px;border-radius:7px;font-weight:800;font-size:12px}
+.wn{display:flex;gap:6px;align-items:center}
+.wn button{min-height:36px;min-width:36px;padding:0 10px;font-size:14px}
+@media(max-width:1000px){.brd{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+`;document.head.appendChild(st)}
+function boardView(){
+  pullAll();if(bWeek==null)bWeek=CW();const w=bWeek,now=CW();
+  const T=tallyBoard();
+  const rows=KIDS.map(k=>{const it=itemsFor(k,w).map(x=>({...x,st:stat(x,w)}));const req=it.filter(x=>x.st!=="na");
+    const done=req.filter(x=>x.st==="done").length,late=req.filter(x=>x.st==="late").length;
+    const rag=req.length&&done===req.length?"G":late?"R":"A";
+    const season=T[k].reduce((a,c)=>a+c.total,0);
+    return{k,it,req,done,late,rag,wk:T[k][w],season}});
+  const rank=[...rows].sort((a,b)=>b.wk.total-a.wk.total);
+  const tot=rows.reduce((a,r)=>a+r.req.length,0),dn=rows.reduce((a,r)=>a+r.done,0),lt=rows.reduce((a,r)=>a+r.late,0);
+  const RAGC={G:"#14a37f",A:"#f2a516",R:"#d7263d"},RAGT={G:"Green",A:"Amber",R:"Red"};
+  const chip=x=>`<span class="ci ${x.st}" title="${esc(x.lab)} · ${esc(x.sub)}">${esc(x.mod==="Thinking"?"T"+(TT.weeks[w].indexOf(Object.keys(TT.cards).find(id=>TT.cards[id][0]===x.lab))+1):x.lab.split(" ").pop())}</span>`;
+  const grp={Cakap:x=>x.lab.startsWith("Cakap"),Vocab:x=>x.lab.startsWith("Vocab"),Maths:x=>x.mod==="Maths",Thinking:x=>x.mod==="Thinking"};
+  const mods=r=>Object.keys(grp).map(md=>{const xs=r.it.filter(grp[md]);return `<td><div class="chipsrow">${xs.length?xs.map(chip).join(""):`<span class="ci na">–</span>`}</div></td>`}).join("");
+  const nextCard=r=>{const out=r.it.filter(x=>x.st==="late"||x.st==="open"||x.st==="later").sort((a,b)=>(b.st==="late")-(a.st==="late")||a.due-b.due);
+    return `<div class="nk" style="border-color:${KC[r.k]};box-shadow:4px 4px 0 ${KC[r.k]}"><h3><span style="color:${KC[r.k]}">${esc(KIDN[r.k])}</span><span class="sub" style="font-family:Nunito;font-size:12px">${esc(INFO[r.k].lvl)}</span><span class="rag" style="background:${RAGC[r.rag]}">${RAGT[r.rag]}</span></h3>
+    ${out.length?`<ol>${out.slice(0,4).map(x=>`<li class="${x.st==="late"?"late":""}">${x.st==="late"?"Overdue: ":""}${esc(x.mod==="Malay"&&x.lab.startsWith("Cakap")?"Cakap Melayu "+x.lab.slice(-1):x.lab)} <span class="sub">· ${DAYN[x.due]}</span></li>`).join("")}</ol>${out.length>4?`<div class="more">+${out.length-4} more this week</div>`:""}`:`<p class="g" style="margin:0;font-weight:800">All done this week ✓</p>`}
+    <a class="go" href="#${r.k}" data-kid="${r.k}">Open ${esc(KIDN[r.k])}'s dashboard →</a></div>`};
+  const gcell=(k,wk)=>{const it=itemsFor(k,wk).map(x=>({...x,st:stat(x,wk)})).filter(x=>x.st!=="na");const d=it.filter(x=>x.st==="done").length,n=it.length,p=n?Math.round(100*d/n):0;
+    if(n&&d===n)return`<span style="background:#14a37f;color:#fff">✓</span>`;
+    if(wk<now)return`<span style="background:#d7263d;color:#fff">${p}%</span>`;
+    if(wk===now)return`<span style="background:${d?"#f2a516":"var(--card)"};border:2px solid var(--ink)">${p}%</span>`;
+    return`<span style="color:var(--mut)">·</span>`};
+  const weeksDone=k=>CAKAP.filter((x,wk)=>{const it=itemsFor(k,wk).filter(y=>stat(y,wk)!=="na");return it.length&&it.every(y=>y.done)}).length;
+  const byK=Object.fromEntries(rows.map(r=>[r.k,r]));
+  app.innerHTML=`<div class="brd">
+  <div class="btop"><h1>The Revision Club</h1>
+    <div class="wn"><button class="btn" id="bp" ${w?"":"disabled"} aria-label="Previous week">←</button><b>Week ${w+1} · ${esc(enRange(w))}</b><button class="btn" id="bn" ${w<CAKAP.length-1?"":"disabled"} aria-label="Next week">→</button>${w!==now?`<button class="btn" id="bt">This week</button>`:""}</div>
+    <button class="btn acc" id="cards">My cards</button><a class="btn" href="hub.html#week">This week's plan</a><a class="btn" href="hub.html#roadmap">Roadmap</a><a class="btn" href="hub.html#ideas">Thinking tools</a></div>
+  <aside class="side">${["s4","s3"].map(k=>nextCard(byK[k])).join("")}</aside>
+  <div class="ctr">
+    <div class="kp">
+      <div><b>${tot?Math.round(100*dn/tot):0}%</b><span>of week ${w+1} done</span></div>
+      <div><b>${dn}/${tot}</b><span>items done</span></div>
+      <div><b style="color:${lt?"#d7263d":"inherit"}">${lt}</b><span>overdue</span></div>
+      <div><b>${rows.filter(r=>r.rag==="G").length}/4</b><span>all done</span></div>
+      <div><b>${rank[0].wk.total?esc(KIDN[rank[0].k]):"–"}</b><span>top scorer this week</span></div>
+    </div>
+    <section class="pn"><h3>Week ${w+1} by child and subject</h3>
+      <div class="scroll"><table class="bt"><thead><tr><th>#</th><th>Child</th><th>Status</th><th class="num">Done</th><th>Malay talk</th><th>Vocab</th><th>Maths</th><th>Thinking</th><th class="num">Points</th></tr></thead>
+      <tbody>${rank.map((r,i)=>`<tr><td><b>${r.wk.total?i+1:"–"}</b></td><td><b style="color:${KC[r.k]}">${esc(KIDN[r.k])}</b></td><td><span class="rag" style="background:${RAGC[r.rag]}">${RAGT[r.rag]}</span></td><td class="num"><b>${r.done}/${r.req.length}</b></td>${mods(r)}
+        <td class="num pts"><b>${r.wk.total}</b><small title="Malay · Maths · Thinking">${r.wk.malay} · ${r.wk.maths} · ${r.wk.thinking}</small></td></tr>`).join("")}</tbody></table></div>
+      <div class="legend2"><span><i class="ci done"></i>Done</span><span><i class="ci open"></i>To do</span><span><i class="ci late"></i>Overdue</span><span><i class="ci na"></i>No set</span><span>T1–T3 = this week's thinking cards · Points = Malay · Maths · Thinking</span></div>
+    </section>
+    <section class="pn"><h3>Weeks completed</h3>
+      <div class="scroll"><table class="bt wg"><thead><tr><th style="text-align:left">Child</th>${CAKAP.map((x,i)=>`<th>${i+1}</th>`).join("")}<th class="num">Weeks done</th><th class="num">Season pts</th></tr></thead>
+      <tbody>${KIDS.map(k=>`<tr><td style="text-align:left"><b style="color:${KC[k]}">${esc(KIDN[k])}</b></td>${CAKAP.map((x,wk)=>`<td data-w="${wk}" style="cursor:pointer;${wk===w?"background:var(--soft)":""}">${gcell(k,wk)}</td>`).join("")}<td class="num"><b>${weeksDone(k)}/11</b></td><td class="num"><b>${byK[k].season}</b></td></tr>`).join("")}</tbody></table></div>
+    </section>
+  </div>
+  <aside class="side">${["p4","p2"].map(k=>nextCard(byK[k])).join("")}</aside>
+  </div>`;
+  $("#bp").onclick=()=>{bWeek--;render()};$("#bn").onclick=()=>{bWeek++;render()};if($("#bt"))$("#bt").onclick=()=>{bWeek=now;render()};
+  $("#cards").onclick=()=>{view="home";render()};
+  app.querySelectorAll("td[data-w]").forEach(td=>td.onclick=()=>{bWeek=+td.dataset.w;render()});
+  app.querySelectorAll("[data-kid]").forEach(a=>a.onclick=e=>{e.preventDefault();me=a.dataset.kid;LS.set("ulangkaji-me",me);cur={kid:me,subj:"dash"};view="kid";render();scrollTo(0,0)});
+}
+
+/* ---------- views ---------- */
+let view="home",cur=null;
+function render(){app.classList.toggle("wide",!!code&&view==="board");if(!code)return codeView();if(view==="home")home();else if(view==="kid")kidView();else if(view==="board")boardView()}
+const dotsFor=(k,subj)=>[..."ABC"].map(s=>{const a=subj==="cakap"?latestW(k,s,CW()):latest(k,s,subj);return`<span class="dot ${a?"done":""}"><b>${s} ${a?pct(a)+"%":"—"}</b>${esc(DAYS[subj][s].split(" · ")[1])}</span>`}).join("");
+function home(){
+  app.innerHTML=`<div class="top"><div><h1>The Revision Club</h1><p class="sub">Who are you? Pick your card. This device will remember.</p></div></div><div class="row" style="margin:-6px 0 22px"><button class="btn acc" id="sbb">Scoreboard</button><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#week">This week</a><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#roadmap">Roadmap</a><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#ideas">Thinking tools</a></div>
+  <div class="kids">${KIDS.map(k=>{const c=INFO[k];return`<button class="kid" data-k="${k}"><span class="lvl">${esc(c.lvl)}</span><h2>${esc(c.name)}</h2>
+  ${subjsOf(k).map(subj=>`<span class="sub"><b>${esc(SUBJ[subj])}</b> · ${esc(subj==="cakap"?CAKAP[CW()].t+" (Week "+(CW()+1)+")":C_(k,subj).theme)}</span><span class="dots">${dotsFor(k,subj)}</span>`).join("")}</button>`}).join("")}</div>`;
+  if($("#sbb"))$("#sbb").onclick=()=>{view="board";render()};app.querySelectorAll(".kid").forEach(b=>b.onclick=()=>{me=b.dataset.k;LS.set("ulangkaji-me",me);cur={kid:me,subj:"dash"};view="kid";render();scrollTo(0,0)});
+}
+function codeView(){
+  app.innerHTML=`<div class="col"><div class="card"><h1>The Revision Club</h1><p>Type the family code. Ask Mum if you don't know it.</p>
+  <input type="text" id="fc" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Family code"><p class="note" id="fcm" role="status"></p>
+  <div class="row"><button class="btn pri" id="fcb">Enter</button></div></div></div>`;
+  const i=$("#fc"),m=$("#fcm");i.focus();
+  const go=async()=>{const v=i.value.trim();if(!v){m.textContent="Type the code first.";return}
+    m.textContent="Checking…";let ok=true;
+    if(live()){try{const r=await fetch(SCRIPT_URL+"?check="+encodeURIComponent(v));const j=await r.json();ok=!!j.ok}catch(e){ok=true}}
+    if(!ok){m.textContent="Wrong code. Try again.";return}
+    code=v;LS.set("ulangkaji-code",code);render()};
+  $("#fcb").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function kidView(){if(cur.subj==="dash")return dashView();if(cur.subj==="cakap")return cakapView();
+  const k=cur.kid,subj=cur.subj,c=C_(k,subj),ss=["dash",...subjsOf(k)];
+  app.innerHTML=`<div class="col"><div class="top"><button class="btn" id="back">${t("back")}</button><span class="badge">${esc(c.lvl)}</span></div>
+  ${ss.length>1?`<div class="tabs" role="tablist">${ss.map(s=>`<button class="tab ${s===subj?"on":""}" role="tab" aria-selected="${s===subj}" data-sj="${s}">${esc(SUBJ[s])}</button>`).join("")}</div>`:""}
+  <div class="card"><h1>${esc(kidName(k,subj))}</h1><p class="sub">${esc(SUBJ[subj])} · ${t("week")} · ${esc(c.theme)} · ${esc(c.mins)}</p>
+  <div class="sess">${[..."ABC"].map(s=>{const a=latest(k,s,subj);return`<button class="srow" data-s="${s}"><span class="let">${s}</span><span class="meta"><b>${esc(DAYS[subj][s])}</b><br><span class="sub">${esc(DESC[subj][s])}</span></span><span class="sc">${a?pct(a)+"%":t("start")}</span></button>`}).join("")}</div>
+  <p class="note">${t("order")}</p></div></div>`;
+  $("#back").onclick=()=>{view="home";render()};
+  app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur={kid:k,subj:b.dataset.sj};render()});
+  app.querySelectorAll(".srow").forEach(b=>b.onclick=()=>start(k,b.dataset.s,subj));
+}
+
+/* ---------- session engine ---------- */
+function start(k,s,subj){
+  let items=C_(k,subj)[s].map(q=>({...q}));
+  const prev=s==="B"?"A":s==="C"?"B":null;
+  if(prev){const a=latest(k,prev,subj);const back=(a?.wrong||[]).map(id=>BYID[id]).filter(q=>q&&q.t!=="clz"&&q.t!=="wri"&&q.t!=="stp").slice(0,3);
+    items=items.concat(back.map(q=>({...q,rev:true})))}
+  cur={kid:k,subj,s,items,i:0,score:0,max:0,missed:[],wrong:[],bugs:{},answers:[],writing:"",fb:s!=="C",phase:s==="A"?"cards":"q",ci:0};
+  view="run";runView();
+}
+function runView(){
+  const c=C_(cur.kid,cur.subj);cur.lock=false;
+  if(cur.phase==="cards")return cardView(c);
+  if(cur.i>=cur.items.length)return finish();
+  const q=cur.items[cur.i],n=cur.items.length,L="ABCDEFGH";
+  const head=`<div class="col"><div class="top"><button class="btn" id="quit">${t("quit")}</button><span class="sub">${esc(c.lvl)} · ${esc(SUBJ[cur.subj])} · ${esc(DAYS[cur.subj][cur.s])}</span></div>
+  <div class="bar"><i style="width:${Math.round(100*cur.i/n)}%"></i></div><div class="card"><div class="qn">${t("q")} ${cur.i+1} ${t("of")} ${n}${q.rev?" · "+t("rev"):""}</div>`;
+  const pic=q.p?`<span class="pic" aria-hidden="true">${q.p}</span>`:"";
+  let body="";
+  if(q.t==="mcq"){cur.opts=shuffle(q.o);
+    body=`<div class="q">${pic}${fmt(q.q)}</div><div class="opts">${cur.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="n">(${j+1})</span>${esc(o)}</button>`).join("")}</div>`}
+  else if(q.t==="ord"){cur.bank=shuffle(q.tiles.map((w,j)=>({w,j})));cur.built=[];
+    body=`<div class="q">Susun perkataan menjadi ayat yang betul.</div><div class="tiles ans" id="built" aria-label="Ayat kamu"></div><div class="tiles" id="bank"></div><div class="row"><button class="btn pri" id="chk">Semak</button><button class="btn" id="rst">Mula semula</button></div>`}
+  else if(q.t==="typ"){body=`<div class="q">${pic}${fmt(q.q)}</div><input type="text" id="inp" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Jawapan"><div class="row"><button class="btn pri" id="chk">Semak</button></div>`}
+  else if(q.t==="clz"){body=`<div class="q">Isi tempat kosong dengan perkataan yang paling sesuai.</div><div class="bank">${q.bank.map((w,j)=>`<span>(${L[j]}) ${esc(w)}</span>`).join("")}</div>
+    <p class="passage">${esc(q.text).replace(/\[(\d)\]/g,(m,d)=>`<select data-b="${d-1}" aria-label="Tempat kosong ${d}"><option value="">(${d}) pilih</option>${q.bank.map((w,j)=>`<option value="${j}">${L[j]}: ${esc(w)}</option>`).join("")}</select>`)}</p><div class="row"><button class="btn pri" id="chk">Semak</button></div>`}
+  else if(q.t==="wri"){body=`<div class="q">${fmt(q.q)}</div><textarea id="txt" aria-label="Ayat kamu"></textarea><div class="row"><button class="btn pri" id="chk">Hantar</button><span class="sub" id="wc">0 perkataan</span></div>`}
+  else if(q.t==="col"){const hz=`<div class="eq hz"><span>${q.a} ${q.op==="-"?"−":"+"} ${q.b} =</span><input type="text" id="inp" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="numin sm" aria-label="Answer"></div>`;
+    body=`<div class="q">${q.op==="-"?"Subtract.":"Add."}</div>${cur.s==="A"?`<div class="mwrap">${colHTML(q.a,q.b,q.op)}</div>`:""}${hz}${cur.s==="B"?`<details class="work"><summary>Show the column to help me</summary>${colHTML(q.a,q.b,q.op)}</details>`:""}<div class="row"><button class="btn pri" id="chk">Check</button></div>`}
+  else if(q.t==="num"){body=`<div class="q">${esc(q.q)}</div><div class="eq"><input type="text" id="inp" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="numin sm" aria-label="Answer"></div><div class="row"><button class="btn pri" id="chk">Check</button></div>`}
+  else if(q.t==="wp"){cur.op=null;body=`<div class="q">${esc(q.q)}</div><p class="sub">1. Choose the operation</p><div class="row" style="margin-top:0"><button class="btn opb" data-op="+" aria-pressed="false">+ Add</button><button class="btn opb" data-op="-" aria-pressed="false">− Subtract</button></div>
+    <p class="sub">2. Work it out</p><div class="eq"><span class="bx">${q.a}</span><span class="cir" id="opc">?</span><span class="bx">${q.b}</span><span>=</span><input type="text" id="inp" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="numin sm" aria-label="Answer"><span class="sub">${esc(q.u)}</span></div><div class="row"><button class="btn pri" id="chk">Check</button></div>`}
+  else if(q.t==="stp"){cur.sti=0;cur.stpOk=true;body=`<div class="q">Let's do ${q.a} − ${q.b} together.</div><div id="stp"></div>`}
+  app.innerHTML=head+body+`<div id="fb"></div></div></div>`;
+  $("#quit").onclick=()=>{view="kid";render()};
+  if((q.t==="mcq"||q.t==="typ")&&cur.kid==="p2"&&cur.subj==="bm"){const b=document.createElement("button");b.className="spk";b.innerHTML=SPK;b.setAttribute("aria-label","Dengar soalan");b.onclick=()=>speak(q.q.replace(/\*|_+/g," ").replace(/<[^>]+>/g,""));$(".q").prepend(b)}
+  wire(q);
+}
+function numVal(i){const v=i.value.replace(/\s/g,"");return /^\d+$/.test(v)?+v:null}
+function wire(q){
+  if(q.t==="mcq")app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(cur.lock)return;cur.lock=true;const pick=cur.opts[+b.dataset.j],ok=pick===q.o[0];
+    if(cur.fb)app.querySelectorAll(".opt").forEach(x=>{const v=cur.opts[+x.dataset.j];if(v===q.o[0])x.classList.add("ok");else if(x===b)x.classList.add("no")});else b.classList.add("pick");
+    mark(q,ok,pick)});
+  if(q.t==="ord"){const draw=()=>{$("#built").innerHTML=cur.built.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.w)}</button>`).join("");$("#bank").innerHTML=cur.bank.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.w)}</button>`).join("");
+      $("#built").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(cur.lock)return;cur.bank.push(cur.built.splice(+b.dataset.i,1)[0]);draw()});
+      $("#bank").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(cur.lock)return;cur.built.push(cur.bank.splice(+b.dataset.i,1)[0]);draw()})};draw();
+    $("#rst").onclick=()=>{if(cur.lock)return;cur.bank=shuffle(cur.bank.concat(cur.built));cur.built=[];draw()};
+    $("#chk").onclick=()=>{if(cur.lock)return;if(cur.bank.length){toast("Gunakan semua perkataan dahulu.");return}cur.lock=true;const s=cur.built.map(t=>t.w).join(" ");mark(q,norm(s)===norm(q.tiles.join(" ")),s)}}
+  if(q.t==="typ"){const i=$("#inp");i.focus();const go=()=>{if(cur.lock)return;if(!i.value.trim()){toast("Tulis jawapan dahulu.");return}cur.lock=true;i.disabled=true;mark(q,q.a.includes(norm(i.value)),i.value)};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="col"){const i=$("#inp");i.focus();const go=()=>{if(cur.lock)return;const g=numVal(i);if(g==null){toast("Type a number first.");return}cur.lock=true;i.disabled=true;
+      const ok=g===q.ans;mark(q,ok,g,ok?null:bugOf(q.a,q.b,q.op,g))};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="num"){const i=$("#inp");i.focus();const go=()=>{if(cur.lock)return;const g=numVal(i);if(g==null){toast("Type a number first.");return}cur.lock=true;i.disabled=true;
+      const ok=g===q.ans;mark(q,ok,g,ok?null:(q.bug[g]||"other"))};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="wp"){app.querySelectorAll(".opb").forEach(b=>b.onclick=()=>{if(cur.lock)return;cur.op=b.dataset.op;app.querySelectorAll(".opb").forEach(x=>{x.classList.toggle("pri",x===b);x.setAttribute("aria-pressed",x===b)});$("#opc").textContent=cur.op==="-"?"−":"+"});
+    const i=$("#inp");const go=()=>{if(cur.lock)return;if(!cur.op){toast("Choose + or − first.");return}const g=numVal(i);if(g==null){toast("Type a number first.");return}cur.lock=true;i.disabled=true;
+      const ok=cur.op===q.op&&g===q.ans;let bug=null;if(!ok)bug=cur.op!==q.op?"wrongop":bugOf(q.a,q.b,q.op,g);mark(q,ok,`${q.a} ${cur.op} ${q.b} = ${g}`,bug)};$("#chk").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()}}
+  if(q.t==="stp")stepDraw(q);
+  if(q.t==="clz")$("#chk").onclick=()=>{if(cur.lock)return;const sels=[...app.querySelectorAll(".passage select")];if(sels.some(s=>s.value==="")){toast("Isi semua tempat kosong dahulu.");return}
+    cur.lock=true;let right=0;const miss=[];sels.forEach(s=>{const b=+s.dataset.b,ok=+s.value===q.a[b];if(ok)right++;else miss.push(q.bank[q.a[b]]);s.disabled=true;if(cur.fb)s.classList.add(ok?"ok":"no")});
+    cur.score+=right;cur.max+=sels.length;cur.missed.push(...miss);if(miss.length)cur.wrong.push(q.id);
+    cur.answers.push({id:q.id,ok:right===sels.length,given:right+"/"+sels.length});
+    if(!cur.fb){next();return}
+    showFb(right===sels.length,`${right} daripada ${sels.length} betul.`+(miss.length?` Jawapan yang terlepas: ${miss.join(", ")}.`:""))};
+  if(q.t==="wri"){const t=$("#txt"),wc=()=>t.value.trim()?t.value.trim().split(/\s+/).length:0;t.oninput=()=>$("#wc").textContent=wc()+" perkataan";
+    $("#chk").onclick=()=>{if(cur.lock)return;if(wc()<q.min){toast(`Sekurang-kurangnya ${q.min} perkataan.`);return}cur.lock=true;t.disabled=true;cur.writing=t.value.trim();showFb(true,"Terima kasih! Ibu akan membaca ayat kamu.")}}
+}
+function stepDraw(q){
+  const st=q.steps[cur.sti],box=$("#stp");
+  box.innerHTML=`${colHTML(q.a,q.b,q.op,{m:st.m||{},r:st.r||""})}<p class="q" style="font-size:20px">Step ${cur.sti+1} of ${q.steps.length}: ${esc(st.p)}</p>
+  ${st.o?`<div class="opts">${st.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div>`:`<div class="row" style="margin-top:0"><input type="text" id="sin" inputmode="numeric" class="numin sm" aria-label="Answer"><button class="btn pri" id="sok">Check</button></div>`}<p class="note" id="hint"></p>`;
+  const take=g=>{if(String(g).trim()===st.a){cur.sti++;if(cur.sti>=q.steps.length){box.innerHTML=colHTML(q.a,q.b,q.op,{m:st.m||{},r:String(q.ans)});mark(q,cur.stpOk,"guided")}else stepDraw(q)}
+    else{cur.stpOk=false;$("#hint").textContent="Not yet. Hint: "+st.h}};
+  if(st.o)box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>take(st.o[+b.dataset.j]));
+  else{const i=$("#sin");i.focus();$("#sok").onclick=()=>take(i.value);i.onkeydown=e=>{if(e.key==="Enter")take(i.value)}}
+}
+function mark(q,ok,given,bug){
+  cur.max++;if(ok)cur.score++;else{cur.missed.push(q.w);cur.wrong.push(q.id);if(bug)cur.bugs[bug]=(cur.bugs[bug]||0)+1}
+  cur.answers.push({id:q.id,ok,given:String(given).slice(0,120),bug:bug||""});
+  if(!cur.fb){setTimeout(next,350);return}
+  let msg=q.x||"";
+  if(q.t==="col"||q.t==="wp"){const sum=`${q.a} ${q.op==="-"?"−":"+"} ${q.b} = ${q.ans}`;msg=ok?`${sum}.`+(q.op==="-"?` Check: ${q.ans} + ${q.b} = ${q.a}.`:""):`${BUGMSG[bug]||BUGMSG.other} The answer is ${sum}.`}
+  if(q.t==="num")msg=ok?q.x:`${BUGMSG[bug]||BUGMSG.other} Answer: ${q.ans}. ${q.x}`;
+  if(q.t==="stp"&&!ok)msg="You needed some hints. "+msg;
+  showFb(ok,msg);
+}
+function showFb(ok,msg){
+  const q=cur.items[cur.i];let extra="";
+  if(!ok&&q.t==="typ")extra=` Jawapan: <b style="display:inline">${esc(q.a[0])}</b>.`;
+  if(!ok&&q.t==="ord")extra=` Ayat betul: <b style="display:inline">${esc(q.tiles.join(" "))}.</b>`;
+  const m=cur.subj==="math";
+  $("#fb").innerHTML=`<div class="fb ${ok?"":"no"}"><b>${ok?(m?"Correct! Well done.":"Betul! Syabas."):(m?"Not quite.":"Belum tepat.")}</b>${esc(msg)}${extra}</div><div class="row"><button class="btn acc" id="nx">${cur.i+1>=cur.items.length?t("results"):t("next")}</button></div>`;
+  $("#nx").onclick=next;$("#nx").focus();
+}
+function next(){cur.i++;runView();scrollTo(0,0)}
+function cardView(c){
+  const cd=c.cards[cur.ci],n=c.cards.length,m=cur.subj==="math";
+  const inner=m?`<h2>${esc(cd.title)}</h2>${colHTML(cd.a,cd.b,cd.op,{m:cd.m,r:cd.r,wrong:cd.wrong})}<ol class="steps">${cd.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="warn">${esc(cd.warn)}</p>`
+   :`${cd.p?`<span class="pic" aria-hidden="true">${cd.p}</span>`:""}<div class="w">${esc(cd.w)}</div><div class="m">${esc(cd.m)}</div><div class="ex">“${esc(cd.ex)}”</div><div class="row" style="justify-content:center"><button class="spk" id="say" aria-label="Dengar">${SPK}</button></div>`;
+  app.innerHTML=`<div class="col"><div class="top"><button class="btn" id="quit">${t("quit")}</button><span class="sub">${esc(c.lvl)} · ${t("card")} ${cur.ci+1} ${t("of")} ${n}</span></div>
+  <div class="bar"><i style="width:${Math.round(100*(cur.ci+1)/n)}%"></i></div><div class="card ${m?"mcard":"flash"}">${inner}</div>
+  <div class="row" style="justify-content:space-between"><button class="btn" id="prev" ${cur.ci?"":"disabled"}>${t("prev")}</button><button class="btn acc" id="nxt">${cur.ci+1>=n?t("begin"):t("next")}</button></div></div>`;
+  $("#quit").onclick=()=>{view="kid";render()};
+  if($("#say"))$("#say").onclick=()=>speak(cd.w+". "+cd.ex);
+  $("#prev").onclick=()=>{cur.ci--;cardView(c)};
+  $("#nxt").onclick=()=>{if(cur.ci+1>=n)cur.phase="q";else cur.ci++;runView()};
+}
+async function finish(){
+  const p=cur.max?Math.round(100*cur.score/cur.max):0,c=C_(cur.kid,cur.subj);
+  const a={id:`${cur.subj}-${cur.kid}-${cur.s}-${Date.now()}`,kid:cur.kid,subject:cur.subj,level:c.lvl,week:1,session:cur.s,score:cur.score,max:cur.max,pct:p,missed:[...new Set(cur.missed.filter(Boolean))],wrong:[...new Set(cur.wrong)],bugs:cur.bugs,answers:cur.answers,writing:cur.writing||"",ts:Date.now()};
+  const [g,cls]=gate(p,cur.subj);
+  const wrongList=cur.s==="C"?a.wrong.map(id=>BYID[id]).filter(Boolean):[];
+  const bugs=Object.entries(cur.bugs);
+  app.innerHTML=`<div class="col"><div class="card" style="text-align:center"><p class="sub">${esc(kidName(cur.kid,cur.subj))} · ${esc(SUBJ[cur.subj])} · ${esc(DAYS[cur.subj][cur.s])}</p><div class="big">${p}%</div><h2>${cur.score} / ${cur.max} ${t("right")}</h2>
+  ${cur.s==="C"?`<p><span class="badge ${cls}">${esc(g)}</span></p>`:`<p>${p>=80?t("great"):t("tried")}</p>`}
+  ${bugs.length?`<p class="sub">Mistakes to watch:</p><div class="chips" style="justify-content:center">${bugs.map(([b,n])=>`<span class="chip">${esc(BUGS[b]||b)}${n>1?" ×"+n:""}</span>`).join("")}</div>`:a.missed.length&&cur.subj==="bm"?`<p class="sub">Perkataan untuk diulang:</p><div class="chips" style="justify-content:center">${a.missed.map(w=>`<span class="chip">${esc(w)}</span>`).join("")}</div>`:""}
+  <p class="note" id="sv">${t("sending")}</p><div class="row" style="justify-content:center"><button class="btn pri" id="dn">${t("done")}</button></div></div>
+  ${wrongList.length?`<div class="card"><h3>${t("review")}</h3>${wrongList.map(q=>`<p><b>${q.t==="col"||q.t==="wp"?esc(q.w)+" = "+q.ans:q.t==="num"?esc(q.w):(q.p||"")+" "+fmt(q.q||"Petikan karangan")}</b>${q.x?`<br><span class="sub">${esc(q.x)}</span>`:""}</p>`).join("")}</div>`:""}</div>`;
+  $("#dn").onclick=()=>{view="kid";render()};
+  const shared=await saveAttempt(a);const sv=$("#sv");if(sv)sv.textContent=shared?t("sent"):t("local");
+}
+
+/* ---------- boot ---------- */
+{const hs=location.hash.slice(1);if(KIDS.includes(hs)){me=hs;LS.set("ulangkaji-me",me)}}
+{const hh=location.hash.slice(1);if(KIDS.includes(hh)){me=hh;cur={kid:me,subj:"dash"};view="kid"}else if(hh==="cards")view="home";else view="board"}
+render();flush();addEventListener("online",flush);
 }
 </script>
 </body>
