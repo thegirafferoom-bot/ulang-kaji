@@ -1,9 +1,9 @@
 window.HUB = {
 kids: [
-  {n:"Sara", age:15, lv:"Sec 4", lvl:3, world:"Exam life, ex-basketball"},
-  {n:"Rizal", age:14, lv:"Sec 3", lvl:3, world:"Cross-country running"},
-  {n:"Lina", age:10, lv:"P4", lvl:2, world:"Basketball"},
-  {n:"Danial", age:8, lv:"P2", lvl:1, world:"Lego"}
+  {n:"Sophie", age:15, lv:"Sec 4", lvl:3, world:"Exam life, ex-basketball"},
+  {n:"Adam", age:14, lv:"Sec 3", lvl:3, world:"Cross-country running"},
+  {n:"Hana", age:10, lv:"P4", lvl:2, world:"Basketball"},
+  {n:"Johan", age:8, lv:"P2", lvl:1, world:"Lego"}
 ],
 phases: [
   {n:"Build the habit", note:"Three idea cards a week and a Malay set every week while there's time.", w:[0,1,2]},
@@ -17,7 +17,7 @@ weeks: [
  p:[
   ["Apa khabar?","How are you?",1],
   ["Khabar baik, terima kasih.","I'm fine, thank you.",1],
-  ["Nama saya Danial.","My name is Danial.",1],
+  ["Nama saya Johan.","My name is Johan.",1],
   ["Siapa nama awak?","What's your name?",1],
   ["Saya berumur lapan tahun.","I'm eight years old.",1],
   ["Saya tinggal di Singapura.","I live in Singapore.",1],
@@ -28,9 +28,9 @@ weeks: [
   ["Apa yang awak suka buat pada hujung minggu?","What do you like doing at weekends?",3],
   ["Saya sedang belajar untuk peperiksaan tahun ini.","I'm studying for my exams this year.",3]
  ],
- d1:[["A","Apa khabar?","How are you?"],["B","Khabar baik. Nama saya Lina. Siapa nama awak?","Fine. My name is Lina. What's your name?"],["A","Nama saya Danial. Saya berumur lapan tahun.","My name is Danial. I'm eight."],["B","Saya berumur sepuluh tahun. Saya suka bola keranjang.","I'm ten. I like basketball."],["A","Saya suka main Lego!","I like playing Lego!"],["B","Seronok berkenalan dengan awak.","Nice to meet you."]],
- d2:[["A","Hai, saya Rizal. Saya di menengah tiga.","Hi, I'm Rizal. I'm in Sec 3."],["B","Hai Rizal, saya Sara, menengah empat. Apa yang awak suka buat pada hujung minggu?","Hi Rizal, I'm Sara, Sec 4. What do you like doing at weekends?"],["A","Saya suka lari merentas desa. Saya berlatih tiga kali seminggu.","I like cross-country running. I train three times a week."],["B","Wah, rajinnya! Saya dulu main bola keranjang, tetapi sekarang saya fokus pada peperiksaan.","Wow, so dedicated! I used to play basketball, but now I'm focusing on exams."],["A","Peperiksaan apa?","Which exams?"],["B","exam. Agak tertekan, tetapi saya cuba sedaya upaya.","exam. It's a bit stressful, but I'm doing my best."]],
- ch:{Danial:"Tell someone in Malay your name, your age and one thing you like.",Lina:"Introduce yourself in Malay, then ask two questions back.",Rizal:"Hold a one-minute introduction chat with a sibling, with no English.",Sara:"Introduce yourself for one minute, then ask three follow-up questions."}}},
+ d1:[["A","Apa khabar?","How are you?"],["B","Khabar baik. Nama saya Hana. Siapa nama awak?","Fine. My name is Hana. What's your name?"],["A","Nama saya Johan. Saya berumur lapan tahun.","My name is Johan. I'm eight."],["B","Saya berumur sepuluh tahun. Saya suka bola keranjang.","I'm ten. I like basketball."],["A","Saya suka main Lego!","I like playing Lego!"],["B","Seronok berkenalan dengan awak.","Nice to meet you."]],
+ d2:[["A","Hai, saya Adam. Saya di menengah tiga.","Hi, I'm Adam. I'm in Sec 3."],["B","Hai Adam, saya Sophie, menengah empat. Apa yang awak suka buat pada hujung minggu?","Hi Adam, I'm Sophie, Sec 4. What do you like doing at weekends?"],["A","Saya suka lari merentas desa. Saya berlatih tiga kali seminggu.","I like cross-country running. I train three times a week."],["B","Wah, rajinnya! Saya dulu main bola keranjang, tetapi sekarang saya fokus pada peperiksaan.","Wow, so dedicated! I used to play basketball, but now I'm focusing on exams."],["A","Peperiksaan apa?","Which exams?"],["B","exam. Agak tertekan, tetapi saya cuba sedaya upaya.","exam. It's a bit stressful, but I'm doing my best."]],
+ ch:{Johan:"Tell someone in Malay your name, your age and one thing you like.",Hana:"Introduce yourself in Malay, then ask two questions back.",Adam:"Hold a one-minute introduction chat with a sibling, with no English.",Sophie:"Introduce yourself for one minute, then ask three follow-up questions."}}},
 
 {s:"2026-12-21", ev:"Christmas Day, Fri 25 Dec", cards:["parkinson","cobra","pareto"],
  m:{t:"Keluarga dan rumah", e:"Family and home", goal:"I can talk about my family and say who people are.",
@@ -48,9 +48,9 @@ weeks: [
   ["Keluarga saya besar, jadi rumah kami tak pernah sunyi.","My family is big, so our house is never quiet.",3],
   ["Apa yang keluarga awak selalu buat bersama?","What does your family usually do together?",3]
  ],
- d1:[["A","Berapa orang adik-beradik awak?","How many brothers and sisters do you have?"],["B","Saya ada lima adik-beradik!","I have five!"],["A","Wah, ramainya! Siapa yang paling kelakar?","Wow, that's a lot! Who's the funniest?"],["B","Adik saya, Danial. Dia suka buat lawak.","My little brother, Danial. He loves telling jokes."],["A","Kakak awak di mana?","Where's your older sister?"],["B","Kakak saya belajar di universiti.","My older sister studies at university."]],
- d2:[["A","Keluarga awak besar, kan?","Your family's big, isn't it?"],["B","Ya, kami ramai adik-beradik. Rumah kami tak pernah sunyi.","Yes, there are lots of us. Our house is never quiet."],["A","Siapa yang paling rapat dengan awak?","Who are you closest to?"],["B","Mungkin Lina, sebab kami berdua suka bola keranjang.","Probably Lina, because we both like basketball."],["A","Apa yang keluarga awak selalu buat bersama?","What does your family usually do together?"],["B","Kami selalu bersukan bersama, terutamanya berenang.","We often do sport together, especially swimming."]],
- ch:{Danial:"Show someone three family photos and say who each person is in Malay.",Lina:"Describe two family members in Malay: their name and one thing they like.",Rizal:"Talk about your family for one minute in Malay, including one funny story.",Sara:"Ask a relative three questions about their family in Malay, then tell us what you learned."}}},
+ d1:[["A","Berapa orang adik-beradik awak?","How many brothers and sisters do you have?"],["B","Saya ada lima adik-beradik!","I have five!"],["A","Wah, ramainya! Siapa yang paling kelakar?","Wow, that's a lot! Who's the funniest?"],["B","Adik saya, Johan. Dia suka buat lawak.","My little brother, Johan. He loves telling jokes."],["A","Kakak awak di mana?","Where's your older sister?"],["B","Kakak saya belajar di universiti.","My older sister studies at university."]],
+ d2:[["A","Keluarga awak besar, kan?","Your family's big, isn't it?"],["B","Ya, kami ramai adik-beradik. Rumah kami tak pernah sunyi.","Yes, there are lots of us. Our house is never quiet."],["A","Siapa yang paling rapat dengan awak?","Who are you closest to?"],["B","Mungkin Hana, sebab kami berdua suka bola keranjang.","Probably Hana, because we both like basketball."],["A","Apa yang keluarga awak selalu buat bersama?","What does your family usually do together?"],["B","Kami selalu bersukan bersama, terutamanya berenang.","We often do sport together, especially swimming."]],
+ ch:{Johan:"Show someone three family photos and say who each person is in Malay.",Hana:"Describe two family members in Malay: their name and one thing they like.",Adam:"Talk about your family for one minute in Malay, including one funny story.",Sophie:"Ask a relative three questions about their family in Malay, then tell us what you learned."}}},
 
 {s:"2026-12-28", ev:"New Year's Day, Fri 1 Jan", cards:["hardbit","thenwhat","theseus"],
  m:{t:"Makan di pusat penjaja", e:"Ordering food at the hawker centre", goal:"I can order food and drinks and ask the price.",
@@ -70,7 +70,7 @@ weeks: [
  ],
  d1:[["Penjual","Nak makan apa?","What would you like to eat?"],["Anak","Saya nak satu nasi lemak.","I'd like one nasi lemak."],["Penjual","Makan sini atau bungkus?","Eat here or takeaway?"],["Anak","Makan sini. Berapa harganya?","Eat here. How much is it?"],["Penjual","Empat dolar.","Four dollars."],["Anak","Terima kasih!","Thank you!"]],
  d2:[["A","Makanan kegemaran awak apa?","What's your favourite food?"],["B","Saya suka laksa, tetapi kadang-kadang terlalu pedas.","I like laksa, but sometimes it's too spicy."],["A","Saya pula suka mi goreng selepas berlatih lari.","I like mee goreng after running training."],["B","Kenapa?","Why?"],["A","Sebab saya lapar sangat dan harganya murah!","Because I'm really hungry and it's cheap!"],["B","Jom kita makan di pusat penjaja malam ini.","Let's eat at the hawker centre tonight."]],
- ch:{Danial:"Order your own food in Malay at a hawker centre, with a grown-up nearby.",Lina:"Order food and a drink for yourself and a sibling in Malay, and ask the price.",Rizal:"Order for the whole family table in Malay.",Sara:"Order in Malay, then ask the stallholder one extra question, such as what's most popular."}}},
+ ch:{Johan:"Order your own food in Malay at a hawker centre, with a grown-up nearby.",Hana:"Order food and a drink for yourself and a sibling in Malay, and ask the price.",Adam:"Order for the whole family table in Malay.",Sophie:"Order in Malay, then ask the stallholder one extra question, such as what's most popular."}}},
 
 {s:"2027-01-04", ev:"School starts: Mon 4 Jan (Sec), Tue 5 Jan (P2 and P4)", cards:["rawls"],
  m:{t:"Sekolah", e:"Back to school", goal:"I can talk about my school, my subjects and my friends.",
@@ -88,7 +88,7 @@ weeks: [
  ],
  d1:[["A","Bagaimana hari pertama sekolah?","How was the first day of school?"],["B","Seronok! Saya ada kawan baru.","Fun! I've got a new friend."],["A","Siapa nama dia?","What's their name?"],["B","Nama dia Aisyah. Dia duduk sebelah saya.","Her name is Aisyah. She sits next to me."],["A","Mata pelajaran kegemaran awak apa?","What's your favourite subject?"],["B","Sains!","Science!"]],
  d2:[["A","Tahun ini macam mana?","How's this year going?"],["B","Jadual saya sangat padat, sebab ini tahun peperiksaan.","My timetable is really packed, because it's an exam year."],["A","Mata pelajaran mana yang paling susah?","Which subject is hardest?"],["B","Matematik. Tetapi saya rasa ia menarik.","Maths. But I find it interesting."],["A","Apa matlamat awak tahun ini?","What's your goal this year?"],["B","Saya mahu bercakap bahasa Melayu dengan lebih yakin.","I want to speak Malay more confidently."]],
- ch:{Danial:"Tell someone three things about your school day in Malay.",Lina:"Ask your Malay teacher one question in Malay this week.",Rizal:"Have a two-minute chat in Malay about your first week back.",Sara:"Explain your subjects and your goal for the year in Malay."}}},
+ ch:{Johan:"Tell someone three things about your school day in Malay.",Hana:"Ask your Malay teacher one question in Malay this week.",Adam:"Have a two-minute chat in Malay about your first week back.",Sophie:"Explain your subjects and your goal for the year in Malay."}}},
 
 {s:"2027-01-11", ev:"", cards:["bandwagon"],
  m:{t:"Sukan dan hobi", e:"Sport and hobbies", goal:"I can talk about my sport or hobby and invite someone to join in.",
@@ -104,9 +104,9 @@ weeks: [
   ["Bahagian paling susah ialah bukit.","The hardest part is the hills.",3],
   ["Bermain dalam pasukan mengajar saya bekerjasama.","Playing in a team taught me to work with others.",3]
  ],
- d1:[["Danial","Lina, awak nak main Lego dengan saya?","Lina, do you want to play Lego with me?"],["Lina","Nanti dulu, saya nak berlatih bola keranjang.","Wait a bit, I want to practise basketball."],["Danial","Berapa lama?","How long?"],["Lina","Tiga puluh minit. Lepas itu kita main sama-sama.","Thirty minutes. After that we'll play together."],["Danial","Okey! Saya bina kapal angkasa dulu.","Okay! I'll build the spaceship first."]],
- d2:[["Sara","Bagaimana perlumbaan merentas desa awak?","How was your cross-country race?"],["Rizal","Saya dapat tempat kelima. Bahagian paling susah ialah bukit.","I came fifth. The hardest part was the hills."],["Sara","Awak rasa kenapa?","Why do you think that was?"],["Rizal","Saya kurang berlatih di bukit. Minggu ini saya akan buat latihan bukit.","I didn't train on hills enough. This week I'll do hill training."],["Sara","Bagus. Saya rindu bermain bola keranjang dalam pasukan.","Good. I miss playing basketball in a team."]],
- ch:{Danial:"Explain your latest Lego build in Malay: what it is and two of its colours.",Lina:"Teach a sibling three basketball words in Malay.",Rizal:"Describe your last training session in Malay for one minute.",Sara:"Talk for one minute in Malay about what basketball taught you."}}},
+ d1:[["Johan","Hana, awak nak main Lego dengan saya?","Hana, do you want to play Lego with me?"],["Hana","Nanti dulu, saya nak berlatih bola keranjang.","Wait a bit, I want to practise basketball."],["Johan","Berapa lama?","How long?"],["Hana","Tiga puluh minit. Lepas itu kita main sama-sama.","Thirty minutes. After that we'll play together."],["Johan","Okey! Saya bina kapal angkasa dulu.","Okay! I'll build the spaceship first."]],
+ d2:[["Sophie","Bagaimana perlumbaan merentas desa awak?","How was your cross-country race?"],["Adam","Saya dapat tempat kelima. Bahagian paling susah ialah bukit.","I came fifth. The hardest part was the hills."],["Sophie","Awak rasa kenapa?","Why do you think that was?"],["Adam","Saya kurang berlatih di bukit. Minggu ini saya akan buat latihan bukit.","I didn't train on hills enough. This week I'll do hill training."],["Sophie","Bagus. Saya rindu bermain bola keranjang dalam pasukan.","Good. I miss playing basketball in a team."]],
+ ch:{Johan:"Explain your latest Lego build in Malay: what it is and two of its colours.",Hana:"Teach a sibling three basketball words in Malay.",Adam:"Describe your last training session in Malay for one minute.",Sophie:"Talk for one minute in Malay about what basketball taught you."}}},
 
 {s:"2027-01-18", ev:"", ms:"midpoint", cards:["goodhart","sunkcost"],
  m:{t:"Perasaan", e:"Feelings and how was your day", goal:"I can say how I feel and why, and ask someone else.",
@@ -124,9 +124,9 @@ weeks: [
   ["Apa yang boleh membantu awak?","What would help you?",3],
   ["Terima kasih kerana mendengar.","Thank you for listening.",3]
  ],
- d1:[["Lina","Danial, bagaimana hari awak?","Danial, how was your day?"],["Danial","Saya sedih.","I'm sad."],["Lina","Kenapa awak sedih?","Why are you sad?"],["Danial","Menara Lego saya jatuh.","My Lego tower fell down."],["Lina","Tak apa, saya tolong awak bina semula.","It's okay, I'll help you build it again."],["Danial","Terima kasih, kakak!","Thank you, big sister!"]],
- d2:[["Rizal","Awak nampak penat. Bagaimana hari awak?","You look tired. How was your day?"],["Sara","Sejujurnya, saya rasa sedikit tertekan. Banyak ujian minggu ini.","Honestly, I feel a bit stressed. Lots of tests this week."],["Rizal","Apa yang boleh membantu awak?","What would help you?"],["Sara","Mungkin berjalan sekejap selepas makan malam.","Maybe a short walk after dinner."],["Rizal","Jom, saya teman awak.","Come on, I'll go with you."],["Sara","Terima kasih kerana mendengar.","Thank you for listening."]],
- ch:{Danial:"Every evening this week, tell someone in Malay how you feel and why.",Lina:"Ask two family members “Bagaimana hari awak?” and listen to the answer.",Rizal:"Describe the best and worst moment of your week in Malay.",Sara:"Have a two-minute conversation about your week using three feeling words."}}},
+ d1:[["Hana","Johan, bagaimana hari awak?","Johan, how was your day?"],["Johan","Saya sedih.","I'm sad."],["Hana","Kenapa awak sedih?","Why are you sad?"],["Johan","Menara Lego saya jatuh.","My Lego tower fell down."],["Hana","Tak apa, saya tolong awak bina semula.","It's okay, I'll help you build it again."],["Johan","Terima kasih, kakak!","Thank you, big sister!"]],
+ d2:[["Adam","Awak nampak penat. Bagaimana hari awak?","You look tired. How was your day?"],["Sophie","Sejujurnya, saya rasa sedikit tertekan. Banyak ujian minggu ini.","Honestly, I feel a bit stressed. Lots of tests this week."],["Adam","Apa yang boleh membantu awak?","What would help you?"],["Sophie","Mungkin berjalan sekejap selepas makan malam.","Maybe a short walk after dinner."],["Adam","Jom, saya teman awak.","Come on, I'll go with you."],["Sophie","Terima kasih kerana mendengar.","Thank you for listening."]],
+ ch:{Johan:"Every evening this week, tell someone in Malay how you feel and why.",Hana:"Ask two family members “Bagaimana hari awak?” and listen to the answer.",Adam:"Describe the best and worst moment of your week in Malay.",Sophie:"Have a two-minute conversation about your week using three feeling words."}}},
 
 {s:"2027-01-25", ev:"", cards:["gambler"],
  m:{t:"Tempat dan arah", e:"Places and directions", goal:"I can ask where something is and give simple directions.",
@@ -143,9 +143,9 @@ weeks: [
   ["Naik MRT, kemudian turun di stesen ketiga.","Take the MRT, then get off at the third station.",3],
   ["Lebih cepat kalau kita jalan kaki.","It's quicker if we walk.",3]
  ],
- d1:[["Danial","Maaf, di mana tandas?","Excuse me, where's the toilet?"],["Pekerja","Jalan terus, kemudian belok kiri.","Go straight on, then turn left."],["Danial","Belok kiri?","Turn left?"],["Pekerja","Ya, di sebelah kedai buku.","Yes, next to the bookshop."],["Danial","Terima kasih!","Thank you!"]],
- d2:[["Sara","Macam mana nak ke stadium dari sini?","How do we get to the stadium from here?"],["Rizal","Naik MRT, kemudian turun di stesen ketiga.","Take the MRT, then get off at the third station."],["Sara","Berapa lama?","How long does it take?"],["Rizal","Lebih kurang dua puluh minit. Tetapi lebih cepat kalau kita jalan kaki sebahagian.","About twenty minutes. But it's quicker if we walk part of it."],["Sara","Okey, awak tunjuk jalan.","Okay, you lead the way."]],
- ch:{Danial:"Guide a sibling to a hidden Lego piece using only Malay directions.",Lina:"With a grown-up, ask a staff member in Malay where something is.",Rizal:"Explain your route to school in Malay.",Sara:"Plan a family outing and explain the route in Malay."}}},
+ d1:[["Johan","Maaf, di mana tandas?","Excuse me, where's the toilet?"],["Pekerja","Jalan terus, kemudian belok kiri.","Go straight on, then turn left."],["Johan","Belok kiri?","Turn left?"],["Pekerja","Ya, di sebelah kedai buku.","Yes, next to the bookshop."],["Johan","Terima kasih!","Thank you!"]],
+ d2:[["Sophie","Macam mana nak ke stadium dari sini?","How do we get to the stadium from here?"],["Adam","Naik MRT, kemudian turun di stesen ketiga.","Take the MRT, then get off at the third station."],["Sophie","Berapa lama?","How long does it take?"],["Adam","Lebih kurang dua puluh minit. Tetapi lebih cepat kalau kita jalan kaki sebahagian.","About twenty minutes. But it's quicker if we walk part of it."],["Sophie","Okey, awak tunjuk jalan.","Okay, you lead the way."]],
+ ch:{Johan:"Guide a sibling to a hidden Lego piece using only Malay directions.",Hana:"With a grown-up, ask a staff member in Malay where something is.",Adam:"Explain your route to school in Malay.",Sophie:"Plan a family outing and explain the route in Malay."}}},
 
 {s:"2027-02-01", ev:"", cards:["falsecause","strawman"],
  m:{t:"Membeli-belah", e:"Shopping and numbers", goal:"I can ask prices, compare and decide what to buy.",
@@ -161,9 +161,9 @@ weeks: [
   ["Kalau beli dua, ada diskaun?","If I buy two, is there a discount?",3],
   ["Saya rasa harga ini berpatutan.","I think this price is reasonable.",3]
  ],
- d1:[["Lina","Berapa harga bola ini?","How much is this ball?"],["Penjual","Dua puluh lima dolar.","Twenty-five dollars."],["Lina","Mahal sangat! Ada yang lebih murah?","That's very expensive! Is there a cheaper one?"],["Penjual","Yang ini lima belas dolar.","This one is fifteen dollars."],["Lina","Okey, saya ambil yang ini.","Okay, I'll take this one."]],
- d2:[["Rizal","Kasut lari ini berapa?","How much are these running shoes?"],["Penjual","Dua ratus dolar.","Two hundred dollars."],["Rizal","Wah, mahalnya. Kalau saya beli sekarang, ada diskaun?","Wow, that's expensive. If I buy now, is there a discount?"],["Penjual","Ada, sepuluh peratus.","Yes, ten per cent."],["Rizal","Saya fikir dulu. Saya rasa kasut biasa pun sudah cukup.","I'll think about it first. I think ordinary shoes are good enough."]],
- ch:{Danial:"Play shop at home: sell five Lego sets in Malay and say each price.",Lina:"Ask the price of something in a real shop in Malay.",Rizal:"Compare two prices in Malay and say which is better value, and why.",Sara:"In a role-play, bargain politely in Malay and explain your reasoning."}}},
+ d1:[["Hana","Berapa harga bola ini?","How much is this ball?"],["Penjual","Dua puluh lima dolar.","Twenty-five dollars."],["Hana","Mahal sangat! Ada yang lebih murah?","That's very expensive! Is there a cheaper one?"],["Penjual","Yang ini lima belas dolar.","This one is fifteen dollars."],["Hana","Okey, saya ambil yang ini.","Okay, I'll take this one."]],
+ d2:[["Adam","Kasut lari ini berapa?","How much are these running shoes?"],["Penjual","Dua ratus dolar.","Two hundred dollars."],["Adam","Wah, mahalnya. Kalau saya beli sekarang, ada diskaun?","Wow, that's expensive. If I buy now, is there a discount?"],["Penjual","Ada, sepuluh peratus.","Yes, ten per cent."],["Adam","Saya fikir dulu. Saya rasa kasut biasa pun sudah cukup.","I'll think about it first. I think ordinary shoes are good enough."]],
+ ch:{Johan:"Play shop at home: sell five Lego sets in Malay and say each price.",Hana:"Ask the price of something in a real shop in Malay.",Adam:"Compare two prices in Malay and say which is better value, and why.",Sophie:"In a role-play, bargain politely in Malay and explain your reasoning."}}},
 
 {s:"2027-02-08", ev:"Chinese New Year Sat 6 and Sun 7 Feb; Mon 8 Feb public holiday", cards:["adhom"],
  m:{t:"Perayaan dan kunjungan", e:"Festivals and visiting", goal:"I can greet hosts, thank them and talk about a festival.",
@@ -178,9 +178,9 @@ weeks: [
   ["Di Singapura, kita menyambut banyak perayaan bersama.","In Singapore we celebrate many festivals together.",3],
   ["Pada pendapat saya, perayaan mengeratkan hubungan keluarga.","In my view, festivals bring families closer.",3]
  ],
- d1:[["Tuan rumah","Jemput masuk!","Please come in!"],["Danial","Terima kasih. Selamat Tahun Baru Cina!","Thank you. Happy Chinese New Year!"],["Tuan rumah","Selamat Tahun Baru Cina juga! Nak kuih?","Happy Chinese New Year to you too! Would you like a cake?"],["Danial","Nak! Kuih ini sedap sangat.","Yes please! This cake is really delicious."],["Tuan rumah","Ambil lagi, jangan malu.","Have more, don't be shy."]],
- d2:[["Sara","Perayaan apa yang awak paling suka?","Which festival do you like best?"],["Rizal","Hari Raya, sebab seluruh keluarga berkumpul.","Hari Raya, because the whole family gets together."],["Sara","Saya pula suka Tahun Baru Cina di Singapura, sebab semua orang menyambutnya.","I like Chinese New Year in Singapore, because everyone celebrates it."],["Rizal","Betul. Pada pendapat saya, perayaan mengeratkan hubungan keluarga.","True. In my view, festivals bring families closer."]],
- ch:{Danial:"Greet three hosts or visitors in Malay this week.",Lina:"Thank a host in Malay and say something nice about the food.",Rizal:"Explain one festival to a friend in Malay.",Sara:"Talk for one minute in Malay about why festivals matter in Singapore."}}},
+ d1:[["Tuan rumah","Jemput masuk!","Please come in!"],["Johan","Terima kasih. Selamat Tahun Baru Cina!","Thank you. Happy Chinese New Year!"],["Tuan rumah","Selamat Tahun Baru Cina juga! Nak kuih?","Happy Chinese New Year to you too! Would you like a cake?"],["Johan","Nak! Kuih ini sedap sangat.","Yes please! This cake is really delicious."],["Tuan rumah","Ambil lagi, jangan malu.","Have more, don't be shy."]],
+ d2:[["Sophie","Perayaan apa yang awak paling suka?","Which festival do you like best?"],["Adam","Hari Raya, sebab seluruh keluarga berkumpul.","Hari Raya, because the whole family gets together."],["Sophie","Saya pula suka Tahun Baru Cina di Singapura, sebab semua orang menyambutnya.","I like Chinese New Year in Singapore, because everyone celebrates it."],["Adam","Betul. Pada pendapat saya, perayaan mengeratkan hubungan keluarga.","True. In my view, festivals bring families closer."]],
+ ch:{Johan:"Greet three hosts or visitors in Malay this week.",Hana:"Thank a host in Malay and say something nice about the food.",Adam:"Explain one festival to a friend in Malay.",Sophie:"Talk for one minute in Malay about why festivals matter in Singapore."}}},
 
 {s:"2027-02-15", ev:"", cards:["socrates"],
  m:{t:"Pendapat", e:"Giving opinions and disagreeing politely", goal:"I can give my opinion with a reason and disagree politely.",
@@ -197,9 +197,9 @@ weeks: [
   ["Ada bukti tak?","Is there any evidence?",3],
   ["Kesimpulannya...","In conclusion...",3]
  ],
- d1:[["Danial","Saya rasa Lego lebih seronok daripada bola keranjang.","I think Lego is more fun than basketball."],["Lina","Saya tak setuju!","I disagree!"],["Danial","Kenapa awak fikir begitu?","Why do you think that?"],["Lina","Sebab bola keranjang main dengan kawan-kawan.","Because you play basketball with friends."],["Danial","Betul juga, tetapi Lego pun boleh main dengan kawan!","That's true, but you can play Lego with friends too!"]],
- d2:[["Sara","Pada pendapat saya, telefon patut dilarang semasa minggu peperiksaan.","In my opinion, phones should be banned during exam week."],["Rizal","Saya tak setuju. Kenapa awak fikir begitu?","I disagree. Why do you think that?"],["Sara","Sebab telefon mengganggu tumpuan. Contohnya, saya selalu semak mesej.","Because phones break concentration. For example, I keep checking messages."],["Rizal","Betul juga, tetapi ada aplikasi yang membantu kita belajar. Bagaimana awak tahu telefon yang menjadi masalah?","That's true, but some apps help us study. How do you know the phone is the problem?"],["Sara","Soalan yang bagus. Kesimpulannya, mungkin had masa lebih baik daripada larangan.","Good question. In conclusion, maybe a time limit is better than a ban."]],
- ch:{Danial:"At dinner, say “Saya rasa... sebab...” about three different things.",Lina:"Have a friendly debate with a sibling in Malay: basketball against another sport.",Rizal:"Debate one topic in Malay for two minutes, using “Pada pendapat saya” and “Contohnya”.",Sara:"Lead a three-minute family debate in Malay and sum it up with “Kesimpulannya”."}}},
+ d1:[["Johan","Saya rasa Lego lebih seronok daripada bola keranjang.","I think Lego is more fun than basketball."],["Hana","Saya tak setuju!","I disagree!"],["Johan","Kenapa awak fikir begitu?","Why do you think that?"],["Hana","Sebab bola keranjang main dengan kawan-kawan.","Because you play basketball with friends."],["Johan","Betul juga, tetapi Lego pun boleh main dengan kawan!","That's true, but you can play Lego with friends too!"]],
+ d2:[["Sophie","Pada pendapat saya, telefon patut dilarang semasa minggu peperiksaan.","In my opinion, phones should be banned during exam week."],["Adam","Saya tak setuju. Kenapa awak fikir begitu?","I disagree. Why do you think that?"],["Sophie","Sebab telefon mengganggu tumpuan. Contohnya, saya selalu semak mesej.","Because phones break concentration. For example, I keep checking messages."],["Adam","Betul juga, tetapi ada aplikasi yang membantu kita belajar. Bagaimana awak tahu telefon yang menjadi masalah?","That's true, but some apps help us study. How do you know the phone is the problem?"],["Sophie","Soalan yang bagus. Kesimpulannya, mungkin had masa lebih baik daripada larangan.","Good question. In conclusion, maybe a time limit is better than a ban."]],
+ ch:{Johan:"At dinner, say “Saya rasa... sebab...” about three different things.",Hana:"Have a friendly debate with a sibling in Malay: basketball against another sport.",Adam:"Debate one topic in Malay for two minutes, using “Pada pendapat saya” and “Contohnya”.",Sophie:"Lead a three-minute family debate in Malay and sum it up with “Kesimpulannya”."}}},
 
 {s:"2027-02-22", ev:"Final challenge week", ms:"final", cards:[],
  m:{t:"Cabaran akhir", e:"The final conversation challenge", goal:"I can keep a conversation going, even when I don't know a word.",
@@ -215,6 +215,6 @@ weeks: [
  ],
  d1:[["A","Apa khabar? Bagaimana minggu awak?","How are you? How was your week?"],["B","Baik! Saya... tunggu sekejap, saya fikir dulu.","Good! I... wait a moment, let me think."],["A","Tak apa.","That's okay."],["B","Macam mana nak cakap “goal” dalam bahasa Melayu?","How do you say “goal” in Malay?"],["A","Gol! Sama saja.","Gol! It's nearly the same."],["B","Oh! Pasukan saya menjaringkan tiga gol!","Oh! My team scored three goals!"]],
  d2:[["A","Awak rasa program bahasa Melayu ini berjaya?","Do you think this Malay programme worked?"],["B","Pada pendapat saya, ya. Saya lebih yakin sekarang.","In my opinion, yes. I'm more confident now."],["A","Bagaimana awak tahu?","How do you know?"],["B","Contohnya, saya boleh bercakap tiga minit tanpa bahasa Inggeris. Maksud saya, hampir tanpa!","For example, I can talk for three minutes without English. Well, almost without!"],["A","Apa langkah seterusnya?","What's the next step?"],["B","Kesimpulannya, kita teruskan makan malam bahasa Melayu.","In conclusion, we keep doing Malay dinners."]],
- ch:{Danial:"Final challenge: a two-minute chat in Malay about your name, family, Lego, food and feelings.",Lina:"Final challenge: a three-minute chat in Malay, including two questions you ask back.",Rizal:"Final challenge: a four-minute unscripted chat in Malay, including one opinion with a reason.",Sara:"Final challenge: a five-minute unscripted chat in Malay, including a short debate."}}}
+ ch:{Johan:"Final challenge: a two-minute chat in Malay about your name, family, Lego, food and feelings.",Hana:"Final challenge: a three-minute chat in Malay, including two questions you ask back.",Adam:"Final challenge: a four-minute unscripted chat in Malay, including one opinion with a reason.",Sophie:"Final challenge: a five-minute unscripted chat in Malay, including a short debate."}}}
 ]
 };

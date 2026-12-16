@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15161b);--ink:light-dark(#17171c,#f3f2ee);--soft:light-dark(#5b5a63,#b4b3bb);--card:light-dark(#ffffff,#21232b);--line:light-dark(#e7e3d8,#30323c);--tint:light-dark(#fff3c4,#3a3320);--lego:#ffcc29;--ball:#ff8a3d;--run:#38a85a;--exam:#3d6cf0;--Sara:#8a55f2;--Rizal:#14a37f;--Lina:#f2701c;--Danial:#e3262f;--ms:#d7263d}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15161b);--ink:light-dark(#17171c,#f3f2ee);--soft:light-dark(#5b5a63,#b4b3bb);--card:light-dark(#ffffff,#21232b);--line:light-dark(#e7e3d8,#30323c);--tint:light-dark(#fff3c4,#3a3320);--lego:#ffcc29;--ball:#ff8a3d;--run:#38a85a;--exam:#3d6cf0;--Sophie:#8a55f2;--Adam:#14a37f;--Hana:#f2701c;--Johan:#e3262f;--ms:#d7263d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -37,7 +37,7 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(
 </style>
 <header class="wrap">
   <h1>Ulang Kaji hub</h1>
-  <p>Sara, Rizal, Lina and Danial. Malay conversation and thinking tools, week by week to the end of February.</p>
+  <p>Sophie, Adam, Hana and Johan. Malay conversation and thinking tools, week by week to the end of February.</p>
   <nav aria-label="Sections">
     <a href="#week" id="n-week">This week</a>
     <a href="#roadmap" id="n-roadmap">Roadmap</a>
@@ -315,7 +315,7 @@ footer{color:var(--soft);font-size:14px;padding:0 0 40px}
     <div class="prog" id="prog"></div>
   </div>
 </div>
-<div class="prac" aria-label="Video"><h3>Video: the 80/20 rule</h3><p class="score" style="margin:4px 0 10px">A 30-second explainer for Lina's card.</p><video src="alat-8020.mp4" controls playsinline preload="metadata" style="width:100%;max-width:360px;border-radius:16px;display:block"></video></div>
+<div class="prac" aria-label="Video"><h3>Video: the 80/20 rule</h3><p class="score" style="margin:4px 0 10px">A 30-second explainer for Hana's card.</p><video src="alat-8020.mp4" controls playsinline preload="metadata" style="width:100%;max-width:360px;border-radius:16px;display:block"></video></div>
 <div class="prac" aria-label="Practise saying it">
   <h3>Say it from memory</h3>
   <div class="who" id="who" role="group" aria-label="Who is practising"></div>
@@ -334,96 +334,96 @@ footer{color:var(--soft);font-size:14px;padding:0 0 40px}
 <script src="hub-data.js"></script>
 <script>
 {
-const K=["Sara","Rizal","Lina","Danial"];
+const K=["Sophie","Adam","Hana","Johan"];
 const C=[
-{id:"goodhart",n:"Goodhart’s law",g:"Laws",o:"Sara",th:"exam",say:"When a score becomes the goal, people game the score.",b:[
-["big","Sara wants a higher predicted grade.","6 → 8"],
+{id:"goodhart",n:"Goodhart’s law",g:"Laws",o:"Sophie",th:"exam",say:"When a score becomes the goal, people game the score.",b:[
+["big","Sophie wants a higher predicted grade.","6 → 8"],
 ["icons","So she drills only the past-paper questions that keep coming up.",{n:6,fx:"grow"}],
 ["flow","The number goes up. What she really understands goes down.",["Score ↑","Understanding ↓"]],
 ["vs","A score is only useful while nobody is gaming it.",["Learn the topic","Learn the test"]]]},
-{id:"cobra",n:"Cobra effect",g:"Laws",o:"Danial",th:"lego",say:"A reward can make the problem bigger.",b:[
-["icons","Danial’s floor is covered in Lego.",{n:8,fx:"scatter"}],
+{id:"cobra",n:"Cobra effect",g:"Laws",o:"Johan",th:"lego",say:"A reward can make the problem bigger.",b:[
+["icons","Johan’s floor is covered in Lego.",{n:8,fx:"scatter"}],
 ["say","",["Mum","I’ll pay you for every brick you tidy!"]],
-["flow","Danial has a clever idea…",["Tip the box out","Tidy it","Get paid again"]],
+["flow","Johan has a clever idea…",["Tip the box out","Tidy it","Get paid again"]],
 ["big","The reward made the mess bigger.","More mess!"],
-["say","It’s named after an old story: a reward for dead cobras made people breed more cobras.",["Danial","Oops."]]]},
-{id:"pareto",n:"80/20 rule",g:"Laws",o:"Lina",th:"ball",say:"A small part of the work gets most of the results.",b:[
-["icons","Lina’s team takes lots of different shots.",{n:10}],
+["say","It’s named after an old story: a reward for dead cobras made people breed more cobras.",["Johan","Oops."]]]},
+{id:"pareto",n:"80/20 rule",g:"Laws",o:"Hana",th:"ball",say:"A small part of the work gets most of the results.",b:[
+["icons","Hana’s team takes lots of different shots.",{n:10}],
 ["bars","Most points come from a few kinds of shot.",[["Layups and free throws",80],["Everything else",20]]],
-["say","",["Lina","So which shots should I practise most?"]],
+["say","",["Hana","So which shots should I practise most?"]],
 ["big","Practise the few shots that score most.","80 / 20"]]},
-{id:"parkinson",n:"Parkinson’s law",g:"Laws",o:"Sara",th:"exam",say:"Work stretches to fill the time you give it.",b:[
-["big","Sara gives one revision topic the whole of Saturday.","Saturday"],
+{id:"parkinson",n:"Parkinson’s law",g:"Laws",o:"Sophie",th:"exam",say:"Work stretches to fill the time you give it.",b:[
+["big","Sophie gives one revision topic the whole of Saturday.","Saturday"],
 ["bars","It takes… the whole of Saturday.",[["Time given",100],["Time it needed",30]]],
 ["big","Next week she gives the same kind of topic 45 minutes.","45 min"],
 ["flow","",["Same topic","Done in 45","Afternoon free"]]]},
-{id:"adhom",n:"Attacking the person",g:"Fallacies",o:"Lina",th:"ball",say:"Answer the point, not the person.",b:[
-["say","",["Lina","We should switch to zone defence."]],
+{id:"adhom",n:"Attacking the person",g:"Fallacies",o:"Hana",th:"ball",say:"Answer the point, not the person.",b:[
+["say","",["Hana","We should switch to zone defence."]],
 ["say","",["Teammate","You’re the shortest! What would you know?"]],
-["vs","Her height has nothing to do with whether the idea works.",["Is the idea good?","How tall is Lina?"]],
+["vs","Her height has nothing to do with whether the idea works.",["Is the idea good?","How tall is Hana?"]],
 ["big","","Point, not person"]]},
-{id:"bandwagon",n:"Bandwagon",g:"Fallacies",o:"Rizal",th:"run",say:"Popular doesn’t mean right.",b:[
+{id:"bandwagon",n:"Bandwagon",g:"Fallacies",o:"Adam",th:"run",say:"Popular doesn’t mean right.",b:[
 ["icons","At the start line, everyone has carbon-plate shoes.",{n:8}],
-["say","",["Rizal","Everyone has them, so they must be the best."]],
+["say","",["Adam","Everyone has them, so they must be the best."]],
 ["flow","Popular tells you what’s common, not what works for you.",["Lots of people do it","≠","It’s right for you"]],
 ["vs","",["Test what fits you","Copy the crowd"]]]},
-{id:"falsecause",n:"False cause",g:"Fallacies",o:"Rizal",th:"run",say:"Happening after isn’t the same as happening because.",b:[
-["big","Rizal runs his best time ever.","PB!"],
-["say","",["Rizal","I wore my lucky socks. They work!"]],
+{id:"falsecause",n:"False cause",g:"Fallacies",o:"Adam",th:"run",say:"Happening after isn’t the same as happening because.",b:[
+["big","Adam runs his best time ever.","PB!"],
+["say","",["Adam","I wore my lucky socks. They work!"]],
 ["flow","But what else changed? Training, sleep, the weather…",["Socks on","Fast race"]],
 ["big","One thing coming after another doesn’t prove it caused it.","After ≠ because"]]},
-{id:"strawman",n:"Straw man",g:"Fallacies",o:"Sara",th:"exam",say:"Argue with what they said, not a sillier version.",b:[
+{id:"strawman",n:"Straw man",g:"Fallacies",o:"Sophie",th:"exam",say:"Argue with what they said, not a sillier version.",b:[
 ["say","",["Mum","No phones after 9pm during exams."]],
-["say","",["Sara","So you want me to have no life!"]],
-["vs","A straw man is a made-up, sillier version that’s easy to knock down.",["What Mum said: no phones after 9","What Sara argued with: no life at all"]],
+["say","",["Sophie","So you want me to have no life!"]],
+["vs","A straw man is a made-up, sillier version that’s easy to knock down.",["What Mum said: no phones after 9","What Sophie argued with: no life at all"]],
 ["big","","Argue with the real thing"]]},
-{id:"sunkcost",n:"Sunk cost",g:"Fallacies",o:"Danial",th:"lego",say:"Time you’ve spent is gone. Choose what’s best now.",b:[
-["icons","Danial spends two hours on a tall Lego tower.",{n:6,fx:"grow"}],
+{id:"sunkcost",n:"Sunk cost",g:"Fallacies",o:"Johan",th:"lego",say:"Time you’ve spent is gone. Choose what’s best now.",b:[
+["icons","Johan spends two hours on a tall Lego tower.",{n:6,fx:"grow"}],
 ["icons","It keeps wobbling and falling over.",{n:6,fx:"wobble"}],
-["say","",["Danial","But I spent two hours on it!"]],
+["say","",["Johan","But I spent two hours on it!"]],
 ["vs","The two hours are gone either way. What’s best now?",["Start again (quicker)","Keep fixing the wobbly one"]]]},
-{id:"gambler",n:"Gambler’s fallacy",g:"Fallacies",o:"Lina",th:"ball",say:"Each shot doesn’t remember the last one.",b:[
-["icons","Lina misses five free throws in a row.",{n:5,fx:"cross"}],
-["say","",["Lina","The next one HAS to go in!"]],
+{id:"gambler",n:"Gambler’s fallacy",g:"Fallacies",o:"Hana",th:"ball",say:"Each shot doesn’t remember the last one.",b:[
+["icons","Hana misses five free throws in a row.",{n:5,fx:"cross"}],
+["say","",["Hana","The next one HAS to go in!"]],
 ["big","The ball doesn’t know what happened before.","Still 1 shot"],
 ["flow","Change the technique, not the ‘luck’.",["Same technique","Same chance"]]]},
-{id:"stoic",n:"What you control",g:"Philosophy",o:"Rizal",th:"run",say:"Spend your energy on what’s yours to change.",b:[
+{id:"stoic",n:"What you control",g:"Philosophy",o:"Adam",th:"run",say:"Spend your energy on what’s yours to change.",b:[
 ["big","It’s muddy, it’s hot, and the fastest kids turned up.","Race day"],
-["cols","Rizal sorts it into two piles.",[["Can’t control",["Mud","Heat","Who turns up"]],["Can control",["Pacing","Effort","Breathing"]]]],
+["cols","Adam sorts it into two piles.",[["Can’t control",["Mud","Heat","Who turns up"]],["Can control",["Pacing","Effort","Breathing"]]]],
 ["say","The Stoic philosopher Epictetus said this nearly 2,000 years ago.",["Epictetus","Some things are up to us, and some are not."]],
-["hill","So Rizal puts his energy into pacing the first hill."]]},
-{id:"theseus",n:"Ship of Theseus",g:"Philosophy",o:"Danial",th:"lego",say:"If every part changes, is it still the same thing?",b:[
-["icons","Danial builds a spaceship from six bricks.",{n:6}],
+["hill","So Adam puts his energy into pacing the first hill."]]},
+{id:"theseus",n:"Ship of Theseus",g:"Philosophy",o:"Johan",th:"lego",say:"If every part changes, is it still the same thing?",b:[
+["icons","Johan builds a spaceship from six bricks.",{n:6}],
 ["icons","Every day he swaps one old brick for a new one.",{n:6,fx:"swap"}],
-["big","After six days every brick is new. Is it still Danial’s spaceship?","?"],
-["say","It’s an ancient Greek puzzle about a ship whose planks were all replaced.",["Danial","Is it still my ship?"]]]},
-{id:"rawls",n:"Fair teams",g:"Philosophy",o:"Lina",th:"ball",say:"Make rules you’d accept from either side.",b:[
-["say","",["Teacher","Lina, you pick the PE teams."]],
+["big","After six days every brick is new. Is it still Johan’s spaceship?","?"],
+["say","It’s an ancient Greek puzzle about a ship whose planks were all replaced.",["Johan","Is it still my ship?"]]]},
+{id:"rawls",n:"Fair teams",g:"Philosophy",o:"Hana",th:"ball",say:"Make rules you’d accept from either side.",b:[
+["say","",["Teacher","Hana, you pick the PE teams."]],
 ["big","First, imagine you don’t know which team you’ll be on.","Which team?"],
 ["vs","If you could end up on either side, you make them fair.",["Mix strong and new players","All the best on one side"]],
-["say","The philosopher John Rawls called this the veil of ignorance.",["Lina","I’d be happy on either team."]]]},
-{id:"socrates",n:"How do you know?",g:"Philosophy",o:"Sara",th:"exam",say:"Ask for the reason before you accept the claim.",b:[
+["say","The philosopher John Rawls called this the veil of ignorance.",["Hana","I’d be happy on either team."]]]},
+{id:"socrates",n:"How do you know?",g:"Philosophy",o:"Sophie",th:"exam",say:"Ask for the reason before you accept the claim.",b:[
 ["say","An exam source makes a big claim.",["Source","The battle was a great victory."]],
-["flow","Sara asks three questions.",["Who wrote it?","Why?","How would they know?"]],
+["flow","Sophie asks three questions.",["Who wrote it?","Why?","How would they know?"]],
 ["big","Socrates asked this of everyone in Athens.","How do you know?"],
 ["vs","",["Ask for the reason","Just accept it"]]]},
-{id:"spotlight",n:"Spotlight effect",g:"Mindset",o:"Lina",th:"ball",say:"People notice your mistakes much less than you think.",b:[
-["big","Lina’s shot misses everything.","Airball!"],
+{id:"spotlight",n:"Spotlight effect",g:"Mindset",o:"Hana",th:"ball",say:"People notice your mistakes much less than you think.",b:[
+["big","Hana’s shot misses everything.","Airball!"],
 ["spot","She feels like the whole gym is staring at her.",0],
 ["spot","Really, most players are thinking about their own game.",1],
-["say","In a famous study, about half as many people noticed as the students had guessed.",["Lina","So nobody’s really watching me."]]]},
-{id:"notyet",n:"Not yet",g:"Mindset",o:"Danial",th:"lego",say:"Not yet means I’m still learning.",b:[
-["big","Danial tries the big Lego set.","Too hard!"],
-["say","",["Danial","I can’t build this."]],
-["say","Add one small word.",["Danial","I can’t build this… yet."]],
+["say","In a famous study, about half as many people noticed as the students had guessed.",["Hana","So nobody’s really watching me."]]]},
+{id:"notyet",n:"Not yet",g:"Mindset",o:"Johan",th:"lego",say:"Not yet means I’m still learning.",b:[
+["big","Johan tries the big Lego set.","Too hard!"],
+["say","",["Johan","I can’t build this."]],
+["say","Add one small word.",["Johan","I can’t build this… yet."]],
 ["icons","Step by step, page by page.",{n:7,fx:"grow"}]]},
-{id:"hardbit",n:"Practise the hard bit",g:"Mindset",o:"Rizal",th:"run",say:"Practise what you’re bad at, not what you’re good at.",b:[
+{id:"hardbit",n:"Practise the hard bit",g:"Mindset",o:"Adam",th:"run",say:"Practise what you’re bad at, not what you’re good at.",b:[
 ["vs","Easy runs feel good. Hills feel hard.",["Hill repeats","Easy flat runs"]],
 ["hill","Cross-country races are won and lost on the hills."],
 ["flow","",["Find the weak bit","Practise it","It stops being weak"]],
-["big","So Rizal does hill repeats.","Hills"]]},
-{id:"thenwhat",n:"Then what?",g:"Mindset",o:"Sara",th:"exam",say:"Think one step past the first result.",b:[
-["say","",["Sara","I’ll skip revision and watch one more episode."]],
+["big","So Adam does hill repeats.","Hills"]]},
+{id:"thenwhat",n:"Then what?",g:"Mindset",o:"Sophie",th:"exam",say:"Think one step past the first result.",b:[
+["say","",["Sophie","I’ll skip revision and watch one more episode."]],
 ["flow","Step one looks fine…",["Watch the show","Then what?","Weak mock grade"]],
 ["flow","…step two doesn’t.",["Weak mock","Then what?","Panic week before the exam"]],
 ["big","Most choices look fine at step one.","One step further"]]}
@@ -472,7 +472,7 @@ $("wk-now").onclick=()=>{WK=NOW;renderWeek()};
 
 /* ROADMAP */
 function renderRoad(){
-  const tg={Danial:"2 min",Lina:"3 min",Rizal:"4 min",Sara:"5 min"};
+  const tg={Johan:"2 min",Hana:"3 min",Adam:"4 min",Sophie:"5 min"};
   $("rm-targets").innerHTML=H.kids.map(k=>`<div style="background:var(--${k.n})"><b>${tg[k.n]}</b>${k.n}, ${k.lv}</div>`).join("");
   $("rm-strip").innerHTML=H.weeks.map((w,i)=>`<button class="${i===NOW?"now":""} ${i<3?"hol":""}" data-w="${i}" aria-label="Week ${i+1}, ${range(i)}">${w.ms?"<i></i>":""}<b>${i+1}</b>${short(i)}</button>`).join("");
   $("rm-phases").innerHTML=H.phases.map(p=>`<div class="ph"><h3>${esc(p.n)}</h3><p>${esc(p.note)}</p><div class="rows">${p.w.map(i=>{const w=H.weeks[i];
@@ -482,7 +482,7 @@ function renderRoad(){
 }
 
 /* MALAY */
-let MW=NOW,MK=store("hub-mk")||"Danial",MODE="learn",ROLE=0;
+let MW=NOW,MK=store("hub-mk")||"Johan",MODE="learn",ROLE=0;
 let MD=store("hub-malay")||{};
 const lvl=()=>H.kids.find(k=>k.n===MK).lvl;
 function speak(t){
@@ -608,7 +608,7 @@ function load(i){
 const go=i=>{location.hash="idea-"+C[(i+C.length)%C.length].id};
 $("play").onclick=toggle;$("again").onclick=()=>load(cur);$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
 
-let M=store("tt-mastery")||{},who=store("tt-who2")||"Danial";
+let M=store("tt-mastery")||{},who=store("tt-who2")||"Johan";
 const has=(k,id)=>!!(M[k]&&M[k][id]);
 function renderWho(){
   $("who").innerHTML=K.map(k=>`<button id="who-${k}" aria-pressed="${k===who}" style="${k===who?`background:var(--${k})`:""}">${k}</button>`).join("");
