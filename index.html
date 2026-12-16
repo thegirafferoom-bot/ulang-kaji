@@ -464,7 +464,7 @@ let view="home",cur=null;
 function render(){if(!code)return codeView();if(view==="home")home();else if(view==="kid")kidView()}
 const dotsFor=(k,subj)=>[..."ABC"].map(s=>{const a=subj==="cakap"?latestW(k,s,CW()):latest(k,s,subj);return`<span class="dot ${a?"done":""}"><b>${s} ${a?pct(a)+"%":"—"}</b>${esc(DAYS[subj][s].split(" · ")[1])}</span>`}).join("");
 function home(){
-  app.innerHTML=`<div class="top"><div><h1>Ulang Kaji</h1><p class="sub">Siapa kamu? Who are you? Pilih kad kamu. Peranti ini akan ingat.</p></div></div>
+  app.innerHTML=`<div class="top"><div><h1>Ulang Kaji</h1><p class="sub">Siapa kamu? Who are you? Pilih kad kamu. Peranti ini akan ingat.</p></div></div><div class="row" style="margin:-6px 0 22px"><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#week">Minggu ini · This week</a><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#roadmap">Peta laluan · Roadmap</a><a class="btn" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center" href="hub.html#ideas">Alat berfikir · Thinking tools</a></div>
   <div class="kids">${KIDS.map(k=>{const c=INFO[k];return`<button class="kid" data-k="${k}"><span class="lvl">${esc(c.lvl)}</span><h2>${esc(c.name)}</h2>
   ${subjsOf(k).map(subj=>`<span class="sub"><b>${esc(SUBJ[subj])}</b> · ${esc(subj==="cakap"?CAKAP[CW()].t+" (Minggu "+(CW()+1)+")":C_(k,subj).theme)}</span><span class="dots">${dotsFor(k,subj)}</span>`).join("")}</button>`}).join("")}</div>`;
   app.querySelectorAll(".kid").forEach(b=>b.onclick=()=>{me=b.dataset.k;LS.set("ulangkaji-me",me);cur={kid:me,subj:C_(me,"bm")?"bm":"cakap"};view="kid";render();scrollTo(0,0)});

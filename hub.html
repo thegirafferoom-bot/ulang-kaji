@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulang Kaji · Hub</title>
+<meta name="claude:search" content="A family learning hub for four children with a week-by-week roadmap from December to February. It combines a Malay conversation programme, with phrases to hear and say, role-play dialogues, weekly speaking challenges and confidence ratings, with 18 short animated explainers on laws, fallacies, philosophy and mindset. Bright, playful study-planner and flashcard style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15161b);--ink:light-dark(#17171c,#f3f2ee);--soft:light-dark(#5b5a63,#b4b3bb);--card:light-dark(#ffffff,#21232b);--line:light-dark(#e7e3d8,#30323c);--tint:light-dark(#fff3c4,#3a3320);--lego:#ffcc29;--ball:#ff8a3d;--run:#38a85a;--exam:#3d6cf0;--Sara:#8a55f2;--Rizal:#14a37f;--Lina:#f2701c;--Danial:#e3262f;--ms:#d7263d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:800}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--exam);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+.pri{background:var(--ink);color:var(--bg)}
+.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:24px 0 8px}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:4px 0 0;color:var(--soft);max-width:62ch}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{padding-top:12px;padding-bottom:48px}
+</style>
+<header class="wrap">
+  <h1>Ulang Kaji hub</h1>
+  <p>Sara, Rizal, Lina and Danial. Malay conversation and thinking tools, week by week to the end of February.</p>
+  <nav aria-label="Sections">
+    <a href="#week" id="n-week">This week</a>
+    <a href="#roadmap" id="n-roadmap">Roadmap</a>
+    <a href="./" id="n-malay">Cakap Melayu ↗</a>
+    <a href="#ideas" id="n-ideas">Thinking tools</a>
+  </nav>
+</header>
+
+<style>
+.wk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk-top h2{font-size:clamp(28px,4.4vw,42px);flex:1 1 260px}
+.phase{display:inline-block;background:var(--tint);border-radius:999px;padding:4px 14px;font-weight:800;margin:10px 0 4px}
+.note{color:var(--soft);margin:4px 0 0}
+.flag{margin-top:12px;background:var(--card);border:2px solid var(--ms);border-radius:16px;padding:10px 14px;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:28px}
+.kick{font-weight:800;color:var(--soft);font-size:15px}
+.ml{background:var(--ms);color:#fff;border:0}
+.ml .kick{color:#ffd9de}
+.ml button{background:#fff;color:#17171c;align-self:flex-start}
+.ideas-list{display:grid;gap:8px}
+.ideas-list button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;min-height:52px}
+.ideas-list b{font-family:"Baloo 2",Nunito,sans-serif;font-size:20px}
+.ideas-list span.o{margin-left:auto;font-weight:700;color:var(--soft);font-size:14px}
+.rhythm{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.rhythm h3{font-size:24px;margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.days div{border-radius:16px;background:var(--bg);border:1px solid var(--line);padding:12px}
+.days strong{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:20px}
+.days p{margin:4px 0 0;font-size:15px}
+</style>
+<main>
+<section class="view wrap" id="v-week" aria-label="This week" hidden>
+  <div class="wk-top">
+    <h2 id="wk-h"></h2>
+    <button class="sec" id="wk-prev" aria-label="Previous week">‹</button>
+    <button class="sec" id="wk-now">Today</button>
+    <button class="sec" id="wk-next" aria-label="Next week">›</button>
+  </div>
+  <span class="phase" id="wk-phase"></span>
+  <p class="note" id="wk-note"></p>
+  <div id="wk-flag"></div>
+  <div class="two">
+    <div class="panel ml">
+      <span class="kick">Cakap Melayu</span>
+      <h3 id="wk-mt"></h3>
+      <p id="wk-mg" style="margin:0"></p>
+      <button id="wk-mgo">Open Cakap Melayu</button>
+    </div>
+    <div class="panel">
+      <span class="kick">Thinking tools</span>
+      <h3 id="wk-it"></h3>
+      <div class="ideas-list" id="wk-ideas"></div>
+    </div>
+  </div>
+  <div class="rhythm">
+    <h3>The weekly rhythm</h3>
+    <div class="days">
+      <div><strong>Monday</strong><p>Malay: listen and say this week's phrases, 10 minutes. Ideas: watch the new card.</p></div>
+      <div><strong>Tuesday</strong><p>Malay dinner: the first 10 minutes of dinner in Malay only.</p></div>
+      <div><strong>Wednesday</strong><p>Malay: role-play the dialogue with a sibling, then swap parts.</p></div>
+      <div><strong>Thursday</strong><p>Malay dinner again. Spot this week's idea in real life.</p></div>
+      <div><strong>Friday</strong><p>Malay challenge done and rated. The card's owner teaches it at dinner.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.goal{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:12px}
+.goal h2{font-size:clamp(26px,4vw,38px)}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.targets div{border-radius:16px;padding:12px;color:#fff}
+.targets b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:34px;line-height:1}
+.strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:22px 0 6px}
+.strip button{min-height:56px;padding:0;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;position:relative}
+.strip button b{font-family:"Baloo 2",Nunito,sans-serif;font-size:18px;line-height:1}
+.strip button.now{background:var(--ink);color:var(--bg)}
+.strip button.hol{background:var(--tint)}
+.strip button.now.hol{background:var(--ink)}
+.strip i{position:absolute;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ms);border:2px solid var(--bg)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.ph{margin-top:28px}
+.ph h3{font-size:26px}
+.ph p{margin:2px 0 10px;color:var(--soft)}
+.rows{display:grid;gap:8px}
+.rw{display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:400;min-height:64px}
+.rw.now{outline:3px solid var(--ink)}
+.rw .d{font-weight:800}
+.rw .t b{font-family:"Baloo 2",Nunito,sans-serif;font-size:20px;color:var(--ms);display:block;line-height:1.1}
+.rw .t span{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border-radius:999px;padding:2px 10px;color:#fff;font-size:13px;font-weight:800}
+.rw .e{font-size:14px;color:var(--soft);font-weight:700}
+@media(max-width:720px){.rw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view wrap" id="v-roadmap" aria-label="Roadmap" hidden>
+  <div class="goal">
+    <h2>By 28 February, all four hold an unscripted conversation in Malay and can explain all 18 ideas.</h2>
+    <div class="targets" id="rm-targets"></div>
+    <p class="note" style="margin:0">Each conversation goal is the length of the final-week challenge, with as little English as possible. Confidence is rated 1 to 5 in weeks 1, 6 and 11 to show the change.</p>
+  </div>
+  <div class="strip" id="rm-strip" aria-label="Weeks"></div>
+  <div class="legend"><span><span class="dot" style="background:var(--ms)"></span>Confidence check</span><span><span class="dot" style="background:var(--tint);border:1px solid var(--line)"></span>School holidays</span><span>Idea cards coloured by owner</span></div>
+  <div id="rm-phases"></div>
+</section>
+
+<style>
+.mtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mtop select{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:800;font-size:16px}
+.kids{display:flex;gap:8px;flex-wrap:wrap}
+.kids button{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.kids button[aria-pressed=true]{color:#fff;border-color:transparent}
+.mhead{margin:18px 0 6px}
+.mhead h2{font-size:clamp(30px,5vw,46px);color:var(--ms)}
+.mhead p{margin:2px 0 0;font-weight:700}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px}
+.blk h3{font-size:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.blk h3 small{font-family:Nunito;font-size:15px;color:var(--soft);font-weight:700}
+.mode{margin-left:auto;display:flex;gap:6px}
+.mode button{min-height:38px;padding:0 14px;font-size:15px;background:transparent;border:2px solid var(--line);color:var(--ink)}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ph-list{display:grid;gap:8px;margin-top:12px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--bg)}
+.pr .en{color:var(--soft);font-size:15px;font-weight:700}
+.pr .my{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pr .hid{color:var(--soft);font-style:italic;font-family:Nunito;font-size:16px;font-weight:700}
+.pr .bt{display:flex;gap:6px}
+.pr button{min-height:40px;padding:0 12px;font-size:14px}
+.lis{background:var(--ms);color:#fff}
+.voice{font-size:14px;color:var(--soft);margin:10px 0 0}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.roles button{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.roles button[aria-pressed=true]{background:var(--ms);color:#fff;border-color:var(--ms)}
+.dlg{display:grid;gap:10px}
+.ln{max-width:85%;border-radius:20px;padding:10px 14px;background:var(--bg);border:1px solid var(--line)}
+.ln.me{justify-self:end;background:var(--tint);border-color:transparent}
+.ln small{display:block;font-weight:800;color:var(--soft);font-size:13px}
+.ln .my{font-weight:800;font-size:18px}
+.ln .en{font-size:14px;color:var(--soft)}
+.ln button{min-height:36px;font-size:14px;padding:0 12px;margin-top:6px}
+.chal{font-size:clamp(20px,2.6vw,24px);font-weight:800;margin:8px 0 12px}
+.rate{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rate button{width:48px;padding:0;background:transparent;border:2px solid var(--line);color:var(--ink)}
+.rate button[aria-pressed=true]{background:var(--ms);border-color:var(--ms);color:#fff}
+.done{display:flex;align-items:center;gap:10px;font-weight:800;margin:6px 0 12px;min-height:44px}
+.done input{width:26px;height:26px;accent-color:var(--ms)}
+.trend{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:12px}
+.trend div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;font-weight:800;color:var(--soft)}
+.trend span{width:100%;border-radius:8px 8px 4px 4px;background:var(--ms)}
+.trend span.e{background:var(--line);height:6px}
+</style>
+<section class="view wrap" id="v-malay" aria-label="Cakap Melayu" hidden>
+  <div class="mtop">
+    <div class="kids" id="m-kids" role="group" aria-label="Who is practising"></div>
+    <select id="m-week" aria-label="Week"></select>
+  </div>
+  <div class="mhead">
+    <h2 id="m-t"></h2>
+    <p id="m-e"></p>
+    <p class="note" id="m-g"></p>
+  </div>
+  <div class="blk">
+    <h3>Phrases <small id="m-pc"></small>
+      <span class="mode" role="group" aria-label="Mode"><button id="md-learn" aria-pressed="true">Learn</button><button id="md-test" aria-pressed="false">Test me</button></span>
+    </h3>
+    <div class="ph-list" id="m-ph"></div>
+    <p class="voice">"Listen" uses your device's own voice. If it sounds English, add a Malay text-to-speech voice in the device's settings.</p>
+  </div>
+  <div class="blk">
+    <h3>Role-play <small>Say your lines out loud, then check them</small></h3>
+    <div class="roles" id="m-roles" role="group" aria-label="Your part"></div>
+    <div class="dlg" id="m-dlg"></div>
+  </div>
+  <div class="blk">
+    <h3>This week's challenge</h3>
+    <p class="chal" id="m-ch"></p>
+    <label class="done"><input type="checkbox" id="m-done"> Done this week</label>
+    <div class="rate" role="group" aria-label="Confidence"><strong style="margin-right:6px">How confident did you feel?</strong><span id="m-rate"></span></div>
+    <p class="note" style="font-size:15px">1 means I froze, 5 means I kept talking easily.</p>
+  </div>
+  <div class="blk">
+    <h3 id="m-trh">Confidence, week by week</h3>
+    <div class="trend" id="m-trend"></div>
+    <p class="note" id="m-sum" style="font-size:15px"></p>
+  </div>
+</section>
+
+<style>
+.player{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.ptop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
+.ptop h2{font-size:clamp(24px,3.4vw,34px);flex:1 1 220px}
+.own{color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.grp{color:var(--soft);font-weight:700;font-size:14px}
+.stage{position:relative;width:100%;height:clamp(340px,56vw,580px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 20px 86px;overflow:hidden;color:#17171c}
+.stage.lego{background:var(--lego)}.stage.ball{background:var(--ball)}.stage.run{background:var(--run)}.stage.exam{background:var(--exam)}
+.stage.paused *{animation-play-state:paused!important}
+.vis{width:100%;max-width:760px;display:flex;justify-content:center;align-items:center;flex:1}
+.vis svg{width:100%;max-height:100%;overflow:visible}
+.cap{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:16px;padding:10px 16px;font-weight:800;font-size:clamp(16px,2.2vw,21px);text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.15);animation:fade .4s .1s both}
+.cap:empty{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+@keyframes bar{from{width:0}}
+.a{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0) * .4s + .2s)}
+svg .a{transform-box:fill-box;transform-origin:center}
+.big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(48px,10vw,110px);line-height:1;background:#fff;border-radius:28px;padding:16px 36px;box-shadow:0 8px 0 rgba(0,0,0,.18);text-align:center}
+.say{display:flex;gap:14px;align-items:flex-end;max-width:640px}
+.face{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:15px;flex:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bub{background:#fff;border-radius:24px 24px 24px 6px;padding:16px 22px;font-size:clamp(19px,2.8vw,28px);font-weight:800;line-height:1.25;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.chip{background:#fff;border-radius:16px;padding:12px 18px;font-weight:800;font-size:clamp(16px,2.3vw,22px);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.arr{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:34px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%;max-width:680px}
+.vs>div{background:#fff;border-radius:20px;padding:16px;font-weight:800;font-size:clamp(16px,2.3vw,22px);text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.vs b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:44px;line-height:1}
+.vs .no{opacity:.55;text-decoration:line-through 3px}
+.ok b{color:#14a37f}.no b{color:#e3262f}
+.vs ul{list-style:none;margin:8px 0 0;padding:0;font-weight:700}
+.bars{width:100%;max-width:620px;display:grid;gap:14px}
+.bars div{background:rgba(255,255,255,.45);border-radius:14px;overflow:hidden}
+.bars span{display:block;background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;white-space:nowrap;animation:bar 1.4s .3s both cubic-bezier(.2,.8,.3,1)}
+.line{background:#fff;border-radius:28px;padding:22px 28px;max-width:680px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.line q{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:clamp(26px,4.4vw,44px);line-height:1.1;quotes:"“" "”"}
+.line small{display:block;margin-top:10px;font-size:15px;font-weight:800;color:#5b5a63}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px}
+.prog{display:flex;gap:4px;flex:1 1 200px}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i.d::after,.prog i.c::after{content:"";display:block;height:100%;background:var(--ink)}
+.prog i.c::after{animation:bar var(--ms) linear both}
+.prog.paused i::after{animation-play-state:paused!important}
+.prac{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
+.prac h3{font-size:26px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.who button{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.who button[aria-pressed=true]{color:#fff;border-color:transparent}
+.pbox{border-radius:18px;background:var(--bg);border:1px dashed var(--line);padding:16px;display:grid;gap:12px}
+.pbox p{margin:0}
+.hint{color:var(--soft);font-weight:700}
+.reveal{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:26px;line-height:1.15}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.got{background:#14a37f;color:#fff}.not{background:#ffcc29;color:#17171c}
+.score{color:var(--soft);font-weight:700}
+.lib{padding:34px 0 10px}
+.lib h2{font-size:clamp(30px,4vw,40px)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.filt button{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lib h3{font-size:24px;margin:24px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cd{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:96px;display:flex;flex-direction:column;gap:6px;font-weight:400}
+.cd:hover{border-color:var(--ink)}
+.cd.on{outline:3px solid var(--ink)}
+.cd strong{font-family:"Baloo 2",Nunito,sans-serif;font-size:22px;line-height:1.05}
+.cd .m{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:800}
+.tick{margin-left:auto;color:#14a37f}
+footer{color:var(--soft);font-size:14px;padding:0 0 40px}
+</style>
+<section class="view wrap" id="v-ideas" aria-label="Thinking tools" hidden>
+<div class="player" aria-label="Explainer player">
+  <div class="ptop">
+    <h2 id="ttl"></h2>
+    <span class="grp" id="grp"></span>
+    <span class="own" id="own"></span>
+  </div>
+  <div class="stage" id="stage" aria-live="polite"><div class="vis" id="vis"></div><div class="cap" id="cap"></div></div>
+  <div class="ctl">
+    <button class="sec" id="prev" aria-label="Previous idea">‹ Prev</button>
+    <button class="pri" id="play">Pause</button>
+    <button class="sec" id="again">Replay</button>
+    <button class="sec" id="next" aria-label="Next idea">Next ›</button>
+    <div class="prog" id="prog"></div>
+  </div>
+</div>
+<div class="prac" aria-label="Video"><h3>Video: the 80/20 rule</h3><p class="score" style="margin:4px 0 10px">A 30-second explainer for Lina's card.</p><video src="alat-8020.mp4" controls playsinline preload="metadata" style="width:100%;max-width:360px;border-radius:16px;display:block"></video></div>
+<div class="prac" aria-label="Practise saying it">
+  <h3>Say it from memory</h3>
+  <div class="who" id="who" role="group" aria-label="Who is practising"></div>
+  <div class="pbox" id="pbox"></div>
+  <p class="score" id="score"></p>
+</div>
+<div class="lib" aria-label="All ideas">
+  <h2>All 18 ideas</h2>
+  <div class="filt" id="filt" role="group" aria-label="Show ideas for"></div>
+  <div id="lib"></div>
+</div>
+</section>
+</main>
+<footer class="wrap">Progress, ratings and practice marks are saved on this device only.</footer>
+
+<script src="hub-data.js"></script>
+<script>
+{
+const K=["Sara","Rizal","Lina","Danial"];
+const C=[
+{id:"goodhart",n:"Goodhart’s law",g:"Laws",o:"Sara",th:"exam",say:"When a score becomes the goal, people game the score.",b:[
+["big","Sara wants a higher predicted grade.","6 → 8"],
+["icons","So she drills only the past-paper questions that keep coming up.",{n:6,fx:"grow"}],
+["flow","The number goes up. What she really understands goes down.",["Score ↑","Understanding ↓"]],
+["vs","A score is only useful while nobody is gaming it.",["Learn the topic","Learn the test"]]]},
+{id:"cobra",n:"Cobra effect",g:"Laws",o:"Danial",th:"lego",say:"A reward can make the problem bigger.",b:[
+["icons","Danial’s floor is covered in Lego.",{n:8,fx:"scatter"}],
+["say","",["Mum","I’ll pay you for every brick you tidy!"]],
+["flow","Danial has a clever idea…",["Tip the box out","Tidy it","Get paid again"]],
+["big","The reward made the mess bigger.","More mess!"],
+["say","It’s named after an old story: a reward for dead cobras made people breed more cobras.",["Danial","Oops."]]]},
+{id:"pareto",n:"80/20 rule",g:"Laws",o:"Lina",th:"ball",say:"A small part of the work gets most of the results.",b:[
+["icons","Lina’s team takes lots of different shots.",{n:10}],
+["bars","Most points come from a few kinds of shot.",[["Layups and free throws",80],["Everything else",20]]],
+["say","",["Lina","So which shots should I practise most?"]],
+["big","Practise the few shots that score most.","80 / 20"]]},
+{id:"parkinson",n:"Parkinson’s law",g:"Laws",o:"Sara",th:"exam",say:"Work stretches to fill the time you give it.",b:[
+["big","Sara gives one revision topic the whole of Saturday.","Saturday"],
+["bars","It takes… the whole of Saturday.",[["Time given",100],["Time it needed",30]]],
+["big","Next week she gives the same kind of topic 45 minutes.","45 min"],
+["flow","",["Same topic","Done in 45","Afternoon free"]]]},
+{id:"adhom",n:"Attacking the person",g:"Fallacies",o:"Lina",th:"ball",say:"Answer the point, not the person.",b:[
+["say","",["Lina","We should switch to zone defence."]],
+["say","",["Teammate","You’re the shortest! What would you know?"]],
+["vs","Her height has nothing to do with whether the idea works.",["Is the idea good?","How tall is Lina?"]],
+["big","","Point, not person"]]},
+{id:"bandwagon",n:"Bandwagon",g:"Fallacies",o:"Rizal",th:"run",say:"Popular doesn’t mean right.",b:[
+["icons","At the start line, everyone has carbon-plate shoes.",{n:8}],
+["say","",["Rizal","Everyone has them, so they must be the best."]],
+["flow","Popular tells you what’s common, not what works for you.",["Lots of people do it","≠","It’s right for you"]],
+["vs","",["Test what fits you","Copy the crowd"]]]},
+{id:"falsecause",n:"False cause",g:"Fallacies",o:"Rizal",th:"run",say:"Happening after isn’t the same as happening because.",b:[
+["big","Rizal runs his best time ever.","PB!"],
+["say","",["Rizal","I wore my lucky socks. They work!"]],
+["flow","But what else changed? Training, sleep, the weather…",["Socks on","Fast race"]],
+["big","One thing coming after another doesn’t prove it caused it.","After ≠ because"]]},
+{id:"strawman",n:"Straw man",g:"Fallacies",o:"Sara",th:"exam",say:"Argue with what they said, not a sillier version.",b:[
+["say","",["Mum","No phones after 9pm during exams."]],
+["say","",["Sara","So you want me to have no life!"]],
+["vs","A straw man is a made-up, sillier version that’s easy to knock down.",["What Mum said: no phones after 9","What Sara argued with: no life at all"]],
+["big","","Argue with the real thing"]]},
+{id:"sunkcost",n:"Sunk cost",g:"Fallacies",o:"Danial",th:"lego",say:"Time you’ve spent is gone. Choose what’s best now.",b:[
+["icons","Danial spends two hours on a tall Lego tower.",{n:6,fx:"grow"}],
+["icons","It keeps wobbling and falling over.",{n:6,fx:"wobble"}],
+["say","",["Danial","But I spent two hours on it!"]],
+["vs","The two hours are gone either way. What’s best now?",["Start again (quicker)","Keep fixing the wobbly one"]]]},
+{id:"gambler",n:"Gambler’s fallacy",g:"Fallacies",o:"Lina",th:"ball",say:"Each shot doesn’t remember the last one.",b:[
+["icons","Lina misses five free throws in a row.",{n:5,fx:"cross"}],
+["say","",["Lina","The next one HAS to go in!"]],
+["big","The ball doesn’t know what happened before.","Still 1 shot"],
+["flow","Change the technique, not the ‘luck’.",["Same technique","Same chance"]]]},
+{id:"stoic",n:"What you control",g:"Philosophy",o:"Rizal",th:"run",say:"Spend your energy on what’s yours to change.",b:[
+["big","It’s muddy, it’s hot, and the fastest kids turned up.","Race day"],
+["cols","Rizal sorts it into two piles.",[["Can’t control",["Mud","Heat","Who turns up"]],["Can control",["Pacing","Effort","Breathing"]]]],
+["say","The Stoic philosopher Epictetus said this nearly 2,000 years ago.",["Epictetus","Some things are up to us, and some are not."]],
+["hill","So Rizal puts his energy into pacing the first hill."]]},
+{id:"theseus",n:"Ship of Theseus",g:"Philosophy",o:"Danial",th:"lego",say:"If every part changes, is it still the same thing?",b:[
+["icons","Danial builds a spaceship from six bricks.",{n:6}],
+["icons","Every day he swaps one old brick for a new one.",{n:6,fx:"swap"}],
+["big","After six days every brick is new. Is it still Danial’s spaceship?","?"],
+["say","It’s an ancient Greek puzzle about a ship whose planks were all replaced.",["Danial","Is it still my ship?"]]]},
+{id:"rawls",n:"Fair teams",g:"Philosophy",o:"Lina",th:"ball",say:"Make rules you’d accept from either side.",b:[
+["say","",["Teacher","Lina, you pick the PE teams."]],
+["big","First, imagine you don’t know which team you’ll be on.","Which team?"],
+["vs","If you could end up on either side, you make them fair.",["Mix strong and new players","All the best on one side"]],
+["say","The philosopher John Rawls called this the veil of ignorance.",["Lina","I’d be happy on either team."]]]},
+{id:"socrates",n:"How do you know?",g:"Philosophy",o:"Sara",th:"exam",say:"Ask for the reason before you accept the claim.",b:[
+["say","An exam source makes a big claim.",["Source","The battle was a great victory."]],
+["flow","Sara asks three questions.",["Who wrote it?","Why?","How would they know?"]],
+["big","Socrates asked this of everyone in Athens.","How do you know?"],
+["vs","",["Ask for the reason","Just accept it"]]]},
+{id:"spotlight",n:"Spotlight effect",g:"Mindset",o:"Lina",th:"ball",say:"People notice your mistakes much less than you think.",b:[
+["big","Lina’s shot misses everything.","Airball!"],
+["spot","She feels like the whole gym is staring at her.",0],
+["spot","Really, most players are thinking about their own game.",1],
+["say","In a famous study, about half as many people noticed as the students had guessed.",["Lina","So nobody’s really watching me."]]]},
+{id:"notyet",n:"Not yet",g:"Mindset",o:"Danial",th:"lego",say:"Not yet means I’m still learning.",b:[
+["big","Danial tries the big Lego set.","Too hard!"],
+["say","",["Danial","I can’t build this."]],
+["say","Add one small word.",["Danial","I can’t build this… yet."]],
+["icons","Step by step, page by page.",{n:7,fx:"grow"}]]},
+{id:"hardbit",n:"Practise the hard bit",g:"Mindset",o:"Rizal",th:"run",say:"Practise what you’re bad at, not what you’re good at.",b:[
+["vs","Easy runs feel good. Hills feel hard.",["Hill repeats","Easy flat runs"]],
+["hill","Cross-country races are won and lost on the hills."],
+["flow","",["Find the weak bit","Practise it","It stops being weak"]],
+["big","So Rizal does hill repeats.","Hills"]]},
+{id:"thenwhat",n:"Then what?",g:"Mindset",o:"Sara",th:"exam",say:"Think one step past the first result.",b:[
+["say","",["Sara","I’ll skip revision and watch one more episode."]],
+["flow","Step one looks fine…",["Watch the show","Then what?","Weak mock grade"]],
+["flow","…step two doesn’t.",["Weak mock","Then what?","Panic week before the exam"]],
+["big","Most choices look fine at step one.","One step further"]]}
+];
+
+const G=["Laws","Fallacies","Philosophy","Mindset"];
+const $=s=>document.getElementById(s);
+const H=window.HUB;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+
+/* dates */
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const range=i=>{const a=pd(H.weeks[i].s),b=new Date(a);b.setDate(a.getDate()+6);return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MO[b.getMonth()]}`:`${a.getDate()} ${MO[a.getMonth()]} – ${b.getDate()} ${MO[b.getMonth()]}`};
+const short=i=>{const a=pd(H.weeks[i].s);return `${a.getDate()} ${MO[a.getMonth()]}`};
+const today=new Date();today.setHours(0,0,0,0);
+const NOW=Math.max(0,Math.min(H.weeks.length-1,Math.floor((today-pd(H.weeks[0].s))/864e5/7)));
+const phaseOf=i=>H.phases.find(p=>p.w.includes(i));
+const card=id=>C.find(c=>c.id===id);
+const MS={baseline:"Confidence check: everyone rates their Malay from 1 to 5 this week. This is the starting point.",midpoint:"Halfway confidence check: rate your Malay again and compare with week 1.",final:"Final challenge: each child holds an unscripted Malay conversation, then gives a final confidence rating."};
+
+/* WEEK VIEW */
+let WK=NOW;
+function renderWeek(){
+  const w=H.weeks[WK],p=phaseOf(WK);
+  $("wk-h").textContent=`Week ${WK+1} of ${H.weeks.length} · ${range(WK)}`;
+  $("wk-phase").textContent=p.n;
+  $("wk-note").textContent=[w.ev,p.note].filter(Boolean).join(". ");
+  $("wk-flag").innerHTML=w.ms?`<p class="flag">${esc(MS[w.ms])}</p>`:"";
+  $("wk-mt").textContent=`${w.m.t}: ${w.m.e}`;
+  $("wk-mg").textContent=w.m.goal;
+  $("wk-mgo").onclick=()=>{location.href="./"};
+  if(w.cards.length){
+    $("wk-it").textContent=w.cards.length===1?"1 new idea":`${w.cards.length} new ideas`;
+    $("wk-ideas").innerHTML=w.cards.map(id=>{const c=card(id);return `<button data-id="${c.id}"><span class="dot" style="background:var(--${c.o})"></span><b>${esc(c.n)}</b><span class="o">${c.o} teaches it</span></button>`}).join("");
+  }else{
+    $("wk-it").textContent="Review week: all 18 ideas";
+    $("wk-ideas").innerHTML=`<p style="margin:0">Each child explains their own cards to a friend, then everyone tries the others' lines. Use the practice scores to find the gaps.</p><button data-id="${C[0].id}"><b>Start the review</b></button>`;
+  }
+  document.querySelectorAll("#wk-ideas button").forEach(b=>b.onclick=()=>{location.hash="idea-"+b.dataset.id});
+}
+$("wk-prev").onclick=()=>{WK=Math.max(0,WK-1);renderWeek()};
+$("wk-next").onclick=()=>{WK=Math.min(H.weeks.length-1,WK+1);renderWeek()};
+$("wk-now").onclick=()=>{WK=NOW;renderWeek()};
+
+/* ROADMAP */
+function renderRoad(){
+  const tg={Danial:"2 min",Lina:"3 min",Rizal:"4 min",Sara:"5 min"};
+  $("rm-targets").innerHTML=H.kids.map(k=>`<div style="background:var(--${k.n})"><b>${tg[k.n]}</b>${k.n}, ${k.lv}</div>`).join("");
+  $("rm-strip").innerHTML=H.weeks.map((w,i)=>`<button class="${i===NOW?"now":""} ${i<3?"hol":""}" data-w="${i}" aria-label="Week ${i+1}, ${range(i)}">${w.ms?"<i></i>":""}<b>${i+1}</b>${short(i)}</button>`).join("");
+  $("rm-phases").innerHTML=H.phases.map(p=>`<div class="ph"><h3>${esc(p.n)}</h3><p>${esc(p.note)}</p><div class="rows">${p.w.map(i=>{const w=H.weeks[i];
+    const ch=w.cards.length?w.cards.map(id=>{const c=card(id);return `<span style="background:var(--${c.o})">${esc(c.n)}</span>`}).join(""):`<span style="background:var(--ink);color:var(--bg)">Review all 18</span>`;
+    return `<button class="rw ${i===NOW?"now":""}" data-w="${i}"><span class="d">Week ${i+1}<br>${range(i)}</span><span class="t"><b>${esc(w.m.t)}</b><span>${esc(w.m.e)}</span></span><span class="chips">${ch}</span><span class="e">${esc([w.ev,w.ms?"Confidence check":""].filter(Boolean).join(" · "))}</span></button>`}).join("")}</div></div>`).join("");
+  document.querySelectorAll("#v-roadmap [data-w]").forEach(b=>b.onclick=()=>{WK=+b.dataset.w;location.hash="week"});
+}
+
+/* MALAY */
+let MW=NOW,MK=store("hub-mk")||"Danial",MODE="learn",ROLE=0;
+let MD=store("hub-malay")||{};
+const lvl=()=>H.kids.find(k=>k.n===MK).lvl;
+function speak(t){
+  try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/“|”/g,""));u.lang="ms-MY";
+    const vs=s.getVoices(),v=vs.find(v=>/^ms/i.test(v.lang))||vs.find(v=>/^id/i.test(v.lang));if(v)u.voice=v;u.rate=.85;s.speak(u)}catch(e){}
+}
+function renderMalay(){
+  $("m-kids").innerHTML=H.kids.map(k=>`<button data-k="${k.n}" aria-pressed="${k.n===MK}" style="${k.n===MK?`background:var(--${k.n})`:""}">${k.n}</button>`).join("");
+  document.querySelectorAll("#m-kids button").forEach(b=>b.onclick=()=>{MK=b.dataset.k;store("hub-mk",MK);ROLE=0;renderMalay()});
+  $("m-week").innerHTML=H.weeks.map((w,i)=>`<option value="${i}" ${i===MW?"selected":""}>Week ${i+1} · ${range(i)} · ${esc(w.m.t)}</option>`).join("");
+  const w=H.weeks[MW].m,L=lvl();
+  $("m-t").textContent=w.t;$("m-e").textContent=w.e;$("m-g").textContent="Goal: "+w.goal;
+  const ps=w.p.filter(p=>p[2]<=L);
+  $("m-pc").textContent=`${ps.length} for ${MK}`;
+  $("md-learn").setAttribute("aria-pressed",MODE==="learn");$("md-test").setAttribute("aria-pressed",MODE==="test");
+  $("m-ph").innerHTML=ps.map((p,i)=>`<div class="pr"><div><div class="en">${esc(p[1])}</div><div class="my" id="ph${i}">${MODE==="test"?`<span class="hid">Say it in Malay first</span>`:esc(p[0])}</div></div><div class="bt">${MODE==="test"?`<button class="sec" data-r="${i}">Show</button>`:""}<button class="lis" data-s="${i}">Listen</button></div></div>`).join("");
+  document.querySelectorAll("#m-ph [data-s]").forEach(b=>b.onclick=()=>speak(ps[+b.dataset.s][0]));
+  document.querySelectorAll("#m-ph [data-r]").forEach(b=>b.onclick=()=>{$("ph"+b.dataset.r).textContent=ps[+b.dataset.r][0];b.remove()});
+  const d=L>=3?w.d2:w.d1,names=[...new Set(d.map(x=>x[0]))];
+  if(ROLE>=names.length)ROLE=0;
+  $("m-roles").innerHTML=names.map((n,i)=>`<button data-ro="${i}" aria-pressed="${i===ROLE}">I'm ${esc(n==="A"||n==="B"?"speaker "+n:n)}</button>`).join("");
+  document.querySelectorAll("#m-roles button").forEach(b=>b.onclick=()=>{ROLE=+b.dataset.ro;renderMalay()});
+  $("m-dlg").innerHTML=d.map((x,i)=>{const me=x[0]===names[ROLE];return `<div class="ln ${me?"me":""}"><small>${esc(me?"You ("+x[0]+")":x[0])}</small>${me?`<div class="my" id="dl${i}"><span class="hid">Say your line, then check</span></div><div class="en">${esc(x[2])}</div><button class="sec" data-dr="${i}">Check my line</button>`:`<div class="my">${esc(x[1])}</div><div class="en">${esc(x[2])}</div><button class="lis" data-ds="${i}">Listen</button>`}</div>`}).join("");
+  document.querySelectorAll("#m-dlg [data-ds]").forEach(b=>b.onclick=()=>speak(d[+b.dataset.ds][1]));
+  document.querySelectorAll("#m-dlg [data-dr]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dr;$("dl"+i).textContent=d[i][1];b.textContent="Listen";b.className="lis";b.onclick=()=>speak(d[i][1])});
+  $("m-ch").textContent=w.ch[MK];
+  const rec=((MD[MK]||{})[MW])||{};
+  $("m-done").checked=!!rec.done;
+  $("m-rate").innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${rec.conf===n}">${n}</button>`).join("");
+  document.querySelectorAll("#m-rate button").forEach(b=>b.onclick=()=>{save({conf:+b.dataset.n})});
+  $("m-trh").textContent=`${MK}'s confidence, week by week`;
+  const R=MD[MK]||{};
+  $("m-trend").innerHTML=H.weeks.map((x,i)=>{const c=(R[i]||{}).conf;return `<div title="Week ${i+1}">${c?`<span style="height:${c*20}%"></span>`:`<span class="e"></span>`}${i+1}</div>`}).join("");
+  const done=Object.values(R).filter(r=>r.done).length,cs=Object.keys(R).filter(i=>R[i].conf).map(i=>[+i,R[i].conf]).sort((a,b)=>a[0]-b[0]);
+  $("m-sum").textContent=`${done} of 11 challenges done.`+(cs.length>1?` Confidence has gone from ${cs[0][1]} in week ${cs[0][0]+1} to ${cs[cs.length-1][1]} in week ${cs[cs.length-1][0]+1}.`:cs.length?` First rating: ${cs[0][1]} out of 5.`:" No ratings yet.");
+}
+function save(p){MD[MK]=MD[MK]||{};MD[MK][MW]=Object.assign(MD[MK][MW]||{},p);store("hub-malay",MD);renderMalay()}
+$("m-done").onchange=e=>save({done:e.target.checked});
+$("m-week").onchange=e=>{MW=+e.target.value;ROLE=0;renderMalay()};
+$("md-learn").onclick=()=>{MODE="learn";renderMalay()};
+$("md-test").onclick=()=>{MODE="test";renderMalay()};
+try{speechSynthesis.getVoices()}catch(e){}
+
+/* THINKING TOOLS PLAYER */
+const BR=["#e3262f","#3d6cf0","#14a37f","#ffffff","#17171c","#8a55f2","#ff8a3d"];
+const brick=(x,y,c,cls="",i=0,extra="")=>`<g transform="translate(${x} ${y})"><g class="a ${cls}" style="--i:${i}">${extra}<rect x="9" y="0" width="13" height="9" rx="2" fill="${c}"/><rect x="36" y="0" width="13" height="9" rx="2" fill="${c}"/><rect y="7" width="58" height="32" rx="4" fill="${c}"/><rect y="31" width="58" height="8" rx="3" fill="#000" opacity=".18"/></g></g>`;
+const ballI=(x,y,i,cls="")=>`<g transform="translate(${x} ${y})"><g class="a ${cls}" style="--i:${i}"><circle r="26" fill="#e8701a" stroke="#5a2a08" stroke-width="2.5"/><path d="M-26 0H26M0-26V26M-18-18Q0 0-18 18M18-18Q0 0 18 18" fill="none" stroke="#5a2a08" stroke-width="2.5"/></g></g>`;
+const shoe=(x,y,i,c)=>`<g transform="translate(${x} ${y})"><g class="a" style="--i:${i}"><path d="M2 30Q2 10 16 10H28Q34 20 50 22Q64 24 64 34V38H2Z" fill="${c}"/><rect x="0" y="36" width="66" height="8" rx="4" fill="#17171c"/><path d="M20 14l6 6M26 13l6 6" stroke="#fff" stroke-width="2.5"/></g></g>`;
+const paper=(x,y,i)=>`<g transform="translate(${x} ${y})"><g class="a" style="--i:${i}"><rect width="46" height="58" rx="4" fill="#fff"/><rect y="50" width="46" height="8" rx="3" fill="#000" opacity=".12"/><path d="M8 12H38M8 22H38M8 32H30" stroke="#b9bcc8" stroke-width="3"/><circle cx="34" cy="42" r="7" fill="none" stroke="#e3262f" stroke-width="2.5"/></g></g>`;
+function icons(th,o){
+  const n=o.n,fx=o.fx||"";let s="",W=640,H2=220;
+  if(th==="lego"&&(fx==="grow"||fx==="wobble")){
+    let st="";for(let i=0;i<n;i++)st+=brick(291,180-i*30,BR[i%BR.length],"",fx==="grow"?i:0);
+    s=`<g ${fx==="wobble"?'style="animation:wob 1s ease-in-out infinite;transform-box:view-box;transform-origin:320px 220px"':''}>${st}</g>`;
+  }else if(th==="lego"&&fx==="swap"){
+    for(let i=0;i<n;i++){const x=100+i*76;s+=brick(x,100,"#9aa0ad","",0,"");
+      s+=`<g transform="translate(${x} 100)"><g opacity="0"><animate attributeName="opacity" begin="${0.6+i*0.55}s" dur=".25s" to="1" fill="freeze"/><rect x="9" y="0" width="13" height="9" rx="2" fill="${BR[i%3]}"/><rect x="36" y="0" width="13" height="9" rx="2" fill="${BR[i%3]}"/><rect y="7" width="58" height="32" rx="4" fill="${BR[i%3]}"/></g></g>`;}
+  }else{
+    const per=Math.min(n,6),rows=Math.ceil(n/per);
+    for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per,cnt=Math.min(per,n-r*per),x=320+(c-(cnt-1)/2)*92,y=H2/2+(r-(rows-1)/2)*84;
+      const rot=fx==="scatter"?`rotate(${(i*47)%50-25} ${x} ${y})`:"";
+      let g=th==="lego"?brick(x-29,y-20,BR[i%BR.length],"",i):th==="ball"?ballI(x,y,i):th==="run"?shoe(x-33,y-22,i,BR[i%BR.length]):paper(x-23,y-29,i);
+      if(rot)g=`<g transform="${rot}">${g}</g>`;
+      if(fx==="cross")g+=`<path d="M${x-24} ${y-24}L${x+24} ${y+24}M${x+24} ${y-24}L${x-24} ${y+24}" stroke="#e3262f" stroke-width="7" stroke-linecap="round" stroke-dasharray="120" style="animation:draw .4s ${0.5+i*0.4}s both"/>`;
+      s+=g;}
+  }
+  return `<svg viewBox="0 0 ${W} ${H2}" role="img" aria-hidden="true">${s}</svg>`;
+}
+function spot(v){
+  let s=`<ellipse cx="320" cy="200" rx="130" ry="26" fill="#fff" opacity=".35"/><circle class="a" cx="320" cy="120" r="22" fill="#17171c"/><rect class="a" x="296" y="146" width="48" height="56" rx="18" fill="#17171c"/>`;
+  const pos=[[90,60],[170,40],[470,40],[550,60],[70,160],[570,160],[150,200],[490,200]];
+  pos.forEach(([x,y],i)=>{const dx=v?(x<320?-5:5):(x<320?5:-5),dy=v?0:(y<120?3:-3);
+    s+=`<g class="a" style="--i:${i*.4}"><circle cx="${x}" cy="${y}" r="20" fill="#fff"/><circle cx="${x-6+dx}" cy="${y-2+dy}" r="3.5" fill="#17171c"/><circle cx="${x+6+dx}" cy="${y-2+dy}" r="3.5" fill="#17171c"/></g>`;});
+  if(v)s+=`<text x="320" y="40" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#17171c">Everyone else: “My own game…”</text>`;
+  return `<svg viewBox="0 0 640 240" role="img" aria-hidden="true">${s}</svg>`;
+}
+function hill(){
+  const p="M0 220 Q170 220 270 120 Q330 62 410 66 Q510 72 640 200";
+  return `<svg viewBox="0 0 640 240" role="img" aria-hidden="true"><path d="${p} V240 H0Z" fill="#1f7a3e"/><path d="${p}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" opacity=".7"/><g><circle r="14" fill="#17171c"/><circle r="5" cy="-20" fill="#17171c"/><animateMotion dur="4.4s" fill="freeze" path="M90 205 Q170 205 260 118 Q320 58 405 56"/></g></svg>`;
+}
+function beatHTML(bt,c){
+  const [t,cap,p]=bt;let v="";
+  if(t==="big")v=`<div class="big a">${p}</div>`;
+  else if(t==="say")v=`<div class="say"><div class="face a">${p[0]}</div><div class="bub a" style="--i:1">“${p[1]}”</div></div>`;
+  else if(t==="flow")v=`<div class="flow">${p.map((x,i)=>(i?`<span class="arr a" style="--i:${i*2-1}">${x==="≠"||p[i-1]==="≠"?"":"→"}</span>`:"")+(x==="≠"?`<span class="arr a" style="--i:${i*2}">≠</span>`:`<span class="chip a" style="--i:${i*2}">${x}</span>`)).join("")}</div>`;
+  else if(t==="vs")v=`<div class="vs"><div class="ok a"><b>✓</b>${p[0]}</div><div class="no a" style="--i:1.5"><b>✕</b>${p[1]}</div></div>`;
+  else if(t==="cols")v=`<div class="vs">${p.map((col,i)=>`<div class="a ${i?"ok":"no"}" style="--i:${i*1.5};${i?"":"text-decoration:none;opacity:.8"}">${col[0]}<ul>${col[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  else if(t==="bars")v=`<div class="bars">${p.map(([l,w])=>`<div><span style="width:${w}%">${l}${w>=50?" — most":""}</span></div>`).join("")}</div>`;
+  else if(t==="icons")v=icons(c.th,p);
+  else if(t==="spot")v=spot(p);
+  else if(t==="hill")v=hill();
+  else if(t==="line")v=`<div class="line a"><q>${p}</q><small>${c.o}’s card · Now say it to a friend</small></div>`;
+  return [v,cap||""];
+}
+let cur=0,beat=0,playing=false,t0=0,left=0,timer=0;
+const beats=c=>[...c.b,["line","",c.say]];
+const dur=b=>b[0]==="line"?7000:6000;
+function setProg(ms){$("prog").innerHTML=beats(C[cur]).map((b,i)=>`<i class="${i<beat?"d":i===beat?"c":""}" style="--ms:${ms}ms"></i>`).join("")}
+function show(){
+  const c=C[cur],bs=beats(c),b=bs[beat],[v,cap]=beatHTML(b,c);
+  $("stage").className="stage "+c.th;$("vis").innerHTML=v;$("cap").textContent=cap;
+  setProg(dur(b));clearTimeout(timer);
+  if(playing){t0=Date.now();left=dur(b);timer=setTimeout(step,left);pauseVis(false)}else{pauseVis(true)}
+  $("play").textContent=playing?"Pause":"Play";
+}
+function pauseVis(p){
+  $("stage").classList.toggle("paused",p);$("prog").classList.toggle("paused",p);
+  document.querySelectorAll("#vis svg").forEach(s=>{try{p?s.pauseAnimations():s.unpauseAnimations()}catch(e){}});
+}
+function step(){const n=beats(C[cur]).length;if(beat<n-1){beat++;show()}else{playing=false;left=0;pauseVis(false);$("play").textContent="Play again"}}
+function pause(){if(playing){playing=false;clearTimeout(timer);left-=Date.now()-t0;pauseVis(true);$("play").textContent="Play"}}
+function toggle(){
+  const n=beats(C[cur]).length;
+  if(!playing&&beat===n-1&&left<=0){beat=0;playing=true;show();return}
+  if(playing)pause();else{playing=true;pauseVis(false);t0=Date.now();timer=setTimeout(step,left);$("play").textContent="Pause"}
+}
+function load(i){
+  cur=(i+C.length)%C.length;beat=0;playing=true;
+  const c=C[cur];$("ttl").textContent=c.n;$("grp").textContent=c.g;
+  const o=$("own");o.textContent=c.o+"’s card";o.style.background=`var(--${c.o})`;
+  show();renderLib();resetPrac();
+}
+const go=i=>{location.hash="idea-"+C[(i+C.length)%C.length].id};
+$("play").onclick=toggle;$("again").onclick=()=>load(cur);$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+
+let M=store("tt-mastery")||{},who=store("tt-who2")||"Danial";
+const has=(k,id)=>!!(M[k]&&M[k][id]);
+function renderWho(){
+  $("who").innerHTML=K.map(k=>`<button id="who-${k}" aria-pressed="${k===who}" style="${k===who?`background:var(--${k})`:""}">${k}</button>`).join("");
+  K.forEach(k=>$("who-"+k).onclick=()=>{who=k;store("tt-who2",who);renderWho();resetPrac();renderLib()});
+  $("score").textContent=`${who} has mastered ${C.filter(c=>has(who,c.id)).length} of 18 ideas.`;
+}
+function resetPrac(){
+  const c=C[cur];
+  $("pbox").innerHTML=`<p><strong>${c.n}.</strong> ${who}, say the line out loud without looking.</p><p class="hint" id="hintTxt"></p><div class="row"><button class="sec" id="hintB">Give me a hint</button><button class="pri" id="revB">Show the line</button></div>`;
+  $("hintB").onclick=()=>{$("hintTxt").textContent="It starts: “"+c.say.split(" ").slice(0,3).join(" ")+"…”"};
+  $("revB").onclick=()=>{
+    $("pbox").innerHTML=`<p class="reveal">“${c.say}”</p><p>Did you say it, in your own words or exactly?</p><div class="row"><button class="got" id="gotB">Got it</button><button class="not" id="notB">Not yet</button></div>`;
+    $("gotB").onclick=()=>mark(true);$("notB").onclick=()=>mark(false);
+  };
+}
+function mark(ok){
+  M[who]=M[who]||{};if(ok)M[who][C[cur].id]=1;else delete M[who][C[cur].id];store("tt-mastery",M);renderWho();renderLib();
+  $("pbox").innerHTML=`<p class="reveal">${ok?"Brilliant. Now try it on a friend.":"Not yet means you’re still learning. Watch it once more."}</p><div class="row"><button class="pri" id="nxB">Next idea</button><button class="sec" id="rpB">Try again</button></div>`;
+  $("nxB").onclick=()=>go(cur+1);$("rpB").onclick=resetPrac;
+}
+let F="All";
+function renderLib(){
+  $("filt").innerHTML=["All",...K].map(k=>`<button id="f-${k}" aria-pressed="${k===F}">${k==="All"?"Everyone":k+"’s cards"}</button>`).join("");
+  ["All",...K].forEach(k=>$("f-"+k).onclick=()=>{F=k;renderLib()});
+  const wkOf=id=>H.weeks.findIndex(w=>w.cards.includes(id));
+  $("lib").innerHTML=G.map(g=>{
+    const cs=C.map((c,i)=>[c,i]).filter(([c])=>c.g===g&&(F==="All"||c.o===F));
+    if(!cs.length)return"";
+    return `<h3>${g}</h3><div class="grid">${cs.map(([c,i])=>`<button class="cd${i===cur?" on":""}" data-id="${c.id}"><strong>${c.n}</strong><span class="m"><span class="dot" style="background:var(--${c.o})"></span>${c.o} · week ${wkOf(c.id)+1}${has(who,c.id)?`<span class="tick">✓ ${who}</span>`:""}</span></button>`).join("")}</div>`;
+  }).join("");
+  document.querySelectorAll(".cd").forEach(b=>b.onclick=()=>{location.hash="idea-"+b.dataset.id;window.scrollTo({top:0,behavior:"smooth"})});
+}
+
+/* ROUTER */
+const V=["week","roadmap","malay","ideas"];
+function route(){
+  let h=location.hash.slice(1)||"week",v=h,id=null;
+  if(h.startsWith("idea-")){v="ideas";id=h.slice(5)}
+  if(!V.includes(v))v="week";
+  V.forEach(x=>{$("v-"+x).hidden=x!==v;$("n-"+x).toggleAttribute("aria-current",x===v);if(x===v)$("n-"+x).setAttribute("aria-current","page")});
+  if(v!=="ideas")pause();
+  if(v==="week")renderWeek();
+  if(v==="roadmap")renderRoad();
+  if(v==="malay")renderMalay();
+  if(v==="ideas"){renderWho();const i=id?C.findIndex(c=>c.id===id):cur;load(i>=0?i:0)}
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
